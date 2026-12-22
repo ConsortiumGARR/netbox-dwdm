@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netbox-dwdm"
+dynamic = ["version"]
+description = "DWDM optical networks in NetBox: optical hardware, cross-connects, spectrum and OTN services, site diagrams and path computation"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Consortium GARR" }]
+requires-python = ">=3.12"
+dependencies = []
+keywords = ["netbox", "netbox-plugin", "dwdm", "optical", "roadm", "otn"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Django",
+    "Intended Audience :: System Administrators",
+    "Intended Audience :: Telecommunications Industry",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Networking",
+]
+
+[project.urls]
+Documentation = "https://consortiumgarr.github.io/netbox-dwdm/"
+Source = "https://github.com/ConsortiumGARR/netbox-dwdm"
+Issues = "https://github.com/ConsortiumGARR/netbox-dwdm/issues"
+Changelog = "https://github.com/ConsortiumGARR/netbox-dwdm/blob/main/CHANGELOG.md"
+
+[tool.setuptools.dynamic]
+version = { attr = "netbox_dwdm.version.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["netbox_dwdm*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"

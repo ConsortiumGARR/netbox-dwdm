@@ -1,0 +1,74 @@
+{% extends "ui/panels/_base.html" %}
+{% load dwdm %}
+{% block panel_content %}
+  <div class="card-body py-2 border-bottom">
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      {% if add_block_url %}
+        <a href="{{ add_block_url }}" class="btn btn-sm btn-primary"><i class="mdi mdi-plus-thick"></i> Block</a>
+      {% endif %}
+      {% if add_pin_url %}
+        <a href="{{ add_pin_url }}" class="btn btn-sm btn-primary"><i class="mdi mdi-plus-thick"></i> Pin of the type</a>
+      {% endif %}
+      <span class="me-auto"></span>
+      <div class="btn-group btn-group-sm d-none" role="group" aria-label="Align the picked blocks" data-dwdm-aligns>
+        <button type="button" class="btn btn-outline-secondary" data-dwdm-align="left" title="Align left"><i class="mdi mdi-align-horizontal-left"></i></button>
+        <button type="button" class="btn btn-outline-secondary" data-dwdm-align="center" title="Center"><i class="mdi mdi-align-horizontal-center"></i></button>
+        <button type="button" class="btn btn-outline-secondary" data-dwdm-align="right" title="Align right"><i class="mdi mdi-align-horizontal-right"></i></button>
+        <button type="button" class="btn btn-outline-secondary" data-dwdm-align="top" title="Align top"><i class="mdi mdi-align-vertical-top"></i></button>
+        <button type="button" class="btn btn-outline-secondary" data-dwdm-align="middle" title="Middle"><i class="mdi mdi-align-vertical-center"></i></button>
+        <button type="button" class="btn btn-outline-secondary" data-dwdm-align="bottom" title="Align bottom"><i class="mdi mdi-align-vertical-bottom"></i></button>
+        <button type="button" class="btn btn-outline-secondary" data-dwdm-align="vertical" title="Distribute vertically"><i class="mdi mdi-distribute-vertical-center"></i></button>
+        <button type="button" class="btn btn-outline-secondary" data-dwdm-align="horizontal" title="Distribute horizontally"><i class="mdi mdi-distribute-horizontal-center"></i></button>
+      </div>
+      <button type="button" class="btn btn-sm btn-outline-secondary d-none" data-dwdm-layout="undo" title="Undo the last change (Ctrl+Z)"><i class="mdi mdi-undo-variant"></i> Undo</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary d-none" data-dwdm-layout="inside" title="Keep the ports where they are on the border and lay out the blocks, their pins and the lines again; save to keep it"><i class="mdi mdi-vector-arrange-below"></i> Re-layout inside</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary d-none" data-dwdm-layout="auto" title="Lay everything out again automatically; save to keep it"><i class="mdi mdi-auto-fix"></i> Auto layout</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary d-none" data-dwdm-layout="reset-route" title="Back to the automatic route for the selected line"><i class="mdi mdi-vector-polyline-remove"></i> Reset route</button>
+      <button type="button" class="btn btn-sm btn-success d-none" data-dwdm-layout="save" title="Everyone will see this arrangement"><i class="mdi mdi-content-save"></i> Save layout</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary d-none" data-dwdm-layout="discard"><i class="mdi mdi-undo"></i> Discard</button>
+      <button type="button" class="btn btn-sm btn-outline-danger d-none" data-dwdm-layout="reset" title="Go back to the automatic layout, for everyone"><i class="mdi mdi-backup-restore"></i> Reset layout</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-dwdm-help aria-controls="dwdm-diagram-help" title="How to move around, edit, and what the keys do (?)"><i class="mdi mdi-help-circle-outline"></i></button>
+    </div>
+    <div class="dwdm-diagram-error alert alert-danger mt-2 mb-0 d-none" role="alert"></div>
+  </div>
+  <div class="dwdm-canvas dwdm-optical-canvas">
+    <div class="dwdm-diagram dwdm-grid" data-dwdm-diagram="dwdm-diagram-data"></div>
+    <div id="dwdm-diagram-help" class="dwdm-canvas-help card shadow d-none">
+      <div class="card-body small">
+        <h5 class="card-title">Moving around</h5>
+        <dl>
+          <dt>Drag the background</dt><dd>Move the view (or drag with the middle button, or hold Space)</dd>
+          <dt>Wheel, trackpad</dt><dd>Scroll; Shift + wheel scrolls sideways</dd>
+          <dt>Ctrl + wheel, pinch</dt><dd>Zoom about the pointer</dd>
+          <dt>Shift + 1</dt><dd>Fit everything</dd>
+          <dt>F, Shift + 2</dt><dd>Zoom to what is selected</dd>
+          <dt>Ctrl + / Ctrl − / Ctrl 0</dt><dd>Zoom in, out, back to 100%</dd>
+        </dl>
+        <h5 class="card-title">Editing</h5>
+        <dl class="mb-0">
+          <dt>Click</dt><dd>Select</dd>
+          <dt>Double-click</dt><dd>Open it</dd>
+          <dt>Drag a block</dt><dd>Move it, snapped to the grid</dd>
+          <dt>Drag a pin</dt><dd>Move it along its block, onto any side, snapped to the grid</dd>
+          <dt>Drag a port</dt><dd>Move it along the border, onto any side, snapped to the grid</dd>
+          <dt>Click a line</dt><dd>Show its waypoints: drag one to move it, drag a dot between two to add one, double-click one to remove it</dd>
+          <dt>Shift-click blocks</dt><dd>Pick several, to align, spread or move them together</dd>
+          {% if diagram.links_api %}<dt>Drag a pin's arrow</dt><dd>To another pin to link them, or onto a free <code>&lt;</code> or <code>&gt;</code> to put it on that port</dd>{% endif %}
+          <dt>Esc</dt><dd>Let go of what is selected</dd>
+          <dt>Ctrl + Z</dt><dd>Undo</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="dwdm-canvas-zoom btn-group btn-group-sm shadow-sm" role="group" aria-label="Zoom">
+      <button type="button" class="btn btn-light" data-dwdm-zoom="out" title="Zoom out (Ctrl −)"><i class="mdi mdi-minus"></i></button>
+      <button type="button" class="btn btn-light dwdm-zoom-level" data-dwdm-zoom="reset" title="Back to 100% (Ctrl 0)">100%</button>
+      <button type="button" class="btn btn-light" data-dwdm-zoom="in" title="Zoom in (Ctrl +)"><i class="mdi mdi-plus"></i></button>
+      <button type="button" class="btn btn-light" data-dwdm-zoom="fit" title="Fit everything (Shift 1)"><i class="mdi mdi-fit-to-page-outline"></i></button>
+    </div>
+  </div>
+  {{ diagram|json_script:"dwdm-diagram-data" }}
+  <link rel="stylesheet" href="{% dwdm_static 'netbox_dwdm/optical-diagram.css' %}">
+  <script src="{% dwdm_static 'netbox_dwdm/vendor/elkjs/elk.bundled.js' %}" defer></script>
+  <script src="{% dwdm_static 'netbox_dwdm/diagram-common.js' %}" defer></script>
+  <script src="{% dwdm_static 'netbox_dwdm/optical-diagram.js' %}" defer></script>
+{% endblock %}

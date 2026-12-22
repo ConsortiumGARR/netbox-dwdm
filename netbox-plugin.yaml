@@ -1,0 +1,6 @@
+version: 0.1
+package_name: netbox-dwdm
+compatibility:
+  - release: 0.1.0
+    netbox_min: 4.7.0
+    netbox_max: 4.7.99

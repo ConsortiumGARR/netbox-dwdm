@@ -1,0 +1,26 @@
+{% extends "ui/panels/_base.html" %}
+{% load dwdm %}
+{% block panel_content %}
+  <div class="card-body">
+    <div class="text-secondary small mb-1">Light on it</div>
+    {% if occupied %}
+      <ul class="mb-3">
+        {% for claim in occupied %}
+          <li>
+            <a href="{{ claim.spectrum_service.get_absolute_url }}">{{ claim.spectrum_service }}</a>
+            <span class="text-secondary">{% if claim.from_a %}A→Z{% else %}Z→A{% endif %}</span>
+            {{ claim.frequency_start|thz }}–{{ claim.frequency_end|thz }} THz
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-secondary">None.</p>
+    {% endif %}
+    <div class="text-secondary small mb-1">Free</div>
+    {% if free %}
+      <ul class="mb-0">{% for band in free %}<li>{{ band.label }}</li>{% endfor %}</ul>
+    {% else %}
+      <p class="text-secondary mb-0">Nothing.</p>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,59 @@
+---
+manufacturer: Acme
+model: Modular Line System Chassis
+slug: acme-modular-line-system-chassis
+u_height: 10
+description: Line system chassis, eight card slots and slot 9 for the controller
+
+module-bays:
+  - {name: "Slot 1", position: "{vc_position:1}/1"}
+  - {name: "Slot 2", position: "{vc_position:1}/2"}
+  - {name: "Slot 3", position: "{vc_position:1}/3"}
+  - {name: "Slot 4", position: "{vc_position:1}/4"}
+  - {name: "Slot 5", position: "{vc_position:1}/5"}
+  - {name: "Slot 6", position: "{vc_position:1}/6"}
+  - {name: "Slot 7", position: "{vc_position:1}/7"}
+  - {name: "Slot 8", position: "{vc_position:1}/8"}
+  - {name: "Slot 9", position: "{vc_position:1}/9"}
+
+---
+manufacturer: Acme
+model: Modular Line System Passive Shelf
+slug: acme-modular-line-system-passive-shelf
+u_height: 2
+description: Shelf of six slots for passive cards, chassis 101 and up of its line system
+
+module-bays:
+  - {name: "Slot 1", position: "{vc_position:101}/1"}
+  - {name: "Slot 2", position: "{vc_position:101}/2"}
+  - {name: "Slot 3", position: "{vc_position:101}/3"}
+  - {name: "Slot 4", position: "{vc_position:101}/4"}
+  - {name: "Slot 5", position: "{vc_position:101}/5"}
+  - {name: "Slot 6", position: "{vc_position:101}/6"}
+
+---
+manufacturer: Acme
+model: Modular Transponder Chassis
+slug: acme-modular-transponder-chassis
+u_height: 2
+description: Transponder chassis, four card slots and slot 5 for the controller
+
+module-bays:
+  - {name: "Slot 1", position: "{vc_position:1}/1"}
+  - {name: "Slot 2", position: "{vc_position:1}/2"}
+  - {name: "Slot 3", position: "{vc_position:1}/3"}
+  - {name: "Slot 4", position: "{vc_position:1}/4"}
+  - {name: "Slot 5", position: "{vc_position:1}/5"}
+
+---
+manufacturer: Acme
+model: Router with QSFP-DD cages
+slug: acme-router-qsfp-dd
+u_height: 1
+description: Router with four QSFP-DD cages and no slots (its ports are in slot 0)
+
+module-bays:
+  - {name: "Cage 1", position: "ETH {vc_position:1}/0/1"}
+  - {name: "Cage 2", position: "ETH {vc_position:1}/0/2"}
+  - {name: "Cage 3", position: "ETH {vc_position:1}/0/3"}
+  - {name: "Cage 4", position: "ETH {vc_position:1}/0/4"}

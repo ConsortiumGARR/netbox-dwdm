@@ -1,0 +1,84 @@
+/* Colours come from NetBox's theme variables, so the diagram follows light and dark mode. */
+/*
+ * A diagram's canvas, the same on every diagram (`camera`, diagram-common.js): the drawing moved
+ * and zoomed in place over the grid's dots, with the zoom buttons, the map of the whole and the
+ * help floating over it.
+ */
+.dwdm-canvas { position: relative; min-height: 420px; overflow: hidden; background: var(--tblr-bg-surface, #fff); border-radius: 0 0 var(--tblr-card-border-radius, 6px) var(--tblr-card-border-radius, 6px); }
+.dwdm-canvas > .dwdm-grid { position: absolute; inset: 0; overflow: hidden; touch-action: none; }
+.dwdm-canvas > .dwdm-grid > svg { display: block; user-select: none; cursor: grab; }
+.dwdm-panning svg, .dwdm-panning svg * { cursor: grabbing !important; }
+.dwdm-pan-ready svg, .dwdm-pan-ready svg * { cursor: grab !important; }
+.dwdm-canvas-help { position: absolute; top: 0.75rem; left: 0.75rem; width: 420px; max-width: calc(100% - 1.5rem); max-height: calc(100% - 1.5rem); overflow: auto; z-index: 4; }
+.dwdm-canvas-help dl { display: grid; grid-template-columns: max-content 1fr; column-gap: 1rem; row-gap: 0.25rem; }
+.dwdm-canvas-help dt { font-weight: 600; }
+.dwdm-canvas-help dd { margin: 0; color: var(--tblr-secondary, #667); }
+.dwdm-canvas-zoom { position: absolute; left: 0.75rem; bottom: 0.75rem; z-index: 2; }
+.dwdm-zoom-level { min-width: 4rem; font-variant-numeric: tabular-nums; }
+.dwdm-minimap { position: absolute; right: 0.75rem; bottom: 0.75rem; z-index: 2; background: var(--tblr-bg-surface, #fff); border: 1px solid var(--tblr-border-color, #ccd); border-radius: 6px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); cursor: pointer; touch-action: none; }
+.dwdm-minimap.dwdm-hidden { display: none; }
+.dwdm-mini-group { fill: none; stroke: var(--tblr-border-color, #ccd); vector-effect: non-scaling-stroke; }
+.dwdm-mini-unit { fill: hsl(var(--dwdm-hue, 210) 50% 80%); stroke: none; }
+.dwdm-mini-view { fill: var(--tblr-primary, #00857d); fill-opacity: 0.08; stroke: var(--tblr-primary, #00857d); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+[data-bs-theme=dark] .dwdm-mini-unit { fill: hsl(var(--dwdm-hue, 210) 30% 35%); }
+/* The grid's dots (sized and moved with the view by `gridDots`); what people move snaps to them. */
+.dwdm-grid {
+  --dwdm-grid-dot: color-mix(in srgb, var(--tblr-body-color, #222) 22%, transparent);
+  --dwdm-grid-major: color-mix(in srgb, var(--tblr-body-color, #222) 40%, transparent);
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--dwdm-grid-major) 1.1px, transparent 1.6px),
+    radial-gradient(circle at 1px 1px, var(--dwdm-grid-dot) 0.9px, transparent 1.4px);
+}
+.dwdm-optical-canvas { height: 70vh; }
+.dwdm-diagram svg { font-size: 12px; }
+.dwdm-diagram a { cursor: pointer; }
+/* The hardware type as a cell: pads on its border, blocks inside. */
+.dwdm-cell { fill: none; stroke: var(--tblr-secondary, #667); stroke-width: 1.5; }
+.dwdm-block-box { fill: var(--tblr-bg-surface-secondary, #f6f8fb); stroke: var(--tblr-border-color, #ccd); }
+.dwdm-block-name { font-weight: 600; fill: var(--tblr-body-color, #222); }
+.dwdm-block-type, .dwdm-surface { fill: var(--tblr-secondary, #667); }
+.dwdm-type-edge { stroke: var(--tblr-border-color, #ccd); stroke-dasharray: 4 4; }
+.dwdm-pin-name { fill: var(--tblr-body-color, #222); }
+.dwdm-pin { fill: var(--tblr-bg-surface, #fff); stroke: var(--tblr-primary, #00857d); stroke-width: 2; }
+.dwdm-pin.dwdm-digital { stroke: var(--tblr-purple, #ae3ec9); }
+.dwdm-can-link .dwdm-pin { cursor: crosshair; }
+.dwdm-pin:hover, .dwdm-pin.dwdm-hover { fill: var(--tblr-primary, #00857d); }
+.dwdm-link { fill: none; stroke: var(--tblr-primary, #00857d); stroke-width: 2; }
+.dwdm-link.dwdm-digital { stroke: var(--tblr-purple, #ae3ec9); stroke-dasharray: 6 3; }
+.dwdm-link.dwdm-on-port { stroke: var(--tblr-secondary, #667); stroke-dasharray: 2 3; }
+/* A port's Rx (<) and Tx (>), and an interface's digital pin (a diamond). */
+.dwdm-slot { fill: none; stroke: var(--tblr-secondary, #667); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.dwdm-slot.dwdm-slot-digital { fill: var(--tblr-bg-surface, #fff); stroke: var(--tblr-purple, #ae3ec9); }
+.dwdm-slot.dwdm-own { stroke: var(--tblr-primary, #00857d); stroke-width: 3; }
+.dwdm-slot.dwdm-free { stroke-dasharray: 2 2; opacity: 0.7; }
+.dwdm-can-link .dwdm-slot { cursor: crosshair; }
+.dwdm-slot:hover { stroke: var(--tblr-primary, #00857d); stroke-width: 3.5; opacity: 1; }
+.dwdm-element-box { fill: var(--tblr-bg-surface, #fff); stroke: var(--tblr-border-color, #ccd); }
+.dwdm-rearport .dwdm-element-box, .dwdm-connector .dwdm-element-box { fill: var(--tblr-bg-surface-secondary, #f6f8fb); }
+.dwdm-element-name { font-weight: 600; fill: var(--tblr-body-color, #222); }
+.dwdm-slot-label { fill: var(--tblr-secondary, #667); font-size: 11px; }
+.dwdm-movable { cursor: move; }
+.dwdm-link-hit { fill: none; stroke: transparent; stroke-width: 10; }
+.dwdm-line { cursor: pointer; }
+.dwdm-line:hover > .dwdm-link { stroke-width: 4; }
+.dwdm-drag { fill: none; stroke: var(--tblr-secondary, #667); stroke-width: 2; stroke-dasharray: 4 3; pointer-events: none; }
+.dwdm-add-pin { fill: var(--tblr-primary, #00857d); font-weight: 700; font-size: 15px; }
+.dwdm-empty { fill: var(--tblr-secondary, #667); }
+/* draw.io-like editing: the connect arrow shows on hover; the selection and a line's handles. */
+.dwdm-arrow { opacity: 0; cursor: crosshair; transition: opacity 0.1s; }
+.dwdm-pin-group:hover .dwdm-arrow, .dwdm-arrow:hover { opacity: 1; }
+.dwdm-arrow-hit { fill: var(--tblr-bg-surface, #fff); stroke: var(--tblr-primary, #00857d); stroke-width: 1; }
+.dwdm-arrow-head { fill: var(--tblr-primary, #00857d); }
+.dwdm-pin.dwdm-movable { cursor: grab; }
+.dwdm-selected.dwdm-block-box, .dwdm-selected.dwdm-element-box { stroke: var(--tblr-orange, #f76707); stroke-width: 2.5; }
+.dwdm-selected.dwdm-pin, .dwdm-selected.dwdm-slot { stroke: var(--tblr-orange, #f76707); stroke-width: 3; }
+.dwdm-line.dwdm-selected > .dwdm-link { stroke: var(--tblr-orange, #f76707); stroke-width: 3; }
+.dwdm-waypoint { fill: var(--tblr-bg-surface, #fff); stroke: var(--tblr-orange, #f76707); stroke-width: 2; cursor: move; }
+.dwdm-add-waypoint { fill: var(--tblr-orange, #f76707); opacity: 0.6; cursor: copy; }
+.dwdm-add-waypoint:hover { opacity: 1; }
+.dwdm-picked.dwdm-block-box { stroke: var(--tblr-orange, #f76707); stroke-width: 2.5; stroke-dasharray: 8 4; }
+/* A block drawn as its symbol: grabbed anywhere in its box, its name above, leads from its pins. */
+.dwdm-block-hit { fill: transparent; stroke: none; }
+.dwdm-block-mark { fill: none; stroke: var(--tblr-secondary, #667); stroke-width: 1.5; opacity: 0.6; }
+.dwdm-pin-lead { stroke: var(--tblr-border-color, #ccd); stroke-width: 1.5; }
+.dwdm-symbol-label { paint-order: stroke; stroke: var(--tblr-bg-surface, #fff); stroke-width: 3px; stroke-linejoin: round; }

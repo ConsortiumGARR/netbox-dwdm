@@ -1,0 +1,35 @@
+{% extends "ui/panels/_base.html" %}
+{% block panel_content %}
+  <div class="card-body">
+    <p>
+      {% if service_state.complete %}
+        <span class="badge text-bg-green">Complete</span> The light reaches the far end, both ways.
+      {% else %}
+        <span class="badge text-bg-red">Broken</span>
+      {% endif %}
+    </p>
+    {% if service_state.issues %}
+      <ul class="mb-2">
+        {% for issue in service_state.issues %}<li>{{ issue }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% if service_state.devices %}
+      <div class="text-secondary small mb-1">Through</div>
+      <div>
+        {% for device in service_state.devices %}<a href="{{ device.get_absolute_url }}" class="badge text-bg-secondary me-1">{{ device }}</a>{% endfor %}
+      </div>
+    {% endif %}
+    {% if service_state.platforms %}
+      <div class="text-secondary small mb-1 mt-2">Platforms</div>
+      <div>
+        {% for platform in service_state.platforms %}<a href="{{ platform.get_absolute_url }}" class="badge text-bg-blue me-1">{{ platform }}</a>{% endfor %}
+      </div>
+    {% endif %}
+    <div class="mt-3">
+      <a href="{{ viewer_url }}" class="btn btn-sm btn-outline-primary"><i class="mdi mdi-transit-connection-variant"></i> In the service viewer</a>
+      {% if diagram_url %}
+        <a href="{{ diagram_url }}" class="btn btn-sm btn-outline-primary"><i class="mdi mdi-sitemap-outline"></i> On the site diagram</a>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,50 @@
+# NetBox with the plugin under development: self-contained (`make start`), and included as is by stacks that
+# use netbox-dwdm (example-orchestrator-optical). Service names carry a `netbox-` prefix so they do not clash
+# with the services of a stack that includes this file.
+services:
+  netbox:
+    build:
+      context: ../
+      dockerfile: develop/Dockerfile
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py collectstatic --no-input &&
+             python manage.py runserver 0.0.0.0:8000"
+    ports:
+      - '8000:8000'
+    depends_on:
+      - netbox-postgres
+      - netbox-redis
+    env_file:
+      - ./dev.env
+    volumes:
+      - ./configuration.py:/opt/netbox/netbox/netbox/configuration.py
+      - ../netbox_dwdm:/source/netbox_dwdm
+    tty: true
+  netbox-worker:
+    build:
+      context: ../
+      dockerfile: develop/Dockerfile
+    command: sh -c "python manage.py rqworker"
+    depends_on:
+      - netbox
+    env_file:
+      - ./dev.env
+    volumes:
+      - ./configuration.py:/opt/netbox/netbox/netbox/configuration.py
+      - ../netbox_dwdm:/source/netbox_dwdm
+    tty: true
+  netbox-postgres:
+    image: postgres:16
+    env_file: dev.env
+    volumes:
+      - pgdata_netbox_dwdm:/var/lib/postgresql/data
+  netbox-redis:
+    image: redis:7-alpine
+    command:
+      - sh
+      - -c  # this is to evaluate the $REDIS_PASSWORD from the env
+      - redis-server --appendonly yes --requirepass $$REDIS_PASSWORD  ## $$ because of docker-compose
+    env_file: ./dev.env
+volumes:
+  pgdata_netbox_dwdm:

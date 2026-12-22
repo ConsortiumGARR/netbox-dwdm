@@ -1,0 +1,95 @@
+{% extends 'base/layout.html' %}
+{% load form_helpers %}
+{% load dwdm %}
+
+{% block title %}{% if object %}Re-route {{ object }}{% else %}Find a route{% endif %}{% endblock %}
+
+{% block content %}
+  <form method="post" class="mb-3">
+    {% csrf_token %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <p class="text-secondary">
+          {% if object %}
+            Routes for {{ object }} with these ends and this band, worked out as if it had none of its
+            cross-connects: its own light counts against nothing. Choosing one replaces its cross-connects.
+          {% else %}
+            The routes go where the hardware sends light; each is checked against every service already
+            there, both ways. Choosing one creates the service and its cross-connects.
+          {% endif %}
+        </p>
+        <div class="row g-3">
+          {% for fieldset in form.fieldsets %}
+            <div class="col-lg-6">{% render_fieldset form fieldset %}</div>
+          {% endfor %}
+        </div>
+        <div class="text-end">
+          <a href="{{ return_url }}" class="btn btn-outline-secondary">Cancel</a>
+          <button type="submit" name="find" class="btn btn-primary"><i class="mdi mdi-routes"></i> Find routes</button>
+        </div>
+      </div>
+    </div>
+
+    {% if searched %}
+      <div class="card">
+        <h2 class="card-header">Routes</h2>
+        {% if candidates %}
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>#</th><th>Hops</th><th>Sites</th><th>New cross-connects</th><th>Shared</th>
+                  <th>Other services' light let in</th>
+                  {% if not form.cleaned_data.frequency_start %}<th>Free spectrum (THz)</th>{% endif %}
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for c in candidates %}
+                  <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ c.hops }}</td>
+                    <td>
+                      {% for s in c.sites %}{{ s.name }}{% if not forloop.last %} → {% endif %}{% endfor %}
+                      <div><a href="{{ c.diagram_url }}" target="_blank" class="small"><i class="mdi mdi-sitemap-outline"></i> On the site diagram</a></div>
+                    </td>
+                    <td>
+                      <details><summary>{{ c.cross_connects|length }}</summary>
+                        <ul class="small mb-0">
+                          {% for x in c.cross_connects %}
+                            <li>{{ x.name }}{% if x.frequency_start %} {{ x.frequency_start|thz }}–{{ x.frequency_end|thz }} THz{% endif %}</li>
+                          {% endfor %}
+                        </ul>
+                      </details>
+                    </td>
+                    <td>{% for x in c.shared_cross_connects %}<div class="small">{{ x.name }}</div>{% empty %}—{% endfor %}</td>
+                    <td>{% for o in c.other_services %}<div class="small">{{ o.name }}</div>{% empty %}—{% endfor %}</td>
+                    {% if not form.cleaned_data.frequency_start %}
+                      <td class="small">{% for f in c.free_spectrum %}<div>{{ f.start|thz }}–{{ f.end|thz }}</div>{% endfor %}</td>
+                    {% endif %}
+                    <td class="text-end text-nowrap">
+                      {% if not form.cleaned_data.frequency_start %}
+                        <input type="number" step="0.000001" name="band_start_{{ c.index }}"
+                               class="form-control form-control-sm d-inline-block w-auto"
+                               placeholder="start, THz" aria-label="Start of the band, THz">
+                      {% endif %}
+                      <button type="submit" name="choose" value="{{ c.choice }}" class="btn btn-sm btn-success">
+                        <i class="mdi mdi-check"></i> {% if object %}Re-route{% else %}Create{% endif %}
+                      </button>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="card-body text-secondary">
+            No route: no way the light can go from one end to the other, both ways and on the same
+            spans, without meeting another service's light, a slot of another service, or something
+            avoided.
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </form>
+{% endblock %}

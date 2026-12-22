@@ -1,0 +1,35 @@
+{% extends "ui/panels/_base.html" %}
+{% block panel_content %}
+  {% if rows %}
+    <table class="table table-hover card-table">
+      <thead>
+        <tr>
+          <th>{% if is_mux %}Client{% else %}Port{% endif %}</th>
+          {% for signal in signals %}<th>Slots at {{ signal }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% if is_mux and line %}
+          <tr>
+            <td>{{ line.name }} <span class="text-secondary small">line</span></td>
+            {% for signal in signals %}<td class="text-secondary">—</td>{% endfor %}
+          </tr>
+        {% endif %}
+        {% for row in rows %}
+          <tr>
+            <td>{% if is_mux %}{{ row.index }}. {% endif %}{{ row.port.name }} <span class="text-secondary small">{{ row.kind }}</span></td>
+            {% for cell in row.cells %}<td>{{ cell }}</td>{% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% if is_mux %}
+      <div class="card-footer text-secondary small">
+        Clients take the line's tributary slots in the natural order of their names, as G.709 says their signal
+        takes in the line's mode. Nothing about slots is stored.
+      </div>
+    {% endif %}
+  {% else %}
+    <div class="card-body text-secondary">No ports.</div>
+  {% endif %}
+{% endblock %}

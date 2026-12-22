@@ -1,0 +1,8 @@
+- {module_type: ROADM degree 1x20 twinWSS, name: add-wss, block_type: wss, grid: itu-flex}
+- {module_type: ROADM degree 1x20 twinWSS, name: tx-amplifier, block_type: amplifier}
+- {module_type: ROADM degree 1x20 twinWSS, name: rx-amplifier, block_type: amplifier}
+- {module_type: ROADM degree 1x20 twinWSS, name: drop-wss, block_type: wss, grid: itu-flex}
+- {module_type: Splitter-combiner card, name: add-combiner, block_type: combiner}
+- {module_type: Splitter-combiner card, name: add-splitter, block_type: splitter}
+- {module_type: Splitter-combiner card, name: drop-combiner, block_type: combiner}
+- {module_type: Splitter-combiner card, name: drop-splitter, block_type: splitter}

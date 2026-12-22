@@ -1,0 +1,93 @@
+/* The site diagram. Colours come from NetBox's theme variables, so it follows light and dark mode. */
+/* The canvas (optical-diagram.css): as tall as the window, with the selection's panel floating over it. */
+.dwdm-site-canvas { height: calc(100vh - 9.5rem); }
+.dwdm-site-diagram svg { font-size: 12px; }
+.dwdm-site-inspector { position: absolute; top: 0.75rem; right: 0.75rem; width: 380px; max-width: calc(100% - 1.5rem); max-height: calc(100% - 1.5rem); overflow: auto; z-index: 3; }
+.dwdm-site-inspector:has(> .dwdm-site-panel:empty) { display: none; }
+.dwdm-site-inspector > .btn-close { position: absolute; top: 0.9rem; right: 0.9rem; z-index: 1; }
+.dwdm-site-inspector .card-title { padding-right: 1.75rem; }
+/* Zoomed out, the text too small to read gives way to the boxes, their names and the cables. */
+.dwdm-far .dwdm-element-name, .dwdm-far .dwdm-slot-label, .dwdm-far .dwdm-pin-name, .dwdm-far .dwdm-unit-small,
+.dwdm-far .dwdm-block-type, .dwdm-far .dwdm-bay text { display: none; }
+.dwdm-very-far .dwdm-unit-type, .dwdm-very-far .dwdm-block-name, .dwdm-very-far .dwdm-external, .dwdm-very-far .dwdm-count { display: none; }
+/* The panel of what is selected: its fields, a pair to a line. */
+.dwdm-site-panel dl.row { display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, max-content) minmax(11rem, 1fr)); column-gap: 1rem; margin: 0; }
+.dwdm-site-panel dl.row > * { width: auto; max-width: none; padding: 0; margin: 0; }
+.dwdm-site-panel dl.row > ul { grid-column: 1 / -1; }
+.dwdm-site-panel dl.row > dt { color: var(--tblr-secondary, #667); font-weight: normal; }
+.dwdm-group-box { fill: none; stroke: var(--tblr-border-color, #ccd); stroke-dasharray: 6 4; }
+.dwdm-group-vc .dwdm-group-box { stroke: var(--tblr-primary, #00857d); }
+.dwdm-group-name { font-weight: 600; fill: var(--tblr-secondary, #667); font-size: 24px; }
+.dwdm-unit-box { fill: var(--tblr-bg-surface, #fff); stroke: var(--tblr-border-color, #ccd); cursor: pointer; }
+.dwdm-module > .dwdm-unit-box { fill: var(--tblr-bg-surface-secondary, #f6f8fb); }
+/* The diagram's own text is twice the pads' 12px (TEXT in site-diagram.js). */
+.dwdm-unit-name { font-weight: 600; fill: var(--tblr-body-color, #222); cursor: pointer; font-size: 24px; }
+.dwdm-unit-type, .dwdm-row-kind, .dwdm-external { fill: var(--tblr-secondary, #667); }
+.dwdm-unit-type, .dwdm-external { font-size: 24px; }
+/* An external end's label may cross lines and boxes near its pad: a halo keeps it legible. */
+.dwdm-external { paint-order: stroke; stroke: var(--tblr-bg-surface, #fff); stroke-width: 0.25em; stroke-linejoin: round; }
+/* A pluggable's type, by its pad, in the pads' text. */
+.dwdm-unit-small { fill: var(--tblr-secondary, #667); font-size: 11px; cursor: pointer; }
+.dwdm-toggle { cursor: pointer; }
+.dwdm-toggle-box { fill: var(--tblr-bg-surface-secondary, #f6f8fb); stroke: var(--tblr-border-color, #ccd); }
+.dwdm-toggle-sign { fill: var(--tblr-body-color, #222); font-weight: 700; font-size: 24px; }
+.dwdm-row { cursor: pointer; }
+.dwdm-row-box { fill: transparent; }
+.dwdm-row:hover .dwdm-row-box { fill: var(--tblr-bg-surface-secondary, #f6f8fb); }
+.dwdm-row-name { fill: var(--tblr-body-color, #222); }
+.dwdm-row-kind { font-size: 10px; }
+.dwdm-bay { cursor: pointer; }
+.dwdm-bay-box { fill: none; stroke: var(--tblr-border-color, #ccd); stroke-dasharray: 3 3; }
+.dwdm-bay:hover .dwdm-bay-box { stroke: var(--tblr-secondary, #667); }
+.dwdm-block { cursor: pointer; }
+.dwdm-edge { cursor: pointer; }
+.dwdm-link.dwdm-cable { stroke: var(--tblr-body-color, #222); stroke-width: 1.5; }
+.dwdm-link.dwdm-mapping { stroke: var(--tblr-secondary, #667); stroke-width: 1; stroke-dasharray: 3 2; }
+.dwdm-link.dwdm-join { stroke: var(--tblr-orange, #f76707); stroke-dasharray: 5 3; }
+.dwdm-count { fill: var(--tblr-body-color, #222); font-weight: 600; font-size: 22px; }
+/* A cable's type and profile, on a label at its middle; click it to change them. */
+.dwdm-cable-pill { fill: var(--tblr-bg-surface, #fff); stroke: var(--tblr-secondary, #667); stroke-width: 1; }
+.dwdm-cable-text { fill: var(--tblr-body-color, #222); font-size: 18px; }
+.dwdm-cable-missing, .dwdm-cable-dot { fill: var(--tblr-secondary, #667); }
+.dwdm-cable-missing { font-style: italic; }
+.dwdm-cable-label { cursor: pointer; }
+.dwdm-cable-label-editable:hover .dwdm-cable-pill { stroke: var(--tblr-primary, #00857d); stroke-width: 2; }
+.dwdm-cable-label.dwdm-on-path .dwdm-cable-pill { stroke: var(--tblr-primary, #00857d); }
+.dwdm-tracing .dwdm-cable-label:not(.dwdm-on-path) { opacity: 0.2; }
+.dwdm-very-far .dwdm-cable-label { display: none; }
+.dropdown-menu.show.dwdm-cable-menu { position: absolute; z-index: 5; display: flex; max-height: 60%; padding: 0; }
+.dwdm-cable-menu-column { overflow: auto; padding: 0.25rem 0; min-width: 11rem; }
+.dwdm-cable-menu-column + .dwdm-cable-menu-column { border-left: 1px solid var(--tblr-border-color, #ccd); }
+.dwdm-cable-menu-title { font-weight: 600; color: var(--tblr-body-color, #222); }
+/* Selection and trace: what is on the path stands out, the rest fades. */
+.dwdm-tracing .dwdm-edge:not(.dwdm-on-path), .dwdm-tracing .dwdm-pin:not(.dwdm-on-path) { opacity: 0.2; }
+.dwdm-on-path > .dwdm-unit-box, .dwdm-on-path > .dwdm-block-box, .dwdm-row.dwdm-on-path .dwdm-row-box { stroke: var(--tblr-primary, #00857d); stroke-width: 2; }
+.dwdm-row.dwdm-on-path .dwdm-row-box { fill: var(--tblr-primary-lt, #e6f3f2); }
+.dwdm-edge.dwdm-on-path .dwdm-link { stroke: var(--tblr-primary, #00857d); stroke-width: 3; }
+.dwdm-pin.dwdm-on-path { fill: var(--tblr-primary, #00857d); }
+.dwdm-selected > .dwdm-unit-box, .dwdm-selected > .dwdm-block-box, .dwdm-row.dwdm-selected .dwdm-row-box, .dwdm-bay.dwdm-selected .dwdm-bay-box { stroke: var(--tblr-orange, #f76707); stroke-width: 3; }
+.dwdm-edge.dwdm-selected .dwdm-link { stroke: var(--tblr-orange, #f76707); stroke-width: 3; }
+.dwdm-pin.dwdm-selected { stroke: var(--tblr-orange, #f76707); stroke-width: 3; }
+.dwdm-link.dwdm-xc { stroke: var(--tblr-primary, #00857d); stroke-width: 2; stroke-dasharray: 8 3; }
+.dwdm-link.dwdm-xc.dwdm-digital { stroke: var(--tblr-purple, #ae3ec9); }
+.dwdm-pin { cursor: crosshair; }
+.dwdm-row { touch-action: none; }
+/* Pads: a unit's components on its border, drawn as on its type's Optical Internals tab. */
+.dwdm-site-diagram .dwdm-movable { cursor: pointer; }
+.dwdm-pad { cursor: pointer; touch-action: none; }
+.dwdm-open > .dwdm-unit-box { fill: var(--tblr-bg-surface, #fff); stroke: var(--tblr-secondary, #667); stroke-width: 1.5; }
+/* Each device type and module type its own background (its hue is set on the unit), light or dark. */
+.dwdm-typed > .dwdm-unit-box { fill: hsl(var(--dwdm-hue) 65% 93%); }
+.dwdm-typed.dwdm-open > .dwdm-unit-box { fill: hsl(var(--dwdm-hue) 55% 96%); }
+[data-bs-theme=dark] .dwdm-typed > .dwdm-unit-box { fill: hsl(var(--dwdm-hue) 30% 22%); }
+[data-bs-theme=dark] .dwdm-typed.dwdm-open > .dwdm-unit-box { fill: hsl(var(--dwdm-hue) 25% 17%); }
+.dwdm-pad.dwdm-on-path .dwdm-element-box, .dwdm-slot.dwdm-on-path { stroke: var(--tblr-primary, #00857d); stroke-width: 2.5; }
+.dwdm-pad.dwdm-on-path .dwdm-element-box { fill: var(--tblr-primary-lt, #e6f3f2); }
+.dwdm-pad.dwdm-selected .dwdm-element-box { stroke: var(--tblr-orange, #f76707); stroke-width: 3; }
+.dwdm-tracing .dwdm-edge-link:not(.dwdm-on-path) { opacity: 0.2; }
+.dwdm-picked > .dwdm-unit-box { stroke: var(--tblr-orange, #f76707); stroke-width: 3; stroke-dasharray: 8 4; }
+/* Zoomed out, each unit's name is drawn again at a size the screen can show, over the boxes. */
+.dwdm-far-names { display: none; }
+.dwdm-far .dwdm-far-names { display: inline; }
+.dwdm-far .dwdm-unit-name, .dwdm-far .dwdm-unit-type, .dwdm-far .dwdm-toggle { display: none; }
+.dwdm-far-name { font-weight: 600; fill: var(--tblr-body-color, #222); cursor: pointer; paint-order: stroke; stroke: var(--tblr-bg-surface, #fff); stroke-width: 0.25em; stroke-linejoin: round; }

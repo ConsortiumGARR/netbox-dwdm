@@ -1,0 +1,28 @@
+{% load dwdm %}
+<div class="card">
+  <h2 class="card-header">Spectrum</h2>
+  <table class="table table-hover card-table">
+    <thead>
+      <tr><th>Fibre</th><th>Light on it</th><th>Free</th></tr>
+    </thead>
+    <tbody>
+      {% for fibre in fibres %}
+        <tr>
+          <td>
+            <a href="{{ fibre.row.get_absolute_url }}">{% if fibre.row.position and object.positions > 1 %}#{{ fibre.row.position }} {% endif %}{{ fibre.row.get_direction_display }}</a>
+            {% if fibre.row.pin %}<span class="text-secondary small">{{ fibre.row.pin }}</span>{% endif %}
+          </td>
+          <td>
+            {% for claim in fibre.occupied %}
+              <div><a href="{{ claim.spectrum_service.get_absolute_url }}">{{ claim.spectrum_service }}</a>
+                {% if claim.from_a %}A→Z{% else %}Z→A{% endif %} {{ claim.frequency_start|thz }}–{{ claim.frequency_end|thz }} THz</div>
+            {% empty %}
+              <span class="text-secondary">None</span>
+            {% endfor %}
+          </td>
+          <td>{% for band in fibre.free %}<div>{{ band.label }}</div>{% empty %}<span class="text-secondary">Nothing</span>{% endfor %}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

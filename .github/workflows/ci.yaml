@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/ruff-action@v3
+        with:
+          version: "0.14.14"
+          src: netbox_dwdm
+
+  package:
+    name: Package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - name: Check that the wheel holds every part of the plugin
+        run: |
+          python - <<'EOF'
+          import glob, zipfile
+          names = set(zipfile.ZipFile(glob.glob("dist/*.whl")[0]).namelist())
+          wanted = ["netbox_dwdm/api/urls.py", "netbox_dwdm/graphql/schema.py", "netbox_dwdm/migrations/0001_initial.py",
+                    "netbox_dwdm/static/netbox_dwdm/site-diagram.js", "netbox_dwdm/static/netbox_dwdm/vendor/elkjs/elk.bundled.js",
+                    "netbox_dwdm/static/netbox_dwdm/vendor/elkjs/LICENSE.md"]
+          missing = [n for n in wanted if n not in names]
+          missing += [] if any(n.startswith("netbox_dwdm/sql/") for n in names) else ["netbox_dwdm/sql/*.sql"]
+          missing += [] if any(n.startswith("netbox_dwdm/templates/") for n in names) else ["netbox_dwdm/templates/*"]
+          assert not missing, f"missing from the wheel: {missing}"
+          EOF
+
+  test:
+    name: Tests (NetBox ${{ matrix.netbox }})
+    runs-on: ubuntu-latest
+    needs: lint
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # The NetBox releases this version of the plugin supports (COMPATIBILITY.md).
+        netbox: ["v4.7.5"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the development image
+        run: make cbuild NETBOX_VER=${{ matrix.netbox }}
+      - name: Check for missing migrations
+        run: >-
+          docker compose -f develop/docker-compose.yml -p netbox_dwdm run --rm netbox
+          python manage.py makemigrations --check --dry-run netbox_dwdm
+      - name: Run the tests (all but the ones tagged slow)
+        run: make test NETBOX_VER=${{ matrix.netbox }}

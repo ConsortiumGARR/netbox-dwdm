@@ -1,0 +1,3 @@
+- {module_type: Transponder card with embedded lines, name: SW, kind: switch, interface_templates: "LINE {module}/1,LINE {module}/2", module_bay_templates: "TRIB 1,TRIB 2,TRIB 3,TRIB 4,TRIB 5,TRIB 6,TRIB 7,TRIB 8,TRIB 9,TRIB 10,TRIB 11,TRIB 12,TRIB 13,TRIB 14,TRIB 15,TRIB 16"}
+- {module_type: Transponder card with pluggable lines, name: MUX1, kind: mux, line_module_bay_template: LINE 1, client_signal: 100ge, module_bay_templates: "TRIB 1,TRIB 2"}
+- {module_type: Transponder card with pluggable lines, name: MUX2, kind: mux, line_module_bay_template: LINE 2, client_signal: 100ge, module_bay_templates: "TRIB 3,TRIB 4"}

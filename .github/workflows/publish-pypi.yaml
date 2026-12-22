@@ -1,0 +1,45 @@
+# Publishes to PyPI when a tag vX.Y.Z is pushed, by trusted publishing: no token is stored.
+# One-time setup on PyPI: add a trusted publisher for this repository, workflow
+# `publish-pypi.yaml`, environment `pypi` (https://docs.pypi.org/trusted-publishers/).
+name: Publish to PyPI
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check that the tag is the version in netbox_dwdm/version.py
+        run: |
+          version=$(python -c 'exec(open("netbox_dwdm/version.py").read()); print(__version__)')
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME, version $version"; exit 1; }
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/netbox-dwdm
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

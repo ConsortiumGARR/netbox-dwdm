@@ -1,0 +1,4 @@
+- {module_type: ROADM degree 1x20 twinWSS, source_block: add-wss, source_pin: OUT, target_block: tx-amplifier, target_pin: IN}
+- {module_type: ROADM degree 1x20 twinWSS, source_block: rx-amplifier, source_pin: OUT, target_block: drop-wss, target_pin: IN}
+- {module_type: Splitter-combiner card, source_block: add-combiner, source_pin: OUT, target_block: add-splitter, target_pin: IN}
+- {module_type: Splitter-combiner card, source_block: drop-combiner, source_pin: OUT, target_block: drop-splitter, target_pin: IN}

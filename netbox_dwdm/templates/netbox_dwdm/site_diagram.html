@@ -1,0 +1,80 @@
+{% extends 'base/layout.html' %}
+{% load dwdm %}
+{% load form_helpers %}
+
+{# The service viewer too: the same page, its form a service. #}
+{% block title %}{{ title|default:"Site diagram" }}{% endblock %}
+
+{% block content %}
+  {# A canvas as tall as the window: the scope and filters fold into the bar above it. #}
+  {% with summary=form.summary %}
+  <div class="card dwdm-site-workspace">
+    <div class="card-header d-flex flex-wrap align-items-center gap-2 py-2">
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-dwdm-filters aria-controls="dwdm-site-filters" aria-expanded="{{ summary|yesno:'false,true' }}" title="{% if title %}The service to draw{% else %}Scope, filters and the service to light up{% endif %}">
+        <i class="mdi mdi-filter-variant"></i>
+        {% if summary %}{{ summary|join:" · " }}{% else %}{{ choose|default:"Choose what to draw" }}{% endif %}
+        <i class="mdi mdi-chevron-down"></i>
+      </button>
+      <span id="dwdm-site-status" class="text-secondary small me-auto"></span>
+      <button type="button" class="btn btn-sm btn-outline-secondary d-none" data-dwdm-view="undo" title="Undo the last change (Ctrl+Z)"><i class="mdi mdi-undo-variant"></i> Undo</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary d-none" data-dwdm-view="auto" title="Forget where units were put and how they were turned, and lay everything out again; save to keep it"><i class="mdi mdi-auto-fix"></i> Auto layout</button>
+      <button type="button" class="btn btn-sm btn-success d-none" data-dwdm-view="save" title="Keep this view for everyone, under a name: the scope, the filters, where units are, how they are turned, which are open"><i class="mdi mdi-content-save"></i> Save view</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary d-none" data-dwdm-view="save-as" title="Keep these filters and this arrangement as another view, under a new name"><i class="mdi mdi-content-save-plus"></i> Save as new</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary d-none" data-dwdm-view="discard" title="Back to the view as it was saved, its filters too"><i class="mdi mdi-undo"></i> Discard</button>
+      <button type="button" class="btn btn-sm btn-outline-danger d-none" data-dwdm-view="reset" title="Delete this saved view, for everyone, and go back to the automatic one"><i class="mdi mdi-backup-restore"></i> Reset view</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-dwdm-help aria-controls="dwdm-site-help" title="How to move around and what the keys do (?)"><i class="mdi mdi-help-circle-outline"></i></button>
+    </div>
+    <form method="get" id="dwdm-site-filters" class="card-body border-bottom{% if summary %} d-none{% endif %}">
+      <div class="row g-3">
+        {% for fieldset in form.fieldsets %}
+          <div class="col-lg-4">{% render_fieldset form fieldset %}</div>
+        {% endfor %}
+      </div>
+      <div class="text-end">
+        <a href="{{ request.path }}" class="btn btn-outline-secondary">Reset</a>
+        <button type="submit" class="btn btn-primary"><i class="mdi mdi-check"></i> Show</button>
+      </div>
+    </form>
+    <div class="dwdm-canvas dwdm-site-canvas">
+      <div class="dwdm-site-diagram dwdm-grid" data-dwdm-site-diagram="dwdm-site-config"></div>
+      <div class="dwdm-site-inspector card shadow">
+        <button type="button" class="btn-close" data-dwdm-close aria-label="Close" title="Close (Esc)"></button>
+        <div id="dwdm-site-panel" class="dwdm-site-panel"></div>
+      </div>
+      <div id="dwdm-site-help" class="dwdm-canvas-help card shadow d-none">
+        <div class="card-body small">
+          <h5 class="card-title">Moving around</h5>
+          <dl class="mb-0">
+            <dt>Drag the background</dt><dd>Move the view (or drag with the middle button, or hold Space)</dd>
+            <dt>Wheel, trackpad</dt><dd>Scroll; Shift + wheel scrolls sideways</dd>
+            <dt>Ctrl + wheel, pinch</dt><dd>Zoom about the pointer</dd>
+            <dt>Shift + 1</dt><dd>Fit everything</dd>
+            <dt>F, Shift + 2</dt><dd>Zoom to what is selected</dd>
+            <dt>Ctrl + / Ctrl − / Ctrl 0</dt><dd>Zoom in, out, back to 100%</dd>
+            <dt>Click</dt><dd>Select, and light up where it leads</dd>
+            <dt>Double-click a box</dt><dd>Zoom to it</dd>
+            <dt>Drag a box</dt><dd>Move it, snapped to the grid (a module stays inside its parent); turn or mirror it from the panel on the right</dd>
+            <dt>Shift-click boxes</dt><dd>Pick several, to align or spread them</dd>
+            <dt>Drag a port to a port</dt><dd>Add a cable</dd>
+            <dt>Esc</dt><dd>Let go of what is selected</dd>
+            <dt>Ctrl + Z</dt><dd>Undo</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="dwdm-canvas-zoom btn-group btn-group-sm shadow-sm" role="group" aria-label="Zoom">
+        <button type="button" class="btn btn-light" data-dwdm-zoom="out" title="Zoom out (Ctrl −)"><i class="mdi mdi-minus"></i></button>
+        <button type="button" class="btn btn-light dwdm-zoom-level" data-dwdm-zoom="reset" title="Back to 100% (Ctrl 0)">100%</button>
+        <button type="button" class="btn btn-light" data-dwdm-zoom="in" title="Zoom in (Ctrl +)"><i class="mdi mdi-plus"></i></button>
+        <button type="button" class="btn btn-light" data-dwdm-zoom="fit" title="Fit everything (Shift 1)"><i class="mdi mdi-fit-to-page-outline"></i></button>
+      </div>
+    </div>
+  </div>
+  {% endwith %}
+  {{ config|json_script:"dwdm-site-config" }}
+  <link rel="stylesheet" href="{% dwdm_static 'netbox_dwdm/optical-diagram.css' %}">
+  <link rel="stylesheet" href="{% dwdm_static 'netbox_dwdm/site-diagram.css' %}">
+  <script src="{% dwdm_static 'netbox_dwdm/vendor/elkjs/elk.bundled.js' %}" defer></script>
+  <script src="{% dwdm_static 'netbox_dwdm/diagram-common.js' %}" defer></script>
+  <script src="{% dwdm_static 'netbox_dwdm/optical-diagram.js' %}" defer></script>
+  <script src="{% dwdm_static 'netbox_dwdm/site-diagram.js' %}" defer></script>
+{% endblock %}

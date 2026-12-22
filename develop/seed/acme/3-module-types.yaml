@@ -1,0 +1,162 @@
+---
+manufacturer: Acme
+model: ROADM degree 1x20 twinWSS
+description: One ROADM degree - an add WSS and a drop WSS of 20 ports each, one amplifier each way
+
+front-ports:
+  - {name: "LINE {module}/1", type: lc, positions: 1, description: The line fibre pair}
+  - {name: "SYS {module}/1", type: mpo, positions: 4, description: WSS ports S1 to S4, one per position}
+  - {name: "SYS {module}/2", type: mpo, positions: 4, description: WSS ports S5 to S8, one per position}
+  - {name: "SYS {module}/3", type: mpo, positions: 4, description: WSS ports S9 to S12, one per position}
+  - {name: "SYS {module}/4", type: mpo, positions: 4, description: WSS ports S13 to S16, one per position}
+  - {name: "SYS {module}/5", type: mpo, positions: 4, description: WSS ports S17 to S20, one per position}
+
+---
+manufacturer: Acme
+model: Splitter-combiner card
+description: Colorless, directionless add/drop - 16 ports, each to and from four degrees
+comments: >-
+  Passive. The add ports are combined and split to the four degrees; what the four degrees drop is
+  combined and split to every drop port. The WSS of each degree choose what goes where.
+
+front-ports:
+  - {name: "SYS {module}/1", type: mpo, positions: 4, description: One degree per position}
+  - {name: "ADD-DROP {module}/1", type: lc, positions: 1, description: Add/drop port}
+  - {name: "ADD-DROP {module}/2", type: lc, positions: 1, description: Add/drop port}
+  - {name: "ADD-DROP {module}/3", type: lc, positions: 1, description: Add/drop port}
+  - {name: "ADD-DROP {module}/4", type: lc, positions: 1, description: Add/drop port}
+  - {name: "ADD-DROP {module}/5", type: lc, positions: 1, description: Add/drop port}
+  - {name: "ADD-DROP {module}/6", type: lc, positions: 1, description: Add/drop port}
+  - {name: "ADD-DROP {module}/7", type: lc, positions: 1, description: Add/drop port}
+  - {name: "ADD-DROP {module}/8", type: lc, positions: 1, description: Add/drop port}
+  - {name: "ADD-DROP {module}/9", type: lc, positions: 1, description: Add/drop port}
+  - {name: "ADD-DROP {module}/10", type: lc, positions: 1, description: Add/drop port}
+  - {name: "ADD-DROP {module}/11", type: lc, positions: 1, description: Add/drop port}
+  - {name: "ADD-DROP {module}/12", type: lc, positions: 1, description: Add/drop port}
+  - {name: "ADD-DROP {module}/13", type: lc, positions: 1, description: Add/drop port}
+  - {name: "ADD-DROP {module}/14", type: lc, positions: 1, description: Add/drop port}
+  - {name: "ADD-DROP {module}/15", type: lc, positions: 1, description: Add/drop port}
+  - {name: "ADD-DROP {module}/16", type: lc, positions: 1, description: Add/drop port}
+
+---
+manufacturer: Acme
+model: Shuffle Panel
+description: Passive panel of eight MPO connectors - position n of connector m meets position m of connector 4 + n
+
+front-ports:
+  - {name: "MPO {module}/1", type: mpo, positions: 4, description: First bank}
+  - {name: "MPO {module}/2", type: mpo, positions: 4, description: First bank}
+  - {name: "MPO {module}/3", type: mpo, positions: 4, description: First bank}
+  - {name: "MPO {module}/4", type: mpo, positions: 4, description: First bank}
+
+rear-ports:
+  - {name: "MPO {module}/5", type: mpo, positions: 4, description: Second bank}
+  - {name: "MPO {module}/6", type: mpo, positions: 4, description: Second bank}
+  - {name: "MPO {module}/7", type: mpo, positions: 4, description: Second bank}
+  - {name: "MPO {module}/8", type: mpo, positions: 4, description: Second bank}
+
+port-mappings:
+  - {front_port: "MPO {module}/1", front_port_position: 1, rear_port: "MPO {module}/5", rear_port_position: 1}
+  - {front_port: "MPO {module}/1", front_port_position: 2, rear_port: "MPO {module}/6", rear_port_position: 1}
+  - {front_port: "MPO {module}/1", front_port_position: 3, rear_port: "MPO {module}/7", rear_port_position: 1}
+  - {front_port: "MPO {module}/1", front_port_position: 4, rear_port: "MPO {module}/8", rear_port_position: 1}
+  - {front_port: "MPO {module}/2", front_port_position: 1, rear_port: "MPO {module}/5", rear_port_position: 2}
+  - {front_port: "MPO {module}/2", front_port_position: 2, rear_port: "MPO {module}/6", rear_port_position: 2}
+  - {front_port: "MPO {module}/2", front_port_position: 3, rear_port: "MPO {module}/7", rear_port_position: 2}
+  - {front_port: "MPO {module}/2", front_port_position: 4, rear_port: "MPO {module}/8", rear_port_position: 2}
+  - {front_port: "MPO {module}/3", front_port_position: 1, rear_port: "MPO {module}/5", rear_port_position: 3}
+  - {front_port: "MPO {module}/3", front_port_position: 2, rear_port: "MPO {module}/6", rear_port_position: 3}
+  - {front_port: "MPO {module}/3", front_port_position: 3, rear_port: "MPO {module}/7", rear_port_position: 3}
+  - {front_port: "MPO {module}/3", front_port_position: 4, rear_port: "MPO {module}/8", rear_port_position: 3}
+  - {front_port: "MPO {module}/4", front_port_position: 1, rear_port: "MPO {module}/5", rear_port_position: 4}
+  - {front_port: "MPO {module}/4", front_port_position: 2, rear_port: "MPO {module}/6", rear_port_position: 4}
+  - {front_port: "MPO {module}/4", front_port_position: 3, rear_port: "MPO {module}/7", rear_port_position: 4}
+  - {front_port: "MPO {module}/4", front_port_position: 4, rear_port: "MPO {module}/8", rear_port_position: 4}
+
+---
+manufacturer: Acme
+model: OLS CTRL card
+description: Controller of the Modular Line System Chassis
+
+interfaces:
+  - {name: "MGMT {module}/1", type: 1000base-t, mgmt_only: true}
+
+---
+manufacturer: Acme
+model: TRX CTRL card
+description: Controller of the Modular Transponder Chassis
+
+interfaces:
+  - {name: "MGMT {module}/1", type: 1000base-t, mgmt_only: true}
+
+---
+manufacturer: Acme
+model: Transponder card with embedded lines
+description: Two built-in coherent lines, 16 QSFP28/QSFP-DD client cages, an ODU switch between them
+
+interfaces:
+  - {name: "LINE {module}/1", type: other, description: Coherent line}
+  - {name: "LINE {module}/2", type: other, description: Coherent line}
+
+module-bays:
+  - {name: "TRIB 1", position: "TRIB {module}/1"}
+  - {name: "TRIB 2", position: "TRIB {module}/2"}
+  - {name: "TRIB 3", position: "TRIB {module}/3"}
+  - {name: "TRIB 4", position: "TRIB {module}/4"}
+  - {name: "TRIB 5", position: "TRIB {module}/5"}
+  - {name: "TRIB 6", position: "TRIB {module}/6"}
+  - {name: "TRIB 7", position: "TRIB {module}/7"}
+  - {name: "TRIB 8", position: "TRIB {module}/8"}
+  - {name: "TRIB 9", position: "TRIB {module}/9"}
+  - {name: "TRIB 10", position: "TRIB {module}/10"}
+  - {name: "TRIB 11", position: "TRIB {module}/11"}
+  - {name: "TRIB 12", position: "TRIB {module}/12"}
+  - {name: "TRIB 13", position: "TRIB {module}/13"}
+  - {name: "TRIB 14", position: "TRIB {module}/14"}
+  - {name: "TRIB 15", position: "TRIB {module}/15"}
+  - {name: "TRIB 16", position: "TRIB {module}/16"}
+
+---
+manufacturer: Acme
+model: Transponder card with pluggable lines
+description: Two CFP2 line cages, four QSFP28 client cages, a fixed ODU mux per line
+
+module-bays:
+  - {name: "LINE 1", position: "LINE {module}/1"}
+  - {name: "LINE 2", position: "LINE {module}/2"}
+  - {name: "TRIB 1", position: "TRIB {module}/1"}
+  - {name: "TRIB 2", position: "TRIB {module}/2"}
+  - {name: "TRIB 3", position: "TRIB {module}/3"}
+  - {name: "TRIB 4", position: "TRIB {module}/4"}
+
+---
+manufacturer: Acme
+model: CFP2-DCO 200G
+description: Coherent line pluggable
+
+interfaces:
+  - {name: "{module}", type: other}
+
+---
+manufacturer: Acme
+model: QSFP-DD 400G ZR+
+description: Coherent pluggable for routers
+
+interfaces:
+  - {name: "{module}", type: other}
+
+---
+manufacturer: Acme
+model: QSFP-DD 400G SR4
+description: Grey 400GE pluggable
+
+interfaces:
+  - {name: "{module}", type: other}
+
+---
+manufacturer: Acme
+model: QSFP28 100G LR4
+description: Grey 100GE pluggable
+
+interfaces:
+  - {name: "{module}", type: other}

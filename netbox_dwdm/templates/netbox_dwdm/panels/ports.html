@@ -1,0 +1,50 @@
+{% extends "ui/panels/_base.html" %}
+{% block panel_content %}
+  {% if rows %}
+    <table class="table table-hover card-table">
+      <thead>
+        <tr>
+          <th>Port</th>
+          <th>Position</th>
+          <th>In (Rx)</th>
+          <th>Out (Tx)</th>
+          <th>Transceiver</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <td>
+              <a href="{{ row.element.url }}">{{ row.element.name }}</a>
+              <span class="text-secondary small">{{ row.element.kind_label }}</span>
+            </td>
+            <td>{% if row.element.kind != "dcim.interface" %}{{ row.position }}{% endif %}</td>
+            {% if row.bidi %}
+              <td colspan="2">
+                <a href="{{ row.bidi.get_absolute_url }}">{% if row.bidi.optical_block %}{{ row.bidi.optical_block.name }}.{% endif %}{{ row.bidi.name }}</a>
+                <span class="text-secondary small">BiDi, one fibre both ways</span>
+              </td>
+            {% else %}
+            {% for slot in row.slots %}
+              <td>
+                {% if slot.pin %}
+                  <a href="{{ slot.pin.get_absolute_url }}">{% if slot.pin.optical_block %}{{ slot.pin.optical_block.name }}.{% endif %}{{ slot.pin.name }}</a>
+                {% elif slot.add_url %}
+                  <a href="{{ slot.add_url }}" class="text-secondary" title="Add a pin here"><i class="mdi mdi-plus-thick"></i> Add</a>
+                {% else %}
+                  <span class="text-secondary">Free</span>
+                {% endif %}
+              </td>
+            {% endfor %}
+            {% endif %}
+            <td>
+              {% if row.transceiver %}<a href="{{ row.transceiver.get_absolute_url }}">{{ row.transceiver }}</a>{% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="card-body text-secondary">No ports or interfaces.</div>
+  {% endif %}
+{% endblock %}

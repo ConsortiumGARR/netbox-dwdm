@@ -1,0 +1,5 @@
+recursive-include netbox_dwdm/templates *.html
+recursive-include netbox_dwdm/tests *.json
+recursive-include netbox_dwdm/static *.js *.css
+recursive-include netbox_dwdm/sql *.sql
+include netbox_dwdm/static/netbox_dwdm/vendor/elkjs/LICENSE.md netbox_dwdm/static/netbox_dwdm/vendor/elkjs/README.md

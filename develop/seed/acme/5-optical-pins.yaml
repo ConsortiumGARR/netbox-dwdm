@@ -1,0 +1,90 @@
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: add-wss, name: S1, direction: in, front_port_template: "SYS {module}/1", port_position: 1}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: add-wss, name: S2, direction: in, front_port_template: "SYS {module}/1", port_position: 2}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: add-wss, name: S3, direction: in, front_port_template: "SYS {module}/1", port_position: 3}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: add-wss, name: S4, direction: in, front_port_template: "SYS {module}/1", port_position: 4}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: add-wss, name: S5, direction: in, front_port_template: "SYS {module}/2", port_position: 1}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: add-wss, name: S6, direction: in, front_port_template: "SYS {module}/2", port_position: 2}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: add-wss, name: S7, direction: in, front_port_template: "SYS {module}/2", port_position: 3}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: add-wss, name: S8, direction: in, front_port_template: "SYS {module}/2", port_position: 4}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: add-wss, name: S9, direction: in, front_port_template: "SYS {module}/3", port_position: 1}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: add-wss, name: S10, direction: in, front_port_template: "SYS {module}/3", port_position: 2}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: add-wss, name: S11, direction: in, front_port_template: "SYS {module}/3", port_position: 3}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: add-wss, name: S12, direction: in, front_port_template: "SYS {module}/3", port_position: 4}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: add-wss, name: S13, direction: in, front_port_template: "SYS {module}/4", port_position: 1}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: add-wss, name: S14, direction: in, front_port_template: "SYS {module}/4", port_position: 2}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: add-wss, name: S15, direction: in, front_port_template: "SYS {module}/4", port_position: 3}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: add-wss, name: S16, direction: in, front_port_template: "SYS {module}/4", port_position: 4}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: add-wss, name: S17, direction: in, front_port_template: "SYS {module}/5", port_position: 1}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: add-wss, name: S18, direction: in, front_port_template: "SYS {module}/5", port_position: 2}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: add-wss, name: S19, direction: in, front_port_template: "SYS {module}/5", port_position: 3}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: add-wss, name: S20, direction: in, front_port_template: "SYS {module}/5", port_position: 4}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: add-wss, name: OUT, direction: out}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: drop-wss, name: S1, direction: out, front_port_template: "SYS {module}/1", port_position: 1}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: drop-wss, name: S2, direction: out, front_port_template: "SYS {module}/1", port_position: 2}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: drop-wss, name: S3, direction: out, front_port_template: "SYS {module}/1", port_position: 3}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: drop-wss, name: S4, direction: out, front_port_template: "SYS {module}/1", port_position: 4}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: drop-wss, name: S5, direction: out, front_port_template: "SYS {module}/2", port_position: 1}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: drop-wss, name: S6, direction: out, front_port_template: "SYS {module}/2", port_position: 2}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: drop-wss, name: S7, direction: out, front_port_template: "SYS {module}/2", port_position: 3}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: drop-wss, name: S8, direction: out, front_port_template: "SYS {module}/2", port_position: 4}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: drop-wss, name: S9, direction: out, front_port_template: "SYS {module}/3", port_position: 1}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: drop-wss, name: S10, direction: out, front_port_template: "SYS {module}/3", port_position: 2}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: drop-wss, name: S11, direction: out, front_port_template: "SYS {module}/3", port_position: 3}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: drop-wss, name: S12, direction: out, front_port_template: "SYS {module}/3", port_position: 4}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: drop-wss, name: S13, direction: out, front_port_template: "SYS {module}/4", port_position: 1}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: drop-wss, name: S14, direction: out, front_port_template: "SYS {module}/4", port_position: 2}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: drop-wss, name: S15, direction: out, front_port_template: "SYS {module}/4", port_position: 3}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: drop-wss, name: S16, direction: out, front_port_template: "SYS {module}/4", port_position: 4}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: drop-wss, name: S17, direction: out, front_port_template: "SYS {module}/5", port_position: 1}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: drop-wss, name: S18, direction: out, front_port_template: "SYS {module}/5", port_position: 2}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: drop-wss, name: S19, direction: out, front_port_template: "SYS {module}/5", port_position: 3}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: drop-wss, name: S20, direction: out, front_port_template: "SYS {module}/5", port_position: 4}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: drop-wss, name: IN, direction: in}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: tx-amplifier, name: IN, direction: in}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: tx-amplifier, name: OUT, direction: out, front_port_template: "LINE {module}/1", port_position: 1}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: rx-amplifier, name: IN, direction: in, front_port_template: "LINE {module}/1", port_position: 1}
+- {module_type: ROADM degree 1x20 twinWSS, optical_block: rx-amplifier, name: OUT, direction: out}
+- {module_type: Splitter-combiner card, optical_block: add-combiner, name: A1, direction: in, front_port_template: "ADD-DROP {module}/1", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: add-combiner, name: A2, direction: in, front_port_template: "ADD-DROP {module}/2", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: add-combiner, name: A3, direction: in, front_port_template: "ADD-DROP {module}/3", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: add-combiner, name: A4, direction: in, front_port_template: "ADD-DROP {module}/4", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: add-combiner, name: A5, direction: in, front_port_template: "ADD-DROP {module}/5", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: add-combiner, name: A6, direction: in, front_port_template: "ADD-DROP {module}/6", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: add-combiner, name: A7, direction: in, front_port_template: "ADD-DROP {module}/7", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: add-combiner, name: A8, direction: in, front_port_template: "ADD-DROP {module}/8", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: add-combiner, name: A9, direction: in, front_port_template: "ADD-DROP {module}/9", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: add-combiner, name: A10, direction: in, front_port_template: "ADD-DROP {module}/10", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: add-combiner, name: A11, direction: in, front_port_template: "ADD-DROP {module}/11", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: add-combiner, name: A12, direction: in, front_port_template: "ADD-DROP {module}/12", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: add-combiner, name: A13, direction: in, front_port_template: "ADD-DROP {module}/13", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: add-combiner, name: A14, direction: in, front_port_template: "ADD-DROP {module}/14", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: add-combiner, name: A15, direction: in, front_port_template: "ADD-DROP {module}/15", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: add-combiner, name: A16, direction: in, front_port_template: "ADD-DROP {module}/16", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: add-combiner, name: OUT, direction: out}
+- {module_type: Splitter-combiner card, optical_block: add-splitter, name: IN, direction: in}
+- {module_type: Splitter-combiner card, optical_block: add-splitter, name: DEG1, direction: out, front_port_template: "SYS {module}/1", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: add-splitter, name: DEG2, direction: out, front_port_template: "SYS {module}/1", port_position: 2}
+- {module_type: Splitter-combiner card, optical_block: add-splitter, name: DEG3, direction: out, front_port_template: "SYS {module}/1", port_position: 3}
+- {module_type: Splitter-combiner card, optical_block: add-splitter, name: DEG4, direction: out, front_port_template: "SYS {module}/1", port_position: 4}
+- {module_type: Splitter-combiner card, optical_block: drop-combiner, name: DEG1, direction: in, front_port_template: "SYS {module}/1", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: drop-combiner, name: DEG2, direction: in, front_port_template: "SYS {module}/1", port_position: 2}
+- {module_type: Splitter-combiner card, optical_block: drop-combiner, name: DEG3, direction: in, front_port_template: "SYS {module}/1", port_position: 3}
+- {module_type: Splitter-combiner card, optical_block: drop-combiner, name: DEG4, direction: in, front_port_template: "SYS {module}/1", port_position: 4}
+- {module_type: Splitter-combiner card, optical_block: drop-combiner, name: OUT, direction: out}
+- {module_type: Splitter-combiner card, optical_block: drop-splitter, name: IN, direction: in}
+- {module_type: Splitter-combiner card, optical_block: drop-splitter, name: D1, direction: out, front_port_template: "ADD-DROP {module}/1", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: drop-splitter, name: D2, direction: out, front_port_template: "ADD-DROP {module}/2", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: drop-splitter, name: D3, direction: out, front_port_template: "ADD-DROP {module}/3", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: drop-splitter, name: D4, direction: out, front_port_template: "ADD-DROP {module}/4", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: drop-splitter, name: D5, direction: out, front_port_template: "ADD-DROP {module}/5", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: drop-splitter, name: D6, direction: out, front_port_template: "ADD-DROP {module}/6", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: drop-splitter, name: D7, direction: out, front_port_template: "ADD-DROP {module}/7", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: drop-splitter, name: D8, direction: out, front_port_template: "ADD-DROP {module}/8", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: drop-splitter, name: D9, direction: out, front_port_template: "ADD-DROP {module}/9", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: drop-splitter, name: D10, direction: out, front_port_template: "ADD-DROP {module}/10", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: drop-splitter, name: D11, direction: out, front_port_template: "ADD-DROP {module}/11", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: drop-splitter, name: D12, direction: out, front_port_template: "ADD-DROP {module}/12", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: drop-splitter, name: D13, direction: out, front_port_template: "ADD-DROP {module}/13", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: drop-splitter, name: D14, direction: out, front_port_template: "ADD-DROP {module}/14", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: drop-splitter, name: D15, direction: out, front_port_template: "ADD-DROP {module}/15", port_position: 1}
+- {module_type: Splitter-combiner card, optical_block: drop-splitter, name: D16, direction: out, front_port_template: "ADD-DROP {module}/16", port_position: 1}

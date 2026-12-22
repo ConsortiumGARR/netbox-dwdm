@@ -1,0 +1,65 @@
+{% extends 'base/layout.html' %}
+{% load form_helpers %}
+{% load dwdm %}
+
+{% block title %}Find a route for a digital service{% endblock %}
+
+{% block content %}
+  <form method="post" class="mb-3">
+    {% csrf_token %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <p class="text-secondary">
+          The line each client reaches (a mux client its line, on its fixed slots; a switch port any line of its switch, on free tributary slots), then an
+          existing transport signal between them with room, or a new one with its spectrum service on the
+          lowest band that fits. Each plan is checked before it is offered; choosing one writes everything.
+        </p>
+        <div class="row g-3">
+          {% for fieldset in form.fieldsets %}
+            <div class="col-lg-6">{% render_fieldset form fieldset %}</div>
+          {% endfor %}
+        </div>
+        <div class="text-end">
+          <a href="{{ return_url }}" class="btn btn-outline-secondary">Cancel</a>
+          <button type="submit" name="find" class="btn btn-primary"><i class="mdi mdi-routes"></i> Find routes</button>
+        </div>
+      </div>
+    </div>
+    {% if searched %}
+      <div class="card">
+        <h2 class="card-header">Plans</h2>
+        {% if plans %}
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead>
+                <tr><th>#</th><th>Lines</th><th>Transport signal</th><th>Sites</th><th>Hops</th><th>Digital cross-connects</th><th></th></tr>
+              </thead>
+              <tbody>
+                {% for p in plans %}
+                  <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ p.line_a.name }} ⇄ {{ p.line_z.name }}</td>
+                    <td>
+                      {% if p.transport_signal %}{{ p.transport_signal.name }} (existing)
+                      {% else %}new: {{ p.new_transport_signal.mode }} at {{ p.new_transport_signal.central_frequency|thz }} THz{% endif %}
+                    </td>
+                    <td>{% for s in p.sites %}{{ s.name }}{% if not forloop.last %} → {% endif %}{% empty %}—{% endfor %}</td>
+                    <td>{{ p.hops }}</td>
+                    <td>{% for x in p.digital_cross_connects %}<div class="small">{{ x.a_interface }} ({{ x.a_slots }}) ⇄ {{ x.z_interface }} ({{ x.z_slots }})</div>{% empty %}—{% endfor %}</td>
+                    <td class="text-end">
+                      <button type="submit" name="choose" value="{{ p.choice }}" class="btn btn-sm btn-success"><i class="mdi mdi-check"></i> Create</button>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="card-body text-secondary">
+            No plan: no line transceiver both clients reach with room for this signal, or no spectrum route between them.
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </form>
+{% endblock %}

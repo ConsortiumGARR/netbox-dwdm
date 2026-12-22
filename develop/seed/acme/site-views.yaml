@@ -1,0 +1,24 @@
+- name: Site A
+  site: Site A
+  filters:
+    module_type: [CFP2-DCO 200G, QSFP-DD 400G SR4, QSFP-DD 400G ZR+, QSFP28 100G LR4, ROADM degree 1x20 twinWSS, Shuffle Panel, Splitter-combiner card, Transponder card with embedded lines, Transponder
+        card with pluggable lines]
+    hide_empty_bays: ['True']
+  positions:
+    cable:ols-a SYS 1/1/1: [1340, 600]
+    module:ols-a/Slot 1: [5, 105, 0, true]
+    module:ols-a/Slot 2: [1111, 73, 0, false]
+    module:ols-a/Slot 9: [5, -75, 0, false]
+    module:ols-a-passive/Slot 1: [16, 105, 90, false]
+    module:ols-a-passive/Slot 2: [378, 621, 270, false]
+    device:ols-a: [820, -360, 0, false]
+    device:ols-a-passive: [940, 520, 180, false]
+    device:trx-a: [680, 1360, 0, false]
+    device:rtr-a: [520, 1960, 0, false]
+    module:trx-a/Slot 1: [16, 105, 270, false]
+    module:trx-a/Slot 2: [1191, 79, 270, false]
+    module:trx-a/Slot 5: [1731, 286, 0, false]
+    module:rtr-a/Cage 1: [16, 73, 0, false]
+    module:rtr-a/Cage 2: [137, 73, 0, false]
+    module:rtr-a/Cage 3: [257, 73, 0, false]
+  expanded: []
