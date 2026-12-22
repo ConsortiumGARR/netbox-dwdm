@@ -1096,7 +1096,9 @@ class DigitalCrossConnectBulkEditForm(NetBoxModelBulkEditForm):
 
 class OpticalSpectrumServiceForm(EndPickerMixin, NetBoxModelForm):
     end_fields = (("a_device", "a_front_port"), ("z_device", "z_front_port"))
-    frequency_start, frequency_end = _slot()
+    frequency_start, frequency_end = _slot(
+        start_help="THz. A band moved as it is takes along its transport signals and its WSS slots."
+    )
     z_to_a_frequency_start, z_to_a_frequency_end = _z_to_a()
     a_device = _device_picker("A device")
     a_front_port = DynamicModelChoiceField(

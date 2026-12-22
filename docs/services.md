@@ -47,6 +47,27 @@ diagram**, which opens the diagram of the first device's site with the service l
 | Transport signal | Its spectrum service is complete, and each transceiver's light (from its interface) reaches the service's end on its side. |
 | Digital service | The digital walk from the A client interface, into its ODU mux or switch (a mux on its fixed slots, a switch along its cross-connects), across lines along their transport signals, reaches the Z client interface; a client split over two lines, part by part, each on the same part at Z, the parts making the whole client; and the transport signals it crosses are complete. |
 
+## Changing a band
+
+To move a service to other spectrum, change its band: on its form, with **Re-route**, or through
+the REST API. In the same transaction, what depends on the band follows it:
+
+- **Transport signals.** A band moved as it is, its width the same, takes its carriers along, all by
+  as much. Carriers that all still fit in the new band stay where they are: no laser is retuned
+  without need. Each way on its own, when the Z→A band is another one.
+- **WSS slots.** A slot of the service that no longer holds the band moves with it, or widens, with
+  the guard band it had, on the grid. One shared with another service stays: the service's state
+  says so. (Re-route sets new cross-connects instead.)
+
+Everything is checked where it goes, and all of it is refused if one part cannot be there: a carrier
+outside its laser's tuning range, a slot over another service's, light that would meet another's.
+A band whose width changes never moves a carrier, so one that would leave a carrier outside is
+refused: move the band first, then change its width.
+
+A script that writes a band and its carriers itself, without the model's `save()` (`update()`, SQL),
+defers the two checks first: `SET CONSTRAINTS netbox_dwdm_transport_signal_carriers,
+netbox_dwdm_service_carriers DEFERRED`.
+
 ## Free spectrum
 
 What is still free on an installed pin is its passband (unbounded where its type gives none) minus

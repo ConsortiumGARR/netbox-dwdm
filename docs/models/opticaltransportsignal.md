@@ -15,4 +15,5 @@ or a transponder's line port. See [Services](../services.md).
 | Description | Free text. |
 
 The carriers of a spectrum service's transport signals, each way, never overlap, and each fits in
-the service's band that way: PostgreSQL checks it, under a lock on the service.
+the service's band that way: PostgreSQL checks it, under a lock on the service. To retune a signal
+beyond its band, move the [band](../services.md#changing-a-band): the signal follows.

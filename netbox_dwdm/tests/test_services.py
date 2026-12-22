@@ -102,3 +102,78 @@ class ServicesTest(TestCase):
         self.assertIn("do not fit in the new band of OSS-1", refusal(caught.exception))
         self.spectrum.frequency_start, self.spectrum.frequency_end = 193_050_000, 193_200_000
         valid(self.spectrum)  # still around the carrier
+
+    def second_signal(self):
+        return OpticalTransportSignal.objects.create(
+            name="OTS-2", central_frequency=193_050_000, mode=self.line["mode"], spectrum_service=self.spectrum,
+            a_interface=self.line["ta_line"], z_interface=self.line["tb_line"],
+        )
+
+    def centres(self):
+        return dict(OpticalTransportSignal.objects.values_list("name", "central_frequency"))
+
+    def test_a_band_that_moves_takes_its_carriers_along(self):
+        self.second_signal()
+        # By as much as the carriers are apart: one lands where the other was.
+        self.spectrum.frequency_start, self.spectrum.frequency_end = 193_050_000, 193_250_000
+        valid(self.spectrum)
+        self.assertEqual(self.centres(), {"OTS-1": 193_150_000, "OTS-2": 193_100_000})
+        self.spectrum.frequency_start, self.spectrum.frequency_end = 194_000_000, 194_200_000
+        valid(self.spectrum)
+        self.assertEqual(self.centres(), {"OTS-1": 194_100_000, "OTS-2": 194_050_000})
+        for obj in (self.spectrum, *self.spectrum.transport_signals.all()):
+            self.assertTrue(state_of(obj).complete, state_of(obj).issues)
+
+    def test_carriers_that_still_fit_stay(self):
+        self.spectrum.frequency_start, self.spectrum.frequency_end = 193_050_000, 193_250_000
+        valid(self.spectrum)
+        self.assertEqual(self.centres(), {"OTS-1": 193_100_000})
+
+    def test_a_band_moves_only_where_its_lasers_tune(self):
+        self.spectrum.frequency_start, self.spectrum.frequency_end = 196_000_000, 196_200_000
+        with self.assertRaisesMessage(ValidationError, "OTS-1 would follow this band: Outside the tuning range"):
+            self.spectrum.full_clean()
+        self.spectrum.frequency_start, self.spectrum.frequency_end = 194_001_000, 194_201_000
+        with self.assertRaisesMessage(ValidationError, "OTS-1 would follow this band"):
+            self.spectrum.full_clean()  # off the lasers' grid
+        self.assertEqual(self.centres(), {"OTS-1": 193_100_000})
+
+    def test_each_way_moves_on_its_own(self):
+        self.spectrum.z_to_a_frequency_start, self.spectrum.z_to_a_frequency_end = 194_000_000, 194_200_000
+        valid(self.spectrum)  # Z→A gets its own band: its carrier follows, A→Z's stays
+        self.signal.refresh_from_db()
+        self.assertEqual((self.signal.central_frequency, self.signal.z_to_a_central_frequency), (193_100_000, 194_100_000))
+        self.spectrum.frequency_start, self.spectrum.frequency_end = 193_500_000, 193_700_000
+        valid(self.spectrum)
+        self.signal.refresh_from_db()
+        self.assertEqual((self.signal.central_frequency, self.signal.z_to_a_central_frequency), (193_600_000, 194_100_000))
+
+    def test_an_incomplete_band_is_refused_without_moving_anything(self):
+        self.spectrum.z_to_a_frequency_start = 194_000_000
+        with self.assertRaises(ValidationError):
+            self.spectrum.full_clean()
+        self.spectrum.z_to_a_frequency_start = None
+        self.spectrum.frequency_start, self.spectrum.frequency_end = 194_200_000, 194_000_000
+        with self.assertRaises(ValidationError):
+            self.spectrum.full_clean()
+
+    def test_sql_can_move_a_band_and_its_carriers_together(self):
+        from django.db import DatabaseError, connection, transaction
+
+        from netbox_dwdm.middleware import refusal
+        from netbox_dwdm.models import CARRIER_CHECKS
+
+        band = {"frequency_start": 194_000_000, "frequency_end": 194_200_000}
+        spectrum = OpticalSpectrumService.objects.filter(pk=self.spectrum.pk)
+        for centre, fits in ((195_000_000, False), (194_100_000, True)):
+            with self.subTest(centre=centre):
+                try:
+                    with transaction.atomic(), connection.cursor() as cursor:
+                        cursor.execute(f"SET CONSTRAINTS {CARRIER_CHECKS} DEFERRED")
+                        spectrum.update(**band)
+                        OpticalTransportSignal.objects.filter(pk=self.signal.pk).update(central_frequency=centre)
+                        cursor.execute(f"SET CONSTRAINTS {CARRIER_CHECKS} IMMEDIATE")
+                    refused = None
+                except DatabaseError as e:
+                    refused = refusal(e)
+                self.assertEqual(refused is None, fits, refused)

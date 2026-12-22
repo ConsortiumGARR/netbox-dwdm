@@ -30,7 +30,8 @@ draws sites and services as diagrams.
 - **Services** ([Services](https://consortiumgarr.github.io/netbox-dwdm/services/)): spectrum services
   between two add/drop ports, both ways (optionally another band Z→A, for BiDi optics); transport
   signals; digital services, with reverse multiplexing over several lines. Each is stored by its ends;
-  its path, platforms and state (complete, or broken and where) are worked out.
+  its path, platforms and state (complete, or broken and where) are worked out. A spectrum service whose
+  band moves takes along its transport signals and its WSS slots.
 - **Spectrum claims** ([Spectrum claims](https://consortiumgarr.github.io/netbox-dwdm/models/spectrumclaim/)):
   the database follows each spectrum service's light pin by pin and refuses any write that would make
   two lights overlap in frequency on the same fibre, with a sentence naming the pin and the services.

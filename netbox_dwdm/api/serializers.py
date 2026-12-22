@@ -177,6 +177,8 @@ class OpticalSpectrumServiceSerializer(NetBoxModelSerializer):
     def validate(self, data):
         # NetBox validates by building the model, which has no `route`.
         route = data.pop("route", None)
+        if self.instance is not None:
+            self.instance.replacing_route = route is not None
         data = super().validate(data)
         if route is not None:
             data["route"] = route

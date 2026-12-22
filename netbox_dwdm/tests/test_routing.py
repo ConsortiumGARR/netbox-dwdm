@@ -664,3 +664,116 @@ class RouteApiAndViewsTest(RoutingTestCase):
         self.assertEqual(svc.band_a_to_z, (193_300_000, 193_350_000))
         at_commit()
         self.assertTrue(state_of(svc).complete)
+
+
+class RetuneTest(TestCase):
+    """A routed service's band moves, with its transport signal and its WSS slots (docs/services.md)."""
+
+    @classmethod
+    def setUpTestData(cls):
+        from netbox_dwdm.models import OpticalTransportSignal
+        from netbox_dwdm.routing import create_service, routes
+
+        from .fixtures import make_line
+
+        line = make_line()
+        for name in ("ta_line", "tb_line"):  # its transponders, on ROADMs with WSSs
+            line[name].refresh_from_db()
+            line[name].cable.delete()
+            line[name].refresh_from_db()
+        kit = Kit("retune")
+        t = kit.roadm(1, 2)
+        cls.n = n = [kit.device(f"n{i}", t, kit.site(f"S{i}")) for i in (1, 2)]
+        kit.cable(n[0], "L1", n[1], "L1")
+        kit.cable(None, line["ta_line"], n[0], "AD1")
+        kit.cable(None, line["tb_line"], n[1], "AD1")
+
+        def routed(name, ad, band):
+            req = Request(a_port=FrontPortOf(n[0], ad), z_port=FrontPortOf(n[1], ad), band=band)
+            return create_service(req, routes(req)[0], name=name)
+
+        cls.x, cls.y = routed("X", "AD1", B1), routed("Y", "AD2", B2)
+        cls.signal = OpticalTransportSignal.objects.create(
+            name="X-OTS", central_frequency=193_100_000, mode=line["mode"], spectrum_service=cls.x,
+            a_interface=line["ta_line"], z_interface=line["tb_line"],
+        )
+
+    def setUp(self):
+        from users.models import User
+
+        self.client.force_login(User.objects.create_superuser("retune"))
+
+    def slots(self, svc):
+        return set(svc.cross_connects.values_list("frequency_start", "frequency_end"))
+
+    def assertOn(self, band, slot=None):
+        from netbox_dwdm.services import state_of
+
+        at_commit()
+        self.x.refresh_from_db()
+        self.signal.refresh_from_db()
+        self.assertEqual(self.x.band_a_to_z, band)
+        self.assertEqual(self.signal.central_frequency, sum(band) // 2)
+        self.assertEqual(self.slots(self.x), {slot or band})
+        for obj in (self.x, self.signal, self.y):
+            self.assertTrue(state_of(obj).complete, f"{obj}: {state_of(obj).issues}")
+
+    def patch(self, **data):
+        from django.urls import reverse
+
+        url = reverse("plugins-api:netbox_dwdm-api:opticalspectrumservice-detail", args=[self.x.pk])
+        return self.client.patch(url, data, content_type="application/json")
+
+    def test_on_the_form(self):
+        from django.urls import reverse
+
+        self.assertOn(B1)
+        url = reverse("plugins:netbox_dwdm:opticalspectrumservice_edit", args=[self.x.pk])
+        form = {"name": "X", "a_front_port": self.x.a_front_port_id, "a_position": 1,
+                "z_front_port": self.x.z_front_port_id, "z_position": 1}
+        response = self.client.post(url, {**form, "frequency_start": "193.125", "frequency_end": "193.175"})
+        self.assertContains(response, "Another cross-connect already uses this spectrum")  # Y's
+        self.assertOn(B1)
+        response = self.client.post(url, {**form, "frequency_start": "193.275", "frequency_end": "193.325"})
+        self.assertRedirects(response, self.x.get_absolute_url(), fetch_redirect_response=False)
+        self.assertOn(B3)
+
+    def test_what_moved_is_in_the_change_log(self):
+        from core.models import ObjectChange
+
+        self.assertEqual(self.patch(frequency_start=B3[0], frequency_end=B3[1]).status_code, 200)
+        self.assertOn(B3)
+        change = ObjectChange.objects.get(changed_object_id=self.signal.pk, changed_object_type__model="opticaltransportsignal")
+        self.assertEqual(change.prechange_data["central_frequency"], 193_100_000)
+        self.assertEqual(change.postchange_data["central_frequency"], 193_300_000)
+
+    def test_the_guard_band_moves_too(self):
+        wide = (193_062_500, 193_125_000)
+        for xc in self.x.cross_connects.all():
+            xc.frequency_start, xc.frequency_end = wide
+            xc.save()
+        self.assertEqual(self.patch(frequency_start=B3[0], frequency_end=B3[1]).status_code, 200)
+        self.assertOn(B3, slot=(193_262_500, 193_325_000))
+
+    def test_a_wider_band_widens_its_slots(self):
+        self.assertEqual(self.patch(frequency_start=193_050_000).status_code, 200)
+        at_commit()
+        self.x.refresh_from_db()
+        self.signal.refresh_from_db()
+        self.assertEqual(self.signal.central_frequency, 193_100_000)
+        self.assertEqual(self.slots(self.x), {(193_050_000, 193_125_000)})
+
+    def test_re_route_to_another_band(self):
+        from netbox_dwdm.routing import reroute, reroute_candidates
+
+        asked = request_of(self.x)
+        asked = Request(**{**asked.__dict__, "band": B3})
+        [route, *_] = reroute_candidates(self.x, asked)
+        self.assertOn(B1)
+        response = self.patch(frequency_start=B3[0], frequency_end=B3[1], route=[list(c) for c in route.crossings])
+        self.assertEqual(response.status_code, 200, response.content)
+        self.assertOn(B3)
+        back = Request(**{**asked.__dict__, "band": B1})
+        [route, *_] = reroute_candidates(self.x, back)
+        reroute(self.x, back, route)
+        self.assertOn(B1)

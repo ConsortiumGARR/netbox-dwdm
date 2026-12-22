@@ -11,8 +11,8 @@ A band of spectrum carried between two add/drop ports, both ways. See [Services]
 | Z add/drop port, position | Where the Z→A light enters, and the A→Z light leaves. |
 | Description | Free text. |
 
-A band cannot change under the carriers of the service's transport signals: the change is
-refused (on the form, and by the database) while a carrier would fall outside it, either way.
+A band that **moves** takes along the service's transport signals and WSS slots; one that shrinks
+under a carrier is refused. See [Changing a band](../services.md#changing-a-band).
 
 The path, and the platforms it crosses, are not stored: they are where the light goes. A
 spectrum service crossing several line systems is one service; the page names the platforms.

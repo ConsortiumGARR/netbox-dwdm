@@ -33,7 +33,7 @@ from django.contrib.postgres.constraints import ExclusionConstraint
 from django.contrib.postgres.fields import ArrayField, IntegerRangeField, RangeOperators
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
-from django.db import IntegrityError, models, transaction
+from django.db import IntegrityError, connections, models, router, transaction
 from django.db.models import F, Q
 from django.urls import reverse
 from netbox.models import NetBoxModel
@@ -1643,6 +1643,10 @@ def _unit_yaml(obj, **fields):
 #
 
 
+# The checks a band and its carriers must pass together (sql/0003_retune.sql).
+CARRIER_CHECKS = "netbox_dwdm_transport_signal_carriers, netbox_dwdm_service_carriers"
+
+
 class OpticalSpectrumService(NetBoxModel):
     """
     A band of spectrum carried between two add/drop ports, both ways: from A to Z on its band,
@@ -1712,14 +1716,115 @@ class OpticalSpectrumService(NetBoxModel):
             port = getattr(self, port_field) if getattr(self, f"{port_field}_id") else None
             if port is not None and position and position > port.positions:
                 raise ValidationError({field: f"{port} has {port.positions} position(s)."})
-        if self.pk and None not in (self.frequency_start, self.frequency_end):
-            # The database refuses it too (sql/0002_cross_connect_services.sql); here it is said on the form.
-            for signal in self.transport_signals.select_related("mode"):
-                for carrier, band in ((signal.carrier, self.band_a_to_z), (signal.carrier_z_to_a, self.band_z_to_a)):
-                    if carrier is not None and not (band[0] <= carrier[0] and carrier[1] <= band[1]):
-                        raise ValidationError({
-                            "frequency_start": f"The carriers of transport signal {signal} do not fit in this band."
-                        })
+        if self.pk and all(None not in band and band[0] < band[1] for band in self._bands):
+            before = type(self).objects.filter(pk=self.pk).first()
+            if before is not None and before._bands != self._bands:
+                self._check_followers(before)
+
+    # Set by whoever is about to replace the service's cross-connects: their slots do not matter then.
+    replacing_route = False
+
+    @property
+    def _bands(self):
+        return self.band_a_to_z, self.band_z_to_a
+
+    def _check_followers(self, before):
+        """What follows the band where it goes can go there. The database checks the rest."""
+        for signal, moved in self._signals_on(before):
+            for carrier, band in ((signal.carrier, self.band_a_to_z), (signal.carrier_z_to_a, self.band_z_to_a)):
+                if carrier is not None and not (band[0] <= carrier[0] and carrier[1] <= band[1]):
+                    raise ValidationError({
+                        "frequency_start": f"The carriers of transport signal {signal} do not fit in this band. They "
+                        "follow a band that moves and keeps its width: move it first, then change its width."
+                    })
+            if moved:
+                try:
+                    signal.check_tuning()
+                except ValidationError as e:
+                    raise ValidationError({
+                        "frequency_start": [f"Transport signal {signal} would follow this band: {m}" for m in e.messages]
+                    }) from e
+        if self.replacing_route:
+            return
+        for xc in self._moved_slots(before):
+            try:
+                xc.full_clean()
+            except ValidationError as e:
+                raise ValidationError({
+                    "frequency_start": [f"Cross-connect {xc} would follow this band: {m}" for m in e.messages]
+                }) from e
+
+    def _signals_on(self, before):
+        """
+        The service's transport signals as they are on this band, each with whether it moved, `before`
+        being the service as saved. Each way, carriers that all still fit stay where they are; otherwise
+        a band moved as it is (its width the same) takes them all along, so they stay as far apart.
+        """
+        signals = list(self.transport_signals.select_related("mode"))
+        centres = {s.pk: [s.central_frequency, s.centre_z_to_a] for s in signals}
+        for way, (old, new) in enumerate(zip(before._bands, self._bands, strict=True)):
+            carriers = [s._carrier(centres[s.pk][way]) or (centres[s.pk][way],) * 2 for s in signals]
+            if new[1] - new[0] == old[1] - old[0] and not all(new[0] <= c[0] and c[1] <= new[1] for c in carriers):
+                for centre in centres.values():
+                    centre[way] += new[0] - old[0]
+        found = []
+        for signal in signals:
+            a_to_z, z_to_a = centres[signal.pk]
+            moved = (a_to_z, z_to_a) != (signal.central_frequency, signal.centre_z_to_a)
+            if moved:
+                signal.snapshot()
+                if signal.z_to_a_central_frequency is not None or z_to_a != a_to_z:
+                    signal.z_to_a_central_frequency = z_to_a
+                signal.central_frequency = a_to_z
+            found.append((signal, moved))
+        return found
+
+    def _moved_slots(self, before):
+        """
+        The service's WSS cross-connects whose slot held its band and no longer does, with a slot that
+        does: as much guard band on each side, on the grid. One shared with other services stays.
+        """
+        from .routing import flex_slot
+
+        moved = []
+        for xc in self.cross_connects.select_related("source_pin__optical_block", "target_pin__optical_block"):
+            slot = (xc.frequency_start, xc.frequency_end)
+            if slot[0] is None:
+                continue  # an OXC switches the whole fibre
+            held = [(old, new) for old, new in zip(before._bands, self._bands, strict=True)
+                    if slot[0] <= old[0] and old[1] <= slot[1]]
+            if all(slot[0] <= new[0] and new[1] <= slot[1] for _, new in held):
+                continue
+            if xc.spectrum_services.exclude(pk=self.pk).exists():
+                continue
+            start = min(new[0] for _, new in held) - (min(old[0] for old, _ in held) - slot[0])
+            end = max(new[1] for _, new in held) + (slot[1] - max(old[1] for old, _ in held))
+            if xc.source_pin.optical_block.grid == GridChoices.GRID_ITU_FLEX:
+                start, end = flex_slot((start, end))
+            xc.snapshot()
+            xc.frequency_start, xc.frequency_end = start, end
+            moved.append(xc)
+        return moved
+
+    def save(self, *args, **kwargs):
+        """
+        A band that changes takes along, in the same transaction, the carriers of the service's transport
+        signals and its WSS slots (docs/services.md, "Changing a band").
+        """
+        if self.pk is None:
+            return super().save(*args, **kwargs)
+        using = kwargs.get("using") or router.db_for_write(type(self), instance=self)
+        with transaction.atomic(using=using), connections[using].cursor() as cursor:
+            before = type(self).objects.using(using).select_for_update(of=("self",)).filter(pk=self.pk).first()
+            if before is None or before._bands == self._bands:
+                return super().save(*args, **kwargs)
+            signals = [signal for signal, moved in self._signals_on(before) if moved]
+            slots = self._moved_slots(before)
+            cursor.execute(f"SET CONSTRAINTS {CARRIER_CHECKS} DEFERRED")
+            super().save(*args, **kwargs)
+            for obj in (*signals, *slots):
+                obj.save()
+            cursor.execute(f"SET CONSTRAINTS {CARRIER_CHECKS} IMMEDIATE")
 
 
 class CrossConnectServiceRelation(models.Model):
@@ -1850,8 +1955,11 @@ class OpticalTransportSignal(NetBoxModel):
     @property
     def carrier_z_to_a(self):
         """The Z→A carrier: on its own centre when given (BiDi optics), otherwise the A→Z one."""
-        return self._carrier(self.z_to_a_central_frequency if self.z_to_a_central_frequency is not None
-                             else self.central_frequency)
+        return self._carrier(self.centre_z_to_a)
+
+    @property
+    def centre_z_to_a(self):
+        return self.central_frequency if self.z_to_a_central_frequency is None else self.z_to_a_central_frequency
 
     @property
     def capacity(self):
@@ -1865,12 +1973,10 @@ class OpticalTransportSignal(NetBoxModel):
 
         return digital_services_of(self)
 
-    def clean(self):
-        super().clean()
+    def check_tuning(self):
+        """Its transceivers have its mode, and can send on its frequencies."""
         from .digital import transceiver_on
 
-        if not (self.mode_id and self.a_interface_id and self.z_interface_id):
-            return
         for field, interface in (("a_interface", self.a_interface), ("z_interface", self.z_interface)):
             transceiver = transceiver_on(interface)
             if transceiver is None:
@@ -1894,6 +2000,12 @@ class OpticalTransportSignal(NetBoxModel):
                     raise ValidationError({
                         name: f"{transceiver} tunes on the ITU-T G.694.1 flexible grid: 193.1 THz + n × 6.25 GHz."
                     })
+
+    def clean(self):
+        super().clean()
+        if not (self.mode_id and self.a_interface_id and self.z_interface_id):
+            return
+        self.check_tuning()
         service = self.spectrum_service if self.spectrum_service_id else None
         if service is None:
             return
@@ -1904,7 +2016,10 @@ class OpticalTransportSignal(NetBoxModel):
             if carrier is None:
                 continue
             if not (band[0] <= carrier[0] and carrier[1] <= band[1]):
-                raise ValidationError({field: f"The carrier does not fit in {service}'s band that way."})
+                raise ValidationError({field:
+                    f"The carrier does not fit in {service}'s band that way. To retune both, move the band of "
+                    f"{service}: its transport signals follow."
+                })
             for other in service.transport_signals.exclude(pk=self.pk).select_related("mode"):
                 theirs = others(other)
                 if theirs and theirs[0] < carrier[1] and carrier[0] < theirs[1]:

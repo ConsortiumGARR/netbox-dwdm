@@ -148,7 +148,9 @@ in a chain give the first A and the last Z. A service whose segments do not chai
 **OpticalTransportSignal** gains `z_to_a_central_frequency`, empty when it is
 `central_frequency`. New trigger: each carrier (central frequency ± half the mode's width) lies
 inside its service's band in the same direction and apart from the carriers of the service's
-other transport signals in that direction, checked under a lock on the service's row.
+other transport signals in that direction, checked under a lock on the service's row. A band and its
+carriers can change in one transaction, the check deferred to its end: moving a service's band moves
+them (`sql/0003_retune.sql`, [Changing a band](../services.md#changing-a-band)).
 
 **OpticalCrossConnect** gains `spectrum_services` (many to many, through
 `CrossConnectServiceRelation` with both FKs cascading):
