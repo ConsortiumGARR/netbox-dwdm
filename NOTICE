@@ -1,0 +1,11 @@
+netbox-dwdm
+Copyright 2026 Consortium GARR
+
+This product includes software developed at
+Consortium GARR (https://garr.it)
+
+This product bundles elkjs (https://github.com/kieler/elkjs), unmodified,
+in netbox_dwdm/static/netbox_dwdm/vendor/elkjs/.
+Copyright (c) 2017 Kiel University and others.
+elkjs is licensed under the Eclipse Public License 2.0: see LICENSE.md in
+that directory. Its source code is available at the address above.

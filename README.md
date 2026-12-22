@@ -117,20 +117,11 @@ The documentation is at **https://consortiumgarr.github.io/netbox-dwdm/**:
 | [Configuration](https://consortiumgarr.github.io/netbox-dwdm/configuration/) | Plugin settings under `PLUGINS_CONFIG` |
 | [Changelog](https://github.com/ConsortiumGARR/netbox-dwdm/blob/main/CHANGELOG.md) | Release notes and upgrade instructions |
 
-## Reporting bugs and requesting features
+## Contributing
 
-Open an issue on [GitHub Issues](https://github.com/ConsortiumGARR/netbox-dwdm/issues): the templates
-ask for the NetBox and plugin versions and the steps to reproduce. Documentation problems are issues
-too. Pull requests are welcome: see
+Pull requests are welcome: see
 [CONTRIBUTING.md](https://github.com/ConsortiumGARR/netbox-dwdm/blob/main/CONTRIBUTING.md) for the
 development environment and the tests.
-
-## Getting help
-
-Ask questions and share how you use the plugin in
-[GitHub Discussions](https://github.com/ConsortiumGARR/netbox-dwdm/discussions). The plugin is
-maintained by [Consortium GARR](https://www.garr.it/), the Italian national research and education
-network; the NetBox core team does not support third-party plugins.
 
 ## License
 
