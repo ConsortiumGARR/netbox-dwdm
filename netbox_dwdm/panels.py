@@ -7,7 +7,7 @@ from netbox.ui import attrs, panels
 from . import models
 from .units import mhz_to_thz
 from . import g709
-from .choices import DirectionChoices
+from .choices import DirectionChoices, SignalChoices, signal_of_type
 
 IN = DirectionChoices.DIRECTION_IN
 OUT = DirectionChoices.DIRECTION_OUT
@@ -409,7 +409,7 @@ def _elements(user, hardware_type_field, hardware_type, pins, bays=None):
     The hardware type's front ports, rear ports and interfaces, the bay connectors its pins are on,
     and the module bays its ODU blocks have as ports, as drawn elements. Front ports, interfaces and
     an ODU block's bays face the front; rear ports and bay connectors the back. An interface with a
-    transceiver says so.
+    transceiver says so, and one without the signal NetBox's type names, if any.
     """
     elements = []
     transceivers = {
@@ -428,6 +428,8 @@ def _elements(user, hardware_type_field, hardware_type, pins, bays=None):
                     },
                     "digital_label": "Transceiver",
                 }
+            elif kind == "dcim.interface" and (signal := signal_of_type(template)):
+                extra = {"signal": models._label(SignalChoices, signal)}
             elements.append({
                 **extra,
                 "key": f"port:{kind}:{template.pk}",
@@ -441,6 +443,9 @@ def _elements(user, hardware_type_field, hardware_type, pins, bays=None):
                 # NetBox's component templates have no page of their own: their edit form is it.
                 "url": reverse(f"dcim:{model._meta.model_name}_edit", kwargs={"pk": template.pk}),
             })
+    if hardware_type_field == "module_type" and len(elements) == 1 and (signal := elements[0].get("signal")):
+        # A grey pluggable: a module type of one interface, whose NetBox type names its signal.
+        elements[0].update(transceiver={"modes": signal}, digital_label="Transceiver")
     connectors = {}
     for bay in (bays or {}).values():
         connectors[f"connector:{bay.pk}:"] = {

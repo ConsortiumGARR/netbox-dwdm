@@ -38,7 +38,8 @@
             {% endfor %}
             {% endif %}
             <td>
-              {% if row.transceiver %}<a href="{{ row.transceiver.get_absolute_url }}">{{ row.transceiver }}</a>{% endif %}
+              {% if row.transceiver %}<a href="{{ row.transceiver.get_absolute_url }}">{{ row.transceiver }}</a>
+              {% elif row.element.signal %}{{ row.element.signal }} <span class="text-secondary small">from the interface's type</span>{% endif %}
             </td>
           </tr>
         {% endfor %}

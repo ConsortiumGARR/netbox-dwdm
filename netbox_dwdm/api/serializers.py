@@ -139,6 +139,10 @@ class OduBlockSerializer(NetBoxModelSerializer):
         brief_fields = ("id", "url", "display", "name", "kind", "description")
 
     def validate(self, data):
+        if data.get("kind") == OduBlockKindChoices.KIND_MUX and not data.get("client_signal") and not (
+            self.instance and "client_signal" not in data  # an update that leaves it out keeps it
+        ):
+            data["client_signal"] = models.OduBlock.client_signal_of(data.get("interface_templates", ()))
         data = super().validate(data)
         instance = self.instance or models.OduBlock()
         fields = ("device_type", "module_type", "name", "kind", "line_interface_template", "line_module_bay_template",
@@ -467,7 +471,7 @@ class SpectrumClaimSerializer(BaseModelSerializer):
 
 
 class _ClientSignal:
-    """An empty signal is the one client signal the transceivers at both ends have."""
+    """An empty signal is the one client signal both ends have."""
 
     def validate(self, data):
         from ..digital import resolve_client_signal

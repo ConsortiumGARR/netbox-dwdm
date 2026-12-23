@@ -4,7 +4,8 @@ from dcim.models import Cable, DeviceType, FrontPort, FrontPortTemplate, Interfa
 from django.test import TestCase
 
 from netbox_dwdm.models import (
-    DeviceOrModuleTypeOpticalPin, OduBlock, OpticalBlock, OpticalDigitalService, OpticalTransportSignal,
+    DeviceOrModuleTypeOpticalPin, DigitalCrossConnect, OduBlock, OpticalBlock, OpticalDigitalService,
+    OpticalTransportSignal, TransceiverMode,
 )
 from netbox_dwdm.routing_digital import candidates, write
 from netbox_dwdm.services import state_of
@@ -95,6 +96,77 @@ class MuxponderTest(TestCase):
         self.assertEqual(candidates(self.client_of(self.x, 3), self.client_of(self.y, 3), "100ge"), [])
         self.assertEqual(OpticalTransportSignal.objects.count(), 1)
         self.assertEqual(OpticalDigitalService.objects.count(), 2)
+
+
+class RouterTest(TestCase):
+    """Coherent pluggables in routers (client and line at once) and a transponder, on ROADMs with three add/drops."""
+
+    @classmethod
+    def setUpTestData(cls):
+        kit = Kit("ip")
+        router = DeviceType.objects.create(manufacturer=kit.mf, model="IP router", slug="ip-router")
+        zr = InterfaceTemplate.objects.create(device_type=router, name="et-0/0/0", type="other")
+        modes = ("400G", "400ge", 75_000), ("100G", "100ge", 50_000), ("OTUC4", "otuc4", 75_000)
+        transceiver(zr, *modes, tuning=(191_000_000, 196_500_000))
+        txp = DeviceType.objects.create(manufacturer=kit.mf, model="IP TXP", slug="ip-txp")
+        line_if = InterfaceTemplate.objects.create(device_type=txp, name="line", type="other")
+        client_if = InterfaceTemplate.objects.create(device_type=txp, name="c1", type="other")
+        transceiver(line_if, *modes, tuning=(191_000_000, 196_500_000))
+        transceiver(client_if, ("400GE", "400ge", None))
+        OduBlock.objects.create(device_type=txp, name="SW", kind="switch").interface_templates.set([line_if, client_if])
+        roadm = kit.roadm(1, 2)
+        rx, ry = kit.device("rx", roadm, kit.site("x")), kit.device("ry", roadm, kit.site("y"))
+        kit.cable(rx, "L1", ry, "L1")
+        cls.x, cls.y = kit.device("router-x", router, kit.site("x")), kit.device("router-y", router, kit.site("y"))
+        txp_y = kit.device("txp-y", txp, kit.site("y"))
+        for device, name, roadm_device, port in (
+            (cls.x, "et-0/0/0", rx, "AD1"), (cls.y, "et-0/0/0", ry, "AD1"), (txp_y, "line", ry, "AD2"),
+        ):
+            Cable(a_terminations=[Interface.objects.get(device=device, name=name)],
+                  b_terminations=[FrontPort.objects.get(device=roadm_device, name=port)]).save()
+        cls.a, cls.z = (Interface.objects.get(device=d, name="et-0/0/0") for d in (cls.x, cls.y))
+        cls.txp_client = Interface.objects.get(device=txp_y, name="c1")
+
+    def test_between_routers(self):
+        for signal, mode in (("400ge", "400G"), ("100ge", "100G")):  # on the mode that carries it whole
+            with self.subTest(signal=signal):
+                plans = candidates(self.a, self.z, signal)
+                self.assertTrue(plans)
+                service = write(plans[0], f"ODS {signal}", signal, self.a, self.z)
+                at_commit()
+                self.assertTrue(state_of(service).complete, state_of(service).issues)
+                ts = service.transport_signals.get()
+                self.assertEqual(ts.mode.name, mode)
+                self.assertEqual({ts.a_interface, ts.z_interface}, {self.a, self.z})
+                # The port carries one client: taken. Free again, its transport signal is used first.
+                self.assertEqual(candidates(self.a, self.z, signal), [])
+                service.delete()
+                self.assertEqual([p.transport_signal for p in candidates(self.a, self.z, signal)], [ts.pk])
+                other = "100ge" if signal == "400ge" else "400ge"
+                self.assertEqual(candidates(self.a, self.z, other), [])  # it runs at another signal
+                spectrum = ts.spectrum_service
+                ts.delete()
+                spectrum.delete()
+
+    def test_to_a_transponder_either_way_round(self):
+        for a, z in ((self.a, self.txp_client), (self.txp_client, self.a)):
+            with self.subTest(a=a):
+                plans = candidates(a, z, "400ge")
+                self.assertTrue(plans)
+                self.assertEqual({p.mode for p in plans if p.mode}, {
+                    TransceiverMode.objects.get(
+                        name="400G", transceiver__interface_template__name="et-0/0/0" if a == self.a else "line").pk})
+                service = write(plans[0], "ODS mixed", "400ge", a, z)
+                at_commit()
+                self.assertTrue(state_of(service).complete, state_of(service).issues)
+                [xc] = plans[0].digital  # on the transponder's switch only
+                self.assertEqual((xc.a_interface_id, xc.a_slots, xc.z_slots), (self.txp_client.pk, (), ()))
+                ts = service.transport_signals.get()
+                spectrum = ts.spectrum_service
+                service.delete()
+                ts.delete()
+                spectrum.delete()
+                DigitalCrossConnect.objects.all().delete()
 
 
 class MultiPositionPortTest(TestCase):

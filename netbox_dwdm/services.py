@@ -45,20 +45,6 @@ def _devices(tracer, result):
     return sorted(devices.values(), key=lambda d: d.name or "")
 
 
-def _state(tracer, result, reached, what):
-    issues = []
-    if not reached:
-        issues.append(f"The trace does not reach {what}.")
-        reasons = {
-            "switch": "it stops at a switch with no matching cross-connect",
-            "empty bay": "it stops at an empty bay",
-            "not installed": "a component the type describes is missing on a unit",
-        }
-        for stop in result.stops:
-            issues.append(f"Where: {reasons.get(stop['reason'], stop['reason'])} ({stop.get('unit', '')}).")
-    return ServiceState(COMPLETE if reached else BROKEN, result, issues, _devices(tracer, result), way=result)
-
-
 def light_from(tracer, port, position, span, until=()):
     """
     Where the light entering a front port position goes: from its pins that take light in (or a
@@ -215,8 +201,9 @@ def transport_signal_state(signal, user=None):
 
 
 DIGITAL_REASONS = {
-    "no block": "it is not a port of an ODU mux or switch",
+    "no block": "it is neither a line nor a port of an ODU mux or switch",
     "empty bay": "a port's bay has nothing installed in it",
+    "no signal": "a port has no transceiver, and its type in NetBox names no signal (400GBASE-SR4 does, for example)",
     "several transceivers": "a mux port's bay holds more than one transceiver",
     "no transport signal": "a line has no transport signal",
     "does not fit": "a mux client has no room in its line's mode",
@@ -229,7 +216,8 @@ def digital_service_state(service, user=None):
     The digital walk from the A client (`digital.py`), part by part when it is split over lines:
     into its mux or switch, across lines along their transport signals, out to the clients it
     reaches. Complete when every part reaches Z on the same part, the parts make the whole client,
-    and the transport signals it crosses are complete.
+    and the transport signals it crosses are complete. An end that is its own line (a coherent
+    pluggable in a router) takes the whole line: its transport signal's mode carries just this client.
     """
     from . import g709
     from .digital import DigitalResult, walk_service
@@ -263,6 +251,14 @@ def digital_service_state(service, user=None):
     from .models import OpticalTransportSignal
 
     for signal in OpticalTransportSignal.objects.filter(pk__in=walk.transport_signals).order_by("name"):
+        if g709.carried(service.signal, signal.mode.signal) != WHOLE:
+            for end in (signal.a_interface, signal.z_interface):
+                if end.pk in (service.a_interface_id, service.z_interface_id) and digital.client_and_line(end):
+                    issues.append(
+                        f"{end.device} {end} has no ODU mux or switch: its line carries one client whole, and {signal} "
+                        f"runs at {signal.mode.get_signal_display()}, not {service.get_signal_display() or 'its signal'}."
+                    )
+                    break
         signal_state = transport_signal_state(signal, user)
         result.merge(signal_state.trace)
         way.merge(signal_state.way)

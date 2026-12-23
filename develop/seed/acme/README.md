@@ -13,8 +13,8 @@ Import the files in this order, each with the page's **Import** button (YAML):
 | `4-optical-blocks.yaml` | 8 blocks | DWDM → Blocks |
 | `5-optical-pins.yaml` | their 90 pins | DWDM → Device/module type pins |
 | `6-internal-optical-links.yaml` | their 4 internal links | DWDM → Internal links |
-| `7-transceivers.yaml` | 6 transceivers | DWDM → Transceivers |
-| `8-transceiver-modes.yaml` | their 12 modes | DWDM → Transceiver modes |
+| `7-transceivers.yaml` | 4 transceivers, the coherent lines | DWDM → Transceivers |
+| `8-transceiver-modes.yaml` | their 10 modes | DWDM → Transceiver modes |
 | `9-odu-blocks.yaml` | 3 ODU blocks | DWDM → ODU muxes and switches |
 
 `optical_layouts.py` then loads the diagrams people arranged (`optical-layouts.yaml`), so that the
@@ -43,7 +43,8 @@ How to run each script is at its top.
   cages, and an ODU switch between them.
 - **Transponder card with pluggable lines**: two CFP2 line cages, four QSFP28 client cages, and an ODU
   mux per line (clients 1 and 2 on line 1, 3 and 4 on line 2).
-- **Pluggables**: CFP2-DCO 200G, QSFP-DD 400G ZR+, QSFP-DD 400G SR4, QSFP28 100G LR4.
+- **Pluggables**: CFP2-DCO 200G, QSFP-DD 400G ZR+, QSFP-DD 400G SR4, QSFP28 100G LR4. The last two are
+  grey: the types of their interfaces (400GBASE-SR4, 100GBASE-LR4) say all there is.
 
 ## Port names
 

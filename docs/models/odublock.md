@@ -9,8 +9,8 @@ transponder. See [Describing hardware](../hardware.md#odu-muxes-and-switches).
 | Name | Unique within the hardware type, for example `MUX1`. |
 | Kind | *ODU mux (fixed)* or *ODU switch*. |
 | Line interface / Line module bay | A mux's line: a built-in line transceiver's interface, or the cage of a line pluggable. Exactly one on a mux; none on a switch. |
-| Client signal | What each client of a mux carries, for example 100GE. A mux only. |
-| Interfaces / Module bays | A mux's clients, or a switch's ports: interfaces with a transceiver, and cages (or slots) for what is installed in them. |
+| Client signal | What each client of a mux carries, for example 100GE. A mux only. Left empty, it is filled in with the one signal its client interfaces have; cages have none, so give it. |
+| Interfaces / Module bays | A mux's clients, or a switch's ports: built-in interfaces, and cages (or slots) for what is installed in them. |
 | Description | Free text. |
 
 A mux's clients take the line's tributary slots (1.25G each) in the natural order of their names,

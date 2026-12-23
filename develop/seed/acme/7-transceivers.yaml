@@ -2,5 +2,3 @@
 - {module_type: Transponder card with embedded lines, interface_template: "LINE {module}/2", grid: itu-flex, tuning_range_start: 191.3, tuning_range_end: 196.1}
 - {module_type: CFP2-DCO 200G, interface_template: "{module}", grid: itu-flex, tuning_range_start: 191.3, tuning_range_end: 196.1}
 - {module_type: QSFP-DD 400G ZR+, interface_template: "{module}", grid: itu-flex, tuning_range_start: 191.3, tuning_range_end: 196.1}
-- {module_type: QSFP-DD 400G SR4, interface_template: "{module}"}
-- {module_type: QSFP28 100G LR4, interface_template: "{module}"}

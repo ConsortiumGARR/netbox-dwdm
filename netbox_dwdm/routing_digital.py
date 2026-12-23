@@ -6,7 +6,8 @@ A digital service runs between two client interfaces over a transport signal. Ro
 
 1. Each client's line: where its signal goes in (`digital.py`). A mux client has its line, and its
    slots there are fixed by the line's mode. A switch port reaches every line port of its switch,
-   through a new digital cross-connect; one that already has a cross-connect goes where it says.
+   through a new digital cross-connect; one that already has a cross-connect goes where it says. A
+   coherent pluggable in a router is its own line, and carries one client, whole.
 2. Between a line at each end: an existing transport signal between them, or a new one, on a mode
    both transceivers have that carries the client, inside a new spectrum service between the first
    optical ports after the two lines, routed by the spectrum engine with the mode's width, on the
@@ -87,7 +88,7 @@ class End:
     line: Interface
     mux: object = None  # the OduBlock, for a mux client
     index: int = 0
-    slots: tuple | str | None = None  # an existing cross-connect's line slots
+    slots: tuple | str | None = None  # an existing cross-connect's line slots; WHOLE when the client is its own line
     new: bool = False  # a new cross-connect on a switch
 
     def fixed_slots(self, line_signal):
@@ -98,13 +99,10 @@ class End:
         return self.slots
 
 
-def _is_line(digital, interface):
-    transceiver = digital.transceiver(interface)
-    return transceiver is not None and any(m.carrier_width for m in transceiver.modes.all())
-
-
 def ends_of(client, digital):
     """The ways a client interface reaches a line, as `End`s."""
+    if digital.client_and_line(client):
+        return [End(client, client, slots=WHOLE)]
     place = digital.where(client)
     if place is None:
         return []
@@ -120,13 +118,13 @@ def ends_of(client, digital):
         for xc in existing:
             far, slots = (xc.z_interface, xc.z_tributary_slots) if xc.a_interface_id == client.pk else (
                 xc.a_interface, xc.a_tributary_slots)
-            if _is_line(digital, far):
+            if digital.is_line(far):
                 found.append(End(client, far, slots=tuple(slots) or WHOLE))
         return found
     found = []
     for port in block.ports():
         for interface in digital.reached(unit, block, port):
-            if interface.pk != client.pk and _is_line(digital, interface):
+            if interface.pk != client.pk and digital.is_line(interface):
                 found.append(End(client, interface, new=True))
     return found
 
@@ -173,7 +171,7 @@ def _line_slots(digital, signal, line_signal, end_a, end_z):
     if how is None:
         return None
     fixed = [s for s in (end_a.fixed_slots(line_signal), end_z.fixed_slots(line_signal)) if s is not None]
-    if False in fixed or (len(fixed) == 2 and fixed[0] != fixed[1]):
+    if False in fixed or (len(fixed) == 2 and fixed[0] != fixed[1]) or (WHOLE in fixed and how != WHOLE):
         return None
     used_a, used_z = _used_slots(digital, end_a.line), _used_slots(digital, end_z.line)
     if fixed:

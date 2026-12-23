@@ -438,16 +438,44 @@ class OduBlockTest(HardwareTypeTestCase):
         with self.assertRaisesMessage(ValidationError, "a port of another ODU block"):
             switch.check_ports([], self.cages)
 
-    def test_an_interface_port_has_a_transceiver(self):
+    def test_an_interface_port_has_a_signal(self):
         bare = InterfaceTemplate.objects.create(module_type=self.card, name="C9", type="other")
         mux = valid(self.mux(line_interface_template=self.line, client_signal="100ge"))
-        with self.assertRaisesMessage(ValidationError, "has no transceiver"):
-            mux.check_ports([bare], [])
+        mux.check_ports([bare], [])  # the mux says what its clients carry
+        mux.line_interface_template = bare
+        with self.assertRaisesMessage(ValidationError, "C9 has no transceiver: describe it first"):
+            mux.check_ports([], self.cages)
+        OduBlock.objects.all().delete()  # its line is free again
+        switch = OduBlock(module_type=self.card, name="SW", kind="switch")
+        with self.assertRaisesMessage(ValidationError, "its type in NetBox (Other) names no signal"):
+            switch.check_ports([self.line, bare], [])
+        bare.type = "100gbase-lr4"
+        bare.save()
+        switch.check_ports([self.line, bare], [])
+
+    def test_the_clients_say_their_signal(self):
+        def port(name, type):
+            return InterfaceTemplate.objects.create(module_type=self.card, name=name, type=type)
+
+        lr4, sr10, sr4 = port("E1", "100gbase-lr4"), port("E2", "100gbase-x-cfp"), port("E3", "400gbase-sr4")
+        other = port("E4", "other")
+        self.assertEqual(OduBlock.client_signal_of([lr4, sr10]), "100ge")
+        self.assertEqual(OduBlock.client_signal_of([lr4, sr4]), "")
+        self.assertEqual(OduBlock.client_signal_of([lr4, other]), "")
+        self.assertEqual(OduBlock.client_signal_of([]), "")
+        trx = valid(Transceiver(interface_template=other))
+        valid(TransceiverMode(transceiver=trx, name="100GE", signal="100ge"))
+        self.assertEqual(OduBlock.client_signal_of([lr4, other]), "100ge")
 
     def test_a_client_signal_g709_maps(self):
         mux = self.mux(line_interface_template=self.line, client_signal="otuc2")
         with self.assertRaisesMessage(ValidationError, "multiplexes no ODU"):
             mux.check_ports([], self.cages)
+        for signal in ("800ge", "1600ge"):  # 1.6TE has no ODU: whole on a 1.6TE line
+            mux = self.mux(line_interface_template=self.line, client_signal=signal)
+            mux.check_ports([], self.cages[:1])
+            self.assertEqual(Digital.mux_slots(mux, 1, signal), g709.WHOLE)
+        self.assertIsNone(Digital.mux_slots(mux, 1, "otuc16"))
 
     def test_mux_slots_follow_the_line_mode(self):
         mux = self.mux(line_interface_template=self.line, client_signal="100ge")

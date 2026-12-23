@@ -45,7 +45,7 @@ diagram**, which opens the diagram of the first device's site with the service l
 |---|---|
 | Spectrum service | Its A→Z band arrives whole at the Z end, and its Z→A band at the A end; the cross-connects on the chains by which they arrive are its own, and its own are all on them (one not on its way, or one of another service it arrives through, is named). Light that spills elsewhere (a splitter, a multicast-switch drop handing every channel of a degree to each client port) is claims and nothing more: it takes spectrum where it is, and breaks no service. Where the light does not arrive, the trace says why: a switch with no matching cross-connect, an empty bay, a missing component. |
 | Transport signal | Its spectrum service is complete, and each transceiver's light (from its interface) reaches the service's end on its side. |
-| Digital service | The digital walk from the A client interface, into its ODU mux or switch (a mux on its fixed slots, a switch along its cross-connects), across lines along their transport signals, reaches the Z client interface; a client split over two lines, part by part, each on the same part at Z, the parts making the whole client; and the transport signals it crosses are complete. |
+| Digital service | The digital walk from the A client interface, into its ODU mux or switch (a mux on its fixed slots, a switch along its cross-connects), across lines along their transport signals, reaches the Z client interface; a client split over two lines, part by part, each on the same part at Z, the parts making the whole client; and the transport signals it crosses are complete. A coherent pluggable in a router is client and line at once: the walk starts, or ends, on its line, whose mode must carry the client whole (400GE on a 400GE line). |
 
 ## Changing a band
 
@@ -84,8 +84,10 @@ assignment engine reads. The site diagram's side panel says what a selected port
   the spectrum service's band that way, in both transceivers' tuning ranges (on the 6.25 GHz grid
   for a flex-grid laser), and apart from the carriers of the service's other transport signals (the database
   checks this too, under a lock on the service).
-- A digital service runs between two client interfaces, each a transceiver with a mode of its
-  signal (left empty: the one client signal both have). Its transport signals are the ones its walk
+- A digital service runs between two client interfaces of its signal (left empty: the one client
+  signal both have): the interface's type in NetBox names it, or a transceiver's modes, or its mux. A router port with a coherent pluggable is a
+  client interface too; one with a grey pluggable is not: the service ends on the transponder's port
+  it is cabled to. Its transport signals are the ones its walk
   crosses: one, or two when the client is split over two lines (reverse multiplexing).
 - A spectrum service with transport signals on it cannot be deleted; a front port or interface
   that is the end of a service cannot be deleted either.

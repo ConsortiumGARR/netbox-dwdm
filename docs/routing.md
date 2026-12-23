@@ -51,7 +51,8 @@ comes with the spectrum free on it (exactly the bands the full check accepts), i
 - **Optical digital services → Find a route**: the two client interfaces and the signal. The
   engine finds the line each client reaches (a mux client its line, on its fixed slots; a switch
   port every line port of its switch, through a new digital cross-connect on the lowest free
-  tributary slots G.709 asks for, 1.25G each, in fours on an OTUC*n*, the same at both ends), then an existing transport signal between them with room, or a new one on a
+  tributary slots G.709 asks for, 1.25G each, in fours on an OTUC*n*, the same at both ends; a coherent
+  pluggable in a router is its own line), then an existing transport signal between them with room, or a new one on a
   mode both transceivers have, inside a new spectrum service routed with the mode's width on the
   lowest band that fits. Each plan is written in a savepoint and offered only if the digital service
   and its transport signal are complete there. A line transceiver sends one carrier: one transport

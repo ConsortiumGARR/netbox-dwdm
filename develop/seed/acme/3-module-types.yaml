@@ -135,7 +135,7 @@ model: CFP2-DCO 200G
 description: Coherent line pluggable
 
 interfaces:
-  - {name: "{module}", type: other}
+  - {name: "{module}", type: 200gbase-x-cfp2}
 
 ---
 manufacturer: Acme
@@ -143,7 +143,7 @@ model: QSFP-DD 400G ZR+
 description: Coherent pluggable for routers
 
 interfaces:
-  - {name: "{module}", type: other}
+  - {name: "{module}", type: 400gbase-x-qsfpdd}
 
 ---
 manufacturer: Acme
@@ -151,7 +151,7 @@ model: QSFP-DD 400G SR4
 description: Grey 400GE pluggable
 
 interfaces:
-  - {name: "{module}", type: other}
+  - {name: "{module}", type: 400gbase-sr4}
 
 ---
 manufacturer: Acme
@@ -159,4 +159,4 @@ model: QSFP28 100G LR4
 description: Grey 100GE pluggable
 
 interfaces:
-  - {name: "{module}", type: other}
+  - {name: "{module}", type: 100gbase-lr4}

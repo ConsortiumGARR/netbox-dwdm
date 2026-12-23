@@ -8,5 +8,3 @@
 - {module_type: CFP2-DCO 200G, interface_template: "{module}", name: 100G-QPSK, signal: otuc1, carrier_width: 50000}
 - {module_type: QSFP-DD 400G ZR+, interface_template: "{module}", name: OpenZR+ 400G-16QAM, signal: 400ge, carrier_width: 75000}
 - {module_type: QSFP-DD 400G ZR+, interface_template: "{module}", name: OpenZR+ 100G-QPSK, signal: 100ge, carrier_width: 50000}
-- {module_type: QSFP-DD 400G SR4, interface_template: "{module}", name: 400GBASE-SR4, signal: 400ge}
-- {module_type: QSFP28 100G LR4, interface_template: "{module}", name: 100GBASE-LR4, signal: 100ge}

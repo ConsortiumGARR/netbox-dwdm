@@ -73,7 +73,7 @@ class ServicesTest(TestCase):
             signal.full_clean()
 
     def test_ends_need_a_transceiver(self):
-        roadm_interface = self.line["roadm_a"].interfaces.create(name="mgmt", type="1000base-t")
+        roadm_interface = self.line["roadm_a"].interfaces.create(name="mgmt", type="1000base-t", mgmt_only=True)
         service = OpticalDigitalService(
             name="ODS-2", signal="100ge", a_interface=roadm_interface, z_interface=self.line["tb_c1"]
         )

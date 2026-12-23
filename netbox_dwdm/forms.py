@@ -340,7 +340,18 @@ class TransceiverModeForm(NetBoxModelForm):
         fields = ("transceiver", "name", "signal", "carrier_width", "description", "tags")
 
 
-class OduBlockForm(HardwareTypeForm):
+class MuxClientSignalMixin:
+    """A mux's client signal left empty is the one its client interfaces carry (`OduBlock.client_signal_of`)."""
+
+    def clean(self):
+        super().clean()
+        data = self.cleaned_data
+        if data.get("kind") == OduBlockKindChoices.KIND_MUX and "client_signal" in self.fields and not data.get("client_signal"):
+            data["client_signal"] = models.OduBlock.client_signal_of(data.get("interface_templates") or ())
+        return data
+
+
+class OduBlockForm(MuxClientSignalMixin, HardwareTypeForm):
     line_interface_template = DynamicModelChoiceField(
         label="Line interface", queryset=InterfaceTemplate.objects.all(), required=False,
         query_params=SAME_HARDWARE_TYPE, help_text="A mux's line: a built-in line transceiver's interface…",
@@ -351,7 +362,7 @@ class OduBlockForm(HardwareTypeForm):
     )
     interface_templates = DynamicModelMultipleChoiceField(
         label="Interfaces", queryset=InterfaceTemplate.objects.all(), required=False,
-        query_params=SAME_HARDWARE_TYPE, help_text="Built-in ports with a transceiver.",
+        query_params=SAME_HARDWARE_TYPE, help_text="Built-in ports.",
     )
     module_bay_templates = DynamicModelMultipleChoiceField(
         label="Module bays", queryset=ModuleBayTemplate.objects.all(), required=False,
@@ -637,7 +648,7 @@ class TransceiverModeImportForm(HardwareTypeImportForm, NetBoxModelImportForm):
         return data
 
 
-class OduBlockImportForm(HardwareTypeImportForm, NetBoxModelImportForm):
+class OduBlockImportForm(MuxClientSignalMixin, HardwareTypeImportForm, NetBoxModelImportForm):
     kind = CSVChoiceField(choices=OduBlockKindChoices)
     client_signal = CSVChoiceField(choices=SignalChoices, required=False)
     line_interface_template = CSVModelChoiceField(
@@ -1310,7 +1321,7 @@ class OpticalTransportSignalImportForm(InterfaceEndsImportForm):
 
 class OpticalDigitalServiceImportForm(InterfaceEndsImportForm):
     signal = CSVChoiceField(choices=SignalChoices, required=False,
-                            help_text="Empty: the one client signal the transceivers at both ends have")
+                            help_text="Empty: the one client signal both ends have")
 
     class Meta:
         model = models.OpticalDigitalService
@@ -1437,7 +1448,7 @@ class DigitalRouteForm(forms.Form):
                                                      "spectrum service, when new, take it with -OTS and -OSS.")
     signal = forms.ChoiceField(
         choices=add_blank_choice(SignalChoices), required=False,
-        help_text="The client signal. Empty: the one client signal the transceivers at both ends have.",
+        help_text="The client signal. Empty: the one client signal both ends have.",
     )
     description = forms.CharField(max_length=200, required=False)
     a_device = _device_picker("A device")

@@ -51,7 +51,7 @@ link shows someone else exactly what you see.
   cage's pad is drawn round it on the border, its ◇ on the inner edge where the block's line
   comes in, and the pluggable is turned so that its ports face out of the unit, so a cable to it
   ends on its port. An empty bay with a cage sits in it the same way, as a small dashed box.
-- A **pluggable** (a module whose type has one transceiver and nothing else) is drawn as its pad
+- A **pluggable** (a module whose type has one interface with a signal and nothing else) is drawn as its pad
   with its type's name beside it, no bigger than that.
 
 Lines:

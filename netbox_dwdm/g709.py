@@ -16,7 +16,10 @@ this module tells you:
   client split over two lines (reverse multiplexing) gives each of them a part.
 
 An ODUflex is sized from its client's bit rate: G.709 Table 7-9 gives the slots it takes in an
-ODUCn for 25GBASE-R, 200GBASE-R and 400GBASE-R. In an ODU4 it is not sized here.
+ODUCn for 25GBASE-R, 200GBASE-R, 400GBASE-R and 800GBASE-R. In an ODU4 it is not sized here.
+
+G.709 has no mapping for 1.6TE yet (up to Amendment 4, 07/2025): no ODU carries it, and it only goes
+whole on a 1.6TE line.
 """
 
 ODUFLEX = "ODUflex"
@@ -32,6 +35,7 @@ _CLIENT_PAYLOAD = {
     "100ge": "ODU4",
     "200ge": ODUFLEX,
     "400ge": ODUFLEX,
+    "800ge": ODUFLEX,
     "otu2": "ODU2",
     "otu2e": "ODU2e",
     "otu4": "ODU4",
@@ -41,8 +45,9 @@ _CLIENT_PAYLOAD = {
 # four for each of G.709's 5G slots.
 _SLOTS_IN_ODU4 = {"ODU0": 1, "ODU1": 2, "ODU2": 8, "ODU2e": 8, "ODU3": 31}
 _SLOTS_IN_ODUCN = {"ODU0": 4, "ODU1": 4, "ODU2": 8, "ODU2e": 8, "ODU3": 32, "ODU4": 80}
-# The slots of an ODUCn an ODUflex takes, by the client it carries (G.709 Table 7-9: 5, 40, 80 of 5G).
-_ODUFLEX_IN_ODUCN = {"25ge": 20, "200ge": 160, "400ge": 320}
+# The slots of an ODUCn an ODUflex takes, by the client it carries (G.709 Table 7-9: 5, 40, 80, 154 of 5G;
+# for 800GE its Note 2 lets "some applications" take 160, which is not described here).
+_ODUFLEX_IN_ODUCN = {"25ge": 20, "200ge": 160, "400ge": 320, "800ge": 616}
 
 
 def _oducn_order(odu):
@@ -111,10 +116,12 @@ def carried(client_signal, line_signal):
     OTU4 in an OTU4 line, 400GE in a 400GE line), else the number of the line's tributary slots its
     ODU takes; None when the line cannot carry it.
     """
+    if client_signal and client_signal == line_signal:  # with or without an ODU: 1.6TE has none
+        return WHOLE
     client_odu, line_odu = payload_odu(client_signal), payload_odu(line_signal)
     if client_odu is None or line_odu is None:
         return None
-    if client_signal == line_signal or (client_odu == line_odu and client_odu != ODUFLEX):
+    if client_odu == line_odu and client_odu != ODUFLEX:
         return WHOLE
     if line_slots(line_signal) is None:
         return None
@@ -147,7 +154,7 @@ def describe(signal):
     """A one-line summary for people, for example 'carried in ODU4' or 'carries ODUC2: 200G, 160 tributary slots of 1.25G'."""
     odu = payload_odu(signal)
     if odu is None:
-        return ""
+        return "no mapping in G.709 yet" if signal == "1600ge" else ""
     if signal.startswith("otu") and (count := tributary_slots(odu)) is not None:
         fours = ", in fours" if step(signal) == 4 else ""
         return f"carries {odu}: {rate(count)}, {count} tributary slots of {SLOT_GBPS:g}G{fours}"

@@ -230,6 +230,8 @@ As built (`routing_digital.py`, 2026-12-04):
   optical system (`Tracer.first_port`: across cables and patch panels, to any position of an MPO),
   routed regardless of frequency with the mode's width; the carrier takes the lowest band that fits,
   centred on the 6.25 GHz grid.
+- A coherent pluggable in a router is its own line (2026-12-23): no cross-connect, and only on a mode
+  that carries the client whole.
 - Every plan is written in a savepoint and offered only if the digital service and its transport
   signal are complete there (the trace), then rolled back: odd combinations (a cross-connect between
   two client ports) are dropped there.

@@ -11,9 +11,10 @@ a ring of three sites, a line system at each, transponders and routers at Site A
     rtr-a ETH 1/0/2  [SR4] ── TRIB 1/1/1 trx-a (switch) LINE 1/1/1 ── ADD-DROP 101/1/2
     rtr-a ETH 1/0/3  [LR4] ── TRIB 1/2/1 trx-a (mux)    LINE 1/2/1 ── ADD-DROP 101/1/3
 
-and the same at Site B. Three services run from A to B, routed by the plugin: the ZR+ light between
-the routers, a 400GE through the ODU switch of the card with embedded lines (the plugin sets its digital
-cross-connect) and a 100GE through the fixed mux of the card with pluggable lines.
+and the same at Site B. Three services run from A to B, routed by the plugin: a 400GE straight between
+the routers on their ZR+ (each is client and line at once), a 400GE through the ODU switch of the card
+with embedded lines (the plugin sets its digital cross-connect) and a 100GE through the fixed mux of the
+card with pluggable lines.
 
 Inside a site, the shuffle panel joins each degree's first MPO to the splitter-combiner card, and
 the two degrees to each other. Run it in the NetBox container (here the develop stack's):
@@ -25,9 +26,9 @@ the two degrees to each other. Run it in the NetBox container (here the develop 
 What is there already is kept, so it can be run again.
 """
 
-from dcim.models import (
 from decimal import Decimal
 
+from dcim.models import (
     Cable, Device, DeviceRole, DeviceType, FrontPort, Interface, Module, ModuleBay, ModuleType, RearPort, Site,
     VirtualChassis,
 )
@@ -77,16 +78,16 @@ FIBRE, MPO = {"type": "smf-os2"}, {"type": "smf-os2", "profile": "single-1c4p"}
 
 # -- The line system ---------------------------------------------------------------------------------
 
-for x in "abc":
 # Where the network map draws the sites: Milan, Rome and Venice.
 PLACES = {"a": ("45.464200", "9.190000"), "b": ("41.902800", "12.496400"), "c": ("45.440800", "12.315500")}
 
+for x in "abc":
     with transaction.atomic():
         site = Site.objects.get_or_create(name=f"Site {x.upper()}", defaults={"slug": f"site-{x}"})[0]
-        # The ports take the chassis number when they are made: a device joins its virtual chassis first.
         if site.latitude is None and site.longitude is None:
             site.latitude, site.longitude = map(Decimal, PLACES[x])
             site.save()
+        # The ports take the chassis number when they are made: a device joins its virtual chassis first.
         vc = VirtualChassis.objects.get_or_create(name=f"ols-{x}")[0]
         ols = device(f"ols-{x}", "Modular Line System Chassis", site, LINE_SYSTEM, virtual_chassis=vc, vc_position=1)
         shelf = device(f"ols-{x}-passive", "Modular Line System Passive Shelf", site, LINE_SYSTEM,
@@ -161,9 +162,10 @@ with transaction.atomic():
             central_frequency=(ip_spectrum.frequency_start + ip_spectrum.frequency_end) // 2)
         ip_signal.full_clean()
         ip_signal.save()
+    ip = digital_service("IP A-B", "400ge", a, z)  # on that transport signal
     switched = digital_service("400GE A-B", "400ge", interface("trx-a", "TRIB 1/1/1"), interface("trx-b", "TRIB 1/1/1"))
     muxed = digital_service("100GE A-B", "100ge", interface("trx-a", "TRIB 1/2/1"), interface("trx-b", "TRIB 1/2/1"))
 
-for obj in (ip_spectrum, ip_signal, switched, *switched.transport_signals.all(), muxed, *muxed.transport_signals.all()):
+for obj in (ip_spectrum, ip_signal, ip, switched, *switched.transport_signals.all(), muxed, *muxed.transport_signals.all()):
     state = state_of(obj)
     print(f"{obj._meta.verbose_name}: {obj} [{state.state}]", *state.issues, sep="\n  ")

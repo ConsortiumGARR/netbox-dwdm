@@ -1,4 +1,6 @@
-from utilities.choices import ChoiceSet
+import re
+
+from utilities.choices import ChoiceSet, unpack_grouped_choices
 
 
 class BlockTypeChoices(ChoiceSet):
@@ -123,6 +125,8 @@ class SignalChoices(ChoiceSet):
                 ("100ge", "100GE"),
                 ("200ge", "200GE"),
                 ("400ge", "400GE"),
+                ("800ge", "800GE"),
+                ("1600ge", "1.6TE"),
             ),
         ),
         (
@@ -135,3 +139,22 @@ class SignalChoices(ChoiceSet):
             ),
         ),
     ]
+
+
+_ETHERNET_TYPE = re.compile(r"^(1000|\d+(?:\.\d+)?[gt])base-")
+
+
+def signal_of_type(port):
+    """
+    The Ethernet signal NetBox's type of an interface (or interface template) names, for example
+    100ge for 100GBASE-LR4 or QSFP28; None when it names none. Nobody has to say it twice: a grey
+    port needs nothing else. A management port is no client, and an interface with channels is split
+    in ways its type does not tell.
+    """
+    if port.mgmt_only or (port.channels or 1) > 1:
+        return None
+    found = _ETHERNET_TYPE.match(port.type or "")
+    if found is None:
+        return None
+    signal = {"1000": "1ge", "1.6t": "1600ge"}.get(found[1], f"{found[1]}e")
+    return signal if signal in dict(unpack_grouped_choices(SignalChoices.CHOICES)) else None

@@ -187,11 +187,16 @@ A pin is one fibre end, so it has at most one link.
 
 ### Transceivers
 
-A **transceiver** is an interface template where a signal becomes light. Give it:
+A **grey port needs nothing here**: the type NetBox has for the interface names its signal. A
+100GBASE-LR4, or a 100GE QSFP28, is a 100GE client; a 400GBASE-SR4 a 400GE one. The type read is the
+installed interface's (NetBox does not carry a change of a module type to what is already installed).
+
+Describe a **transceiver** where NetBox has no word for what the interface does: a coherent line, or
+an exception. What is described wins over the type. A transceiver is an interface template; give it:
 
 - **the interface**: `{module}` on a pluggable (the router port or the transponder cage it is
   plugged into names it), or a built-in port of the type;
-- **the laser**: its grid (empty on a grey transceiver) and its tuning range;
+- **the laser**: its grid (empty on a grey one) and its tuning range;
 - **its modes** (the modem): each with the vendor's name, the **signal** it sends (100GE, OTU4,
   OTUC2…) and, for a coherent line mode, its **carrier width** in MHz.
 
@@ -200,15 +205,26 @@ is the interface's: what NetBox cables to the interface (an add/drop port, a pat
 port), or the type's pins on the interface, when the type has optics between the transceiver and
 its faceplate (an internal mux, an amplifier). A transceiver's line has no front port.
 
+The exceptions, grey ports whose type does not say their signal:
+
+- an OTU2, OTU2e or OTU4 client: NetBox has no such types;
+- a port that runs at several signals: a mode for each;
+- a port of type *Other*, or with a speed no signal has (2.5GE, 5GE, 50GE): better give it its type, when it has one;
+- a port with NetBox **channels**, and its channels: how it is split, the type does not say. The
+  channels that are a mux's interfaces need nothing: the mux says what they carry.
+
+A management-only interface is never a client.
+
 The plugin works out the OTN facts from the signal using ITU-T G.709. A **tributary slot is 1.25G
 on every line**: OTU4 has 80, OTUC2 carries an ODUC2 with 160 (in fours: G.709's 5G slots),
 100GE is carried in an ODU4, which takes 80 of them, a 10GE 8, a 400GE ODUflex 320 of an ODUC4,
-and so on. Nothing about capacity is stored.
+an 800GE one 616 of an ODUC8 (154 of G.709's 5G slots), and so on. G.709 has no mapping for 1.6TE yet:
+it only goes whole, on a 1.6TE line. Nothing about capacity is stored.
 
 ### ODU muxes and switches
 
 An **ODU block** is where client signals go inside a transponder. Its **ports** are the type's
-interfaces with a transceiver (built-in ports) and its **module bays** (cages): a bay port is the
+interfaces (built-in ports) and its **module bays** (cages): a bay port is the
 transceiver of the pluggable installed there, or, for a slot, the transceivers of the card in it
 and of its pluggables.
 
@@ -218,7 +234,8 @@ and of its pluggables.
   says the client signal takes in the line's mode, the mode its transport signal runs in. A client
   in the line's own ODU (a 100GE in an OTU4) takes the whole line. A client the mode has no room for
   (the second 100GE on a line at 100G) is not carried. The block's page shows the slots of each
-  client at each line signal. A mux has no cross-connects: there is nothing to configure.
+  client at each line signal. A mux has no cross-connects: there is nothing to configure. The client
+  signal left empty is filled in with the one its client interfaces have; with cages only, give it.
 - An **ODU switch** has ports. Which ODU goes where is a **digital cross-connect** between two of
   its installed interfaces: the line's tributary slots on a line side, the whole signal (no
   slots) on a client side, or a part of the client (its own slots) when it is split over two lines.
@@ -231,8 +248,8 @@ interface as a port; otherwise the block of the card it is plugged into that has
 up to the chassis. So an OTN chassis with a fabric is a switch on the chassis with its slots as
 ports, and a sled with its own mux keeps its cages.
 
-Not covered: a breakout pluggable (a mux port reaches one transceiver), several carriers on one
-interface, multi-stage multiplexing (ODU0 in ODU2 in ODU4), FlexO groups.
+Not covered: a grey breakout pluggable in a **mux**'s client cage (a mux port reaches one
+transceiver; a switch port reaches all of them), several carriers on one interface, multi-stage multiplexing (ODU0 in ODU2 in ODU4), FlexO groups.
 
 ## Examples
 
@@ -284,14 +301,36 @@ When cards sit in both slots, the light from slot 1's `BP-OUT` enters the chassi
 
 A **coherent pluggable** (400ZR+, CFP2-DCO) is a module type with an interface `{module}` and a
 transceiver on it: flex-grid, its tuning range, its modes (`OpenZR+ 400G-16QAM`: 400GE, 75 GHz;
-`200G`: OTUC2, 75 GHz…). A **grey pluggable** (QSFP28 LR4) is the same with a mode 100GE and no
-tuning range. One form each, and their modes.
+`200G`: OTUC2, 75 GHz…). One form, and its modes. A **grey pluggable** (QSFP28 LR4) is a
+module type with an interface `{module}` of its type, 100GBASE-LR4, and nothing else.
 
 ### A router (IPoDWDM)
 
 The router is NetBox only: a device type with a module bay per cage (position `et-0/0/0`). Install
 a 400ZR+ in a cage: its interface is the router port `et-0/0/0`. Cable that interface to the
 add/drop port of the ROADM. A transport signal runs between two such router ports.
+
+Such a port is **client and line at once**: no ODU mux or switch stands between them, so there is
+nothing to describe. A digital service runs between the same two ports (or from one to a transponder's
+client), on that transport signal, and carries one client whole: a 400GE needs the pluggable's 400GE
+mode. In an OTUC4 mode it would take tributary slots, and nothing in a router puts it there.
+
+### A pluggable with channels (2x100GE)
+
+A coherent pluggable that puts two 100GE on one carrier, `et-0/0/0:0` and `et-0/0/0:1` in the router.
+The channels are NetBox's: on the module type, the interface `{module}` has two **channels**, and two
+interfaces of type *Channel* have it as their parent.
+
+| Interface | Type | Parent | Channel ID | Transceiver |
+|---|---|---|---|---|
+| `{module}` | the physical one | | (2 channels) | the line: flex-grid, tuning range, a mode `200G` (OTUC2) |
+| `{module}:0` | channel | `{module}` | 1 | none: a client of the mux |
+| `{module}:1` | channel | `{module}` | 2 | none: a client of the mux |
+
+An ODU mux joins them: line `{module}`, clients `{module}:0` and `{module}:1`, client signal 100GE.
+Cable `{module}` to the add/drop port. The transport signal runs between the lines, a digital service
+between two channels. (OTUC2 stands for the 200G frame of the pluggable, to count its slots.) A
+pluggable used both ways, whole and with channels, is two module types.
 
 ### A modular transponder: a card with pluggable lines
 
@@ -327,8 +366,8 @@ Both cards, with a line system to run them on, are in the repository's example h
 
 ### A monolithic transponder
 
-A device type with its line and client interfaces, a transceiver on each, and an ODU mux (or
-switch) with the interfaces as its ports.
+A device type with its line and client interfaces, a transceiver on each line, and an ODU mux (or
+switch) with the interfaces as its ports. The clients' types name their signals.
 
 ### An OTN switch with a fabric
 
@@ -353,7 +392,7 @@ and of their pluggables, is a port of the fabric. A card with its own mux keeps 
 - A block's pin is reached by an internal link or surfaces, not both.
 - One transceiver per interface; a laser that tunes has a grid, and its range starts below its end.
 - An ODU mux has one line (an interface or a module bay) and a client signal G.709 multiplexes into
-  a line; an ODU switch has neither, and at least two ports. A port with an interface has a
-  transceiver; a port is in one ODU block of its type at most.
+  a line; an ODU switch has neither, and at least two ports. A mux's line interface has
+  a transceiver; a switch's interfaces have one, or a type that names a signal; a port is in one ODU block of its type at most.
 - A digital cross-connect joins two interfaces of one ODU switch on one unit (never a mux's), with
   the slots G.709 asks for (see above).

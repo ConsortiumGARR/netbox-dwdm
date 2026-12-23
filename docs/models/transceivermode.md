@@ -1,12 +1,13 @@
 # Transceiver modes
 
-An operating mode a transceiver supports: the modem. See [Describing hardware](../hardware.md#transceivers).
+An operating mode a transceiver supports: the modem of a coherent line (a grey Ethernet port needs none: its
+type in NetBox names its signal). See [Describing hardware](../hardware.md#transceivers).
 
 | Field | Meaning |
 |---|---|
 | Transceiver | The transceiver. |
 | Name | The vendor's name for the mode, for example `400G-16QAM`. |
-| Signal | What the transceiver sends and receives: an Ethernet client (1GE … 400GE) or an OTN signal (OTU2 … OTUCn), shown with its rate: *OTUC4 (400G)*. For a line, its capacity. |
+| Signal | What the transceiver sends and receives: an Ethernet client (1GE … 800GE, 1.6TE) or an OTN signal (OTU2 … OTUCn), shown with its rate: *OTUC4 (400G)*. For a line, its capacity. |
 | Carrier width | MHz of spectrum the carrier takes. Coherent line modes only: a transceiver with one is a line. |
 | Description | Free text. |
 

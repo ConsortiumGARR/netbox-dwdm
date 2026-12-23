@@ -43,7 +43,14 @@ from utilities.ordering import naturalize
 from utilities.querysets import RestrictedQuerySet
 
 from . import g709
-from .choices import BlockTypeChoices, DirectionChoices, GridChoices, OduBlockKindChoices, SignalChoices
+from .choices import (
+    BlockTypeChoices,
+    DirectionChoices,
+    GridChoices,
+    OduBlockKindChoices,
+    SignalChoices,
+    signal_of_type,
+)
 from .units import thz_number
 
 IN = DirectionChoices.DIRECTION_IN
@@ -745,8 +752,8 @@ class OduBlock(HardwareTypeModel):
     Where client signals go inside a transponder: an ODU mux puts each client in fixed tributary
     slots of its line, an ODU switch wherever its digital cross-connects say.
 
-    Its ports are the type's interfaces with a transceiver (built-in ports) and its module bays (the
-    cages: the transceivers of what is installed there). A mux has one line port and its client
+    Its ports are the type's interfaces (built-in ports) and its module bays (the cages: the
+    transceivers of what is installed there). A mux has one line port and its client
     ports, which take the line's tributary slots in the natural order of their names, as many as
     G.709 says the client signal takes in the line's mode (nothing about slots is stored). A switch
     has its ports.
@@ -777,14 +784,14 @@ class OduBlock(HardwareTypeModel):
         max_length=10,
         choices=SignalChoices,
         blank=True,
-        help_text="What each client of a mux carries, for example 100GE.",
+        help_text="What each client of a mux carries, for example 100GE. Empty: what its client interfaces carry.",
     )
     interface_templates = models.ManyToManyField(
         to="dcim.InterfaceTemplate",
         related_name="odu_blocks",
         blank=True,
         verbose_name="interfaces",
-        help_text="A mux's clients, or a switch's ports: interfaces with a transceiver.",
+        help_text="A mux's clients, or a switch's ports: built-in interfaces.",
     )
     module_bay_templates = models.ManyToManyField(
         to="dcim.ModuleBayTemplate",
@@ -858,6 +865,20 @@ class OduBlock(HardwareTypeModel):
             description=self.description,
         )
 
+    @staticmethod
+    def client_signal_of(interfaces):
+        """
+        The one signal a mux's client interfaces (templates) have: their transceivers' grey modes, or
+        what NetBox's types name; "" when they have none in common, or several. It fills in a client
+        signal left empty.
+        """
+        shared = None
+        for template in interfaces:
+            modes = TransceiverMode.objects.filter(transceiver__interface_template=template, carrier_width=None)
+            signals = {m.signal for m in modes} or ({signal_of_type(template)} - {None})
+            shared = signals if shared is None else shared & signals
+        return shared.pop() if shared and len(shared) == 1 else ""
+
     def check_ports(self, interfaces, bays):
         """
         The rules about a block's ports, which need its many-to-many fields (the forms and the REST
@@ -875,17 +896,25 @@ class OduBlock(HardwareTypeModel):
                     raise ValidationError({field: f"{template} belongs to a different hardware type."})
                 if template == line:
                     raise ValidationError({field: f"{template} is the line: a mux's clients are its other ports."})
-        for field, template in (("line_interface_template", self.line_interface_template),
-                                *(("interface_templates", t) for t in interfaces)):
-            if template is not None and not Transceiver.objects.filter(interface_template=template).exists():
-                raise ValidationError({field: f"{template.name} has no transceiver: describe it first."})
+        def described(template):
+            return Transceiver.objects.filter(interface_template=template).exists()
+
+        if self.line_interface_template is not None and not described(self.line_interface_template):
+            raise ValidationError({
+                "line_interface_template": f"{self.line_interface_template.name} has no transceiver: describe it first."
+            })
+        for template in () if self.is_mux else interfaces:  # a mux says what its clients carry
+            if signal_of_type(template) is None and not described(template):
+                raise ValidationError({"interface_templates": (
+                    f"{template.name} has no transceiver, and its type in NetBox ({template.get_type_display()}) names no "
+                    "signal: give it the type of its optic, 400GBASE-SR4 for example, or describe a transceiver."
+                )})
         count = len(interfaces) + len(bays)
         if self.is_mux and count < 1:
             raise ValidationError({"module_bay_templates": "A mux has at least one client."})
         if not self.is_mux and count < 2:
             raise ValidationError({"module_bay_templates": "A switch has at least two ports."})
-        odu = g709.payload_odu(self.client_signal) if self.is_mux else None
-        if self.is_mux and (odu is None or odu.startswith("ODUC")):
+        if self.is_mux and (not self.client_signal or self.client_signal.startswith("otuc")):
             raise ValidationError({"client_signal": "G.709 multiplexes no ODU of this signal into a line."})
         # A port is in one block of its type at most.
         others = OduBlock.objects.filter(device_type_id=self.device_type_id, module_type_id=self.module_type_id)
@@ -2036,7 +2065,7 @@ class OpticalDigitalService(NetBoxModel):
     name = models.CharField(max_length=100, unique=True)
     signal = models.CharField(
         max_length=10, choices=SignalChoices, blank=True,
-        help_text="The client signal. Empty: the one client signal the transceivers at both ends have.",
+        help_text="The client signal. Empty: the one both ends have.",
     )
     a_interface = models.ForeignKey(to="dcim.Interface", on_delete=models.PROTECT, related_name="+")
     z_interface = models.ForeignKey(to="dcim.Interface", on_delete=models.PROTECT, related_name="+")
@@ -2065,20 +2094,19 @@ class OpticalDigitalService(NetBoxModel):
 
     def clean(self):
         super().clean()
-        from .digital import resolve_client_signal, transceiver_on
+        from .digital import Digital, check_client, resolve_client_signal
 
-        transceivers = {}
-        for field in ("a_interface", "z_interface"):
-            interface = getattr(self, field) if getattr(self, f"{field}_id") else None
-            if interface is None:
-                continue
-            transceivers[field] = transceiver_on(interface)
-            if transceivers[field] is None:
-                raise ValidationError({field: f"{interface.device} {interface} has no transceiver."})
-        if len(transceivers) == 2:
-            self.signal = resolve_client_signal(self.signal, self.a_interface, self.z_interface)
-        for field, transceiver in transceivers.items():
-            if self.signal and not transceiver.modes.filter(signal=self.signal).exists():
-                raise ValidationError({
-                    field: f"{transceiver} has no {self.get_signal_display()} mode: it cannot be this client."
-                })
+        digital = Digital()
+        ends = [f for f in ("a_interface", "z_interface") if getattr(self, f"{f}_id")]
+
+        def check(signal):
+            for field in ends:
+                try:
+                    check_client(getattr(self, field), signal, digital)
+                except ValidationError as error:
+                    raise ValidationError({field: error.messages}) from None
+
+        check("")
+        if len(ends) == 2:
+            self.signal = resolve_client_signal(self.signal, self.a_interface, self.z_interface, digital)
+        check(self.signal)

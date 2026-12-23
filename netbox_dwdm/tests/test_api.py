@@ -179,6 +179,31 @@ class OduBlockAPITest(PluginAPI, APIViewTestCases.APIViewTestCase):
              "client_signal": "10ge", "module_bay_templates": [bays[12].pk]},
         ]
 
+    def test_a_mux_takes_its_client_signal_from_its_interfaces(self):
+        from dcim.models import ModuleBayTemplate
+
+        self.add_permissions("netbox_dwdm.add_odublock", "netbox_dwdm.change_odublock")
+        card = OduBlock.objects.first().module_type
+        client = card.interfacetemplates.create(name="E1", type="100gbase-lr4")
+        cage = ModuleBayTemplate.objects.get(module_type=card, name="B7")
+        data = {"module_type": card.pk, "name": "MUX", "kind": "mux",
+                "line_module_bay_template": ModuleBayTemplate.objects.get(module_type=card, name="B6").pk}
+        response = self.client.post(self._get_list_url(), {**data, "module_bay_templates": [cage.pk]}, format="json",
+                                    **self.header)
+        self.assertHttpStatus(response, 400)  # a cage says nothing
+        response = self.client.post(self._get_list_url(), {**data, "interface_templates": [client.pk]}, format="json",
+                                    **self.header)
+        self.assertHttpStatus(response, 201)
+        mux = OduBlock.objects.get(name="MUX")
+        self.assertEqual(mux.client_signal, "100ge")
+        mux.client_signal = "10ge"
+        mux.save()
+        response = self.client.patch(self._get_detail_url(mux), {"kind": "mux", "description": "x"}, format="json",
+                                     **self.header)
+        self.assertHttpStatus(response, 200)
+        mux.refresh_from_db()
+        self.assertEqual(mux.client_signal, "10ge")  # what people chose stays
+
     def test_a_port_is_in_one_block(self):
         self.add_permissions("netbox_dwdm.add_odublock")
         taken = OduBlock.objects.get(name="SW0").module_bay_templates.first()

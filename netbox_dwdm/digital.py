@@ -4,9 +4,10 @@ The digital layer of installed hardware (docs/design/digital-layer.md).
 What the types say:
 
 * a transceiver is an interface template: every installed interface made from it is that
-  transceiver;
+  transceiver. A grey port needs none: NetBox's type of the interface (100GBASE-LR4, QSFP28) names
+  its signal, and a mux names its built-in clients' (`Digital.signals`). What is described wins;
 * an ODU block (a mux or a switch) has interface templates and module bay templates as ports. An
-  interface port is the transceiver on it; a bay port reaches the transceivers of the modules
+  interface port is that interface; a bay port reaches the ports with a signal of the modules
   installed in the bay (a pluggable, or a card and what is plugged into it), except those a block
   further down already has: the nearest block wins.
 
@@ -17,7 +18,8 @@ What is worked out here, from the rows on every call:
   its signal takes in the line's mode (the mode of the transport signal on the line);
 * the walk (`Digital.walk`): from an interface, into its block, across lines along their transport
   signals, out to the clients the signal reaches; where it stops, and why. A client split over
-  two lines (reverse multiplexing) is walked part by part (`walk_service`);
+  two lines (reverse multiplexing) is walked part by part (`walk_service`). A line with no block (a
+  coherent pluggable in a router) is client and line at once (`Digital.client_and_line`);
 * a digital service's transport signals, and a transport signal's digital services: what the walks
   cross (nothing about them is stored);
 * the rules of a digital cross-connect (`check_cross_connect`).
@@ -29,12 +31,13 @@ stands for every slot of a line, to find what it carries.
 
 from dataclasses import dataclass, field
 
-from dcim.models import Interface, InterfaceTemplate, Module, ModuleBay
+from dcim.models import Interface, InterfaceTemplate, Module, ModuleBay, ModuleBayTemplate
 from django.core.exceptions import ValidationError
 from django.db import connection
 from django.db.models import Q
 
 from . import g709
+from .choices import signal_of_type
 from .models import DigitalCrossConnect, OduBlock, OpticalTransportSignal, Transceiver
 from .trace import Tracer, Unit
 
@@ -154,42 +157,76 @@ class Digital:
                 return transceiver
         return None
 
+    def signals(self, interface, client=False):
+        """
+        The signals an interface may run at: its transceiver's modes (for a client, the grey ones, or a
+        line's when it has no other), when it has some described. Otherwise the client signal of the
+        mux that has it as a built-in client, or the one NetBox's type of the interface names.
+        """
+        transceiver = self.transceiver(interface)
+        if transceiver is not None and (modes := list(transceiver.modes.all())):
+            grey = {m.signal for m in modes if not m.carrier_width}
+            return grey if client and grey else {m.signal for m in modes}
+        place = self.where(interface)
+        if place is not None and place.role == "client" and isinstance(place.port, InterfaceTemplate):
+            return {place.block.client_signal}
+        signal = signal_of_type(interface)
+        return {signal} if signal else set()
+
+    def is_line(self, interface):
+        """Whether the interface's transceiver is a line: one with a mode that has a carrier width."""
+        transceiver = self.transceiver(interface)
+        return transceiver is not None and any(m.carrier_width for m in transceiver.modes.all())
+
+    def client_and_line(self, interface):
+        """
+        Whether the interface is a client and its own line: a line transceiver no block has as a port
+        (a coherent pluggable in a router). It carries one client, whole: nothing says other slots.
+        """
+        return self.where(interface) is None and self.is_line(interface)
+
     def where(self, interface):
         """The block the interface's signal goes into (the nearest that has it as a port), or None."""
         if interface.pk in self._places:
             return self._places[interface.pk]
         place = None
-        transceiver = self.transceiver(interface)
-        if transceiver is not None:
-            unit = Unit.of(interface)
-            place = self._place(unit, self.tracer.unit(unit), transceiver.interface_template, "interface")
-            while place is None and unit.kind == "module":
+        unit = Unit.of(interface)
+        obj = self.tracer.unit(unit)
+        if obj is not None:
+            template = self._port_template(unit, obj, interface)
+            if template is not None:
+                place = self._place(unit, obj, template)
+            # Out of its module only with a signal: a transceiver described, or a type that names one.
+            has_signal = place is None and (signal_of_type(interface) or self.transceiver(interface) is not None)
+            while place is None and has_signal and unit.kind == "module":
                 module = self.tracer.unit(unit)
                 bay = module.module_bay
                 parent = Unit("module", bay.module_id) if bay.module_id else Unit("device", module.device_id)
                 parent_obj = self.tracer.unit(parent)
                 if parent_obj is None:
                     break
-                template = self._bay_template(parent, parent_obj, bay)
+                template = self._port_template(parent, parent_obj, bay)
                 if template is not None:
-                    place = self._place(parent, parent_obj, template, "bay")
+                    place = self._place(parent, parent_obj, template)
                 unit = parent
         self._places[interface.pk] = place
         return place
 
-    def _bay_template(self, unit, obj, bay):
-        """Which module bay template of the unit's type the installed bay was made from."""
+    def _port_template(self, unit, obj, component):
+        """The port of the unit's blocks an installed interface or bay was made from, as its template, or None."""
+        model = type(component)
+        template_model = ModuleBayTemplate if model is ModuleBay else InterfaceTemplate
         for block in self.blocks_of(obj):
-            for template in (block.line_module_bay_template, *block.module_bay_templates.all()):
-                if template is not None and self.tracer.installed(unit, template, ModuleBay) == bay:
+            for template in (block.line, *block.ports()):
+                if isinstance(template, template_model) and self.tracer.installed(unit, template, model) == component:
                     return template
         return None
 
-    def _place(self, unit, obj, template, kind):
+    def _place(self, unit, obj, template):
         """The block of the unit with `template` (an interface or a bay template) as a port, as a Place."""
         for block in self.blocks_of(obj):
-            line = block.line_interface_template if kind == "interface" else block.line_module_bay_template
-            if line is not None and line.pk == template.pk:
+            line = block.line
+            if type(line) is type(template) and line.pk == template.pk:
                 return Place(unit, block, template, "line")
             ports = block.ports()
             for i, port in enumerate(ports):
@@ -227,11 +264,17 @@ class Digital:
         return found
 
     def one(self, unit, block, port):
-        """The one interface a mux port reaches, or (None, why)."""
+        """The one interface a mux port reaches, or (None, why). Of several, the one with a transceiver described."""
         reached = self.reached(unit, block, port)
+        if len(reached) > 1:
+            described = [i for i in reached if self.transceiver(i) is not None]
+            reached = described if len(described) == 1 else reached
         if len(reached) == 1:
             return reached[0], None
-        return None, ("empty bay" if not reached else "several transceivers")
+        if reached:
+            return None, "several transceivers"
+        bay = self.tracer.installed(unit, port, ModuleBay) if isinstance(port, ModuleBayTemplate) else None
+        return None, ("no signal" if getattr(bay, "installed_module", None) else "empty bay")
 
     # Lines
 
@@ -318,7 +361,8 @@ class Digital:
         """From an installed interface's signal (whole, a part of it, or ANY slot of a line): everything it reaches."""
         result = DigitalResult()
         start_slots = slots
-        todo, seen = [(start, slots, "start")], set()
+        # A client that is its own line has no block to go into: its signal is on the line already.
+        todo, seen = [(start, slots, "block" if self.client_and_line(start) else "start")], set()
         while todo:
             interface, slots, came = todo.pop()
             if (interface.pk, slots, came) in seen:
@@ -329,7 +373,7 @@ class Digital:
                 place = self.where(interface)
                 if place is None:
                     if came == "start":
-                        result.stop("no block", interface=interface.pk)
+                        result.stop("no block" if self.signals(interface) else "no signal", interface=interface.pk)
                     else:  # a line that ends here (a router port, for one): it takes the signal as it left
                         result.clients.add(interface.pk)
                         result.arrivals.add((interface.pk, start_slots))
@@ -340,11 +384,7 @@ class Digital:
                 continue
             # Out of a block: across a line, or a client, where the signal leaves.
             place = self.where(interface)
-            transceiver = self.transceiver(interface)
-            is_line = (place is not None and place.role == "line") or (
-                transceiver is not None and any(m.carrier_width for m in transceiver.modes.all())
-            )
-            if not is_line:
+            if not (place is not None and place.role == "line") and not self.is_line(interface):
                 result.clients.add(interface.pk)
                 result.arrivals.add((interface.pk, slots))
                 continue
@@ -390,28 +430,26 @@ def digital_services_of(signal, digital=None):
 
 def client_signal(a, z, digital=None):
     """
-    The one client signal the transceivers on two interfaces both have, as (signal, [it]); else
-    (None, the signals they share). Client modes count first: a line mode only when there are none.
+    The one client signal two interfaces both have (`Digital.signals`), as (signal, [it]); else
+    (None, the signals they share).
     """
     digital = digital or Digital()
     shared = None
     for interface in (a, z):
-        transceiver = digital.transceiver(interface)
-        modes = list(transceiver.modes.all()) if transceiver else []
-        signals = {m.signal for m in modes if not m.carrier_width} or {m.signal for m in modes}
+        signals = digital.signals(interface, client=True)
         shared = signals if shared is None else shared & signals
     shared = sorted(shared)
     return (shared[0] if len(shared) == 1 else None), shared
 
 
 def resolve_client_signal(signal, a, z, digital=None):
-    """The client signal given, or else the one the transceivers at both ends have. Raises ValidationError."""
+    """The client signal given, or else the one both ends have. Raises ValidationError."""
     if signal:
         return signal
     found, shared = client_signal(a, z, digital)
     if found is None:
         raise ValidationError({
-            "signal": f"Choose the client signal: the transceivers at both ends have {_labels(shared) or 'none in common'}."
+            "signal": f"Choose the client signal: both ends have {_labels(shared) or 'none in common'}."
         })
     return found
 
@@ -419,6 +457,21 @@ def resolve_client_signal(signal, a, z, digital=None):
 def transceiver_on(interface, digital=None):
     """The transceiver an installed interface is, or None."""
     return (digital or Digital()).transceiver(interface)
+
+
+def check_client(interface, signal, digital=None):
+    """An end of a digital service has a signal, and it is the service's (when given). Raises ValidationError."""
+    signals = (digital or Digital()).signals(interface)
+    if not signals:
+        raise ValidationError(
+            f"{interface.device} {interface} has no transceiver, and its type in NetBox ({interface.get_type_display()}) "
+            "names no signal: give it the type of its optic, 400GBASE-SR4 for example, or describe a transceiver."
+        )
+    if signal and signal not in signals:
+        raise ValidationError(
+            f"{interface.device} {interface} runs at {_labels(sorted(signals))}, not {_labels([signal])}: it cannot be "
+            "this client."
+        )
 
 
 def place_of(interface, digital=None):
@@ -429,11 +482,11 @@ def place_of(interface, digital=None):
 # Digital cross-connects
 
 
-def _signals(digital, interface, transceiver):
-    """What an interface may run at: its transport signal's mode, or any of its transceiver's modes."""
+def _signals(digital, interface):
+    """What an interface may run at: its transport signal's mode, or any of its signals."""
     if (signal := digital.line_signal(interface)) is not None:
         return [signal]
-    return sorted({m.signal for m in transceiver.modes.all()})
+    return sorted(digital.signals(interface))
 
 
 def _labels(signals):
@@ -464,8 +517,7 @@ def check_cross_connect(xc):
     ends = []
     for side, interface, slots in (("a", xc.a_interface, xc.a_tributary_slots), ("z", xc.z_interface,
                                                                                 xc.z_tributary_slots)):
-        transceiver = digital.transceiver(interface)
-        ends.append((f"{side}_tributary_slots", interface, tuple(slots or ()), _signals(digital, interface, transceiver)))
+        ends.append((f"{side}_tributary_slots", interface, tuple(slots or ()), _signals(digital, interface)))
     (fa, ia, sa, ga), (fz, iz, sz, gz) = ends
 
     def lines(signals):

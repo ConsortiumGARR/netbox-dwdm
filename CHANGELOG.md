@@ -18,7 +18,8 @@ draws sites and services as diagrams.
   optical blocks (amplifier, VOA, filter, mux, demux, WSS, OXC, splitter, combiner, circulator),
   their pins on front ports, rear ports, interfaces and bay connectors, BiDi pins, and the internal
   links between them, backplanes included; transceivers on interface templates with their grid,
-  tuning range and modes; ODU muxes and switches.
+  tuning range and modes; ODU muxes and switches. A grey port needs nothing: the type NetBox has for
+  the interface (400GBASE-SR4) names its signal.
 - An **Optical Internals** tab on every device type and module type: a diagram of the type, laid out
   by ELK and edited by hand (blocks, pads and lines move, links are drawn by dragging), saved for
   everyone; a **Ports** panel with every port position's pins.
@@ -29,7 +30,8 @@ draws sites and services as diagrams.
   cross-connects are refused (optical ones by a PostgreSQL exclusion constraint).
 - **Services** ([Services](https://consortiumgarr.github.io/netbox-dwdm/services/)): spectrum services
   between two add/drop ports, both ways (optionally another band Z→A, for BiDi optics); transport
-  signals; digital services, with reverse multiplexing over several lines. Each is stored by its ends;
+  signals; digital services, with reverse multiplexing over several lines, from transponders and from
+  coherent pluggables in routers. Each is stored by its ends;
   its path, platforms and state (complete, or broken and where) are worked out. A spectrum service whose
   band moves takes along its transport signals and its WSS slots.
 - **Spectrum claims** ([Spectrum claims](https://consortiumgarr.github.io/netbox-dwdm/models/spectrumclaim/)):
@@ -47,10 +49,10 @@ draws sites and services as diagrams.
   cables, port mappings, blocks and backplanes; selecting something lights up where its light and
   ODUs go; filters; units moved, turned and mirrored, saved as named views for everyone. A
   **service viewer** draws a service end to end.
-- Pages with CSV and YAML import, **Export → All data** in the import's shape, bulk edit and delete;
-  REST API and GraphQL for every object; global search. Frequencies are shown and typed in THz to
 - **Network map** ([Network map](https://consortiumgarr.github.io/netbox-dwdm/map/)): the sites with
   optical hardware on a map, by their coordinates, the fibres between them and the services on each;
   a service lit up from site to site.
+- Pages with CSV and YAML import, **Export → All data** in the import's shape, bulk edit and delete;
+  REST API and GraphQL for every object; global search. Frequencies are shown and typed in THz to
   the MHz; the REST API and GraphQL use whole MHz.
 - Settings `path_k`, `spectrum_window`, `map_tile_url` and `map_tile_attribution` ([Configuration](https://consortiumgarr.github.io/netbox-dwdm/configuration/)).

@@ -1,6 +1,7 @@
 # Transceivers
 
-Where a signal becomes light: an interface of a device type or module type. See
+Where a signal becomes light: an interface of a device type or module type. Describe the coherent
+lines; a grey Ethernet port needs none, its type in NetBox names its signal. See
 [Describing hardware](../hardware.md#transceivers).
 
 | Field | Meaning |

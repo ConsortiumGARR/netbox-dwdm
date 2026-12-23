@@ -236,6 +236,23 @@ class OduBlockViewTest(PluginViews, ViewTestCases.PrimaryObjectViewTestCase):
         )
         cls.bulk_edit_data = {"description": "bulk edited"}
 
+    def test_a_mux_takes_its_client_signal_from_its_interfaces(self):
+        from netbox_dwdm.forms import OduBlockForm, OduBlockImportForm
+
+        card = OduBlock.objects.first().module_type
+        client = card.interfacetemplates.create(name="E1", type="100gbase-lr4")
+        bays = {b.name: b for b in card.modulebaytemplates.all()}
+        data = {"module_type": card.pk, "name": "M1", "kind": "mux", "line_module_bay_template": bays["B6"].pk}
+        self.assertFalse(OduBlockForm({**data, "module_bay_templates": [bays["B7"].pk]}).is_valid())
+        form = OduBlockForm({**data, "interface_templates": [client.pk]})
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertEqual(form.save().client_signal, "100ge")
+        OduBlock.objects.get(name="M1").delete()
+        form = OduBlockImportForm({"module_type": card.model, "name": "M2", "kind": "mux",
+                                   "line_module_bay_template": "B6", "interface_templates": "E1"})
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertEqual(form.save().client_signal, "100ge")
+
     def test_the_mux_page_shows_the_slots_g709_gives(self):
         self.add_permissions("netbox_dwdm.view_odublock")
         card = OduBlock.objects.first().module_type
