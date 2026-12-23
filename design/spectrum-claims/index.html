@@ -1,0 +1,2025 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://consortiumgarr.github.io/netbox-dwdm/design/spectrum-claims/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Design: spectrum claims - NetBox DWDM</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#design-spectrum-claims" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="NetBox DWDM" class="md-header__button md-logo" aria-label="NetBox DWDM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            NetBox DWDM
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Design: spectrum claims
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7M9 21v-1h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m3-17a5 5 0 0 0-5 5c0 2.05 1.23 3.81 3 4.58V16h4v-2.42c1.77-.77 3-2.53 3-4.58a5 5 0 0 0-5-5"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to Light Mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to Light Mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ConsortiumGARR/netbox-dwdm" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ConsortiumGARR/netbox-dwdm
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="NetBox DWDM" class="md-nav__button md-logo" aria-label="NetBox DWDM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    NetBox DWDM
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ConsortiumGARR/netbox-dwdm" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ConsortiumGARR/netbox-dwdm
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Describing hardware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site diagram
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Path computation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Model
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data Model
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/opticalblock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/deviceormoduletypeopticalpin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Device or module type optical pins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/deviceormoduleopticalpin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Device or module optical pins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/spectrumclaim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spectrum claims
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/internalopticallink/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internal links
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/transceiver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transceivers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/transceivermode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transceiver modes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/odublock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ODU blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/opticalcrossconnect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optical cross-connects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/digitalcrossconnect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital cross-connects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/opticalspectrumservice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spectrum services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/opticaltransportsignal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport signals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/opticaldigitalservice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Change Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-we-are-building" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What we are building
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-data-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Data model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Data model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-deviceormoduleopticalpin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 DeviceOrModuleOpticalPin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-cableprofilelanecopy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 CableProfileLaneCopy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-spectrumclaim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 SpectrumClaim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-services-and-cross-connects-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Services and cross-connects (changed)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-propagation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Propagation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Propagation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-where-light-goes-from-an-installed-pin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Where light goes from an installed pin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Errors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-service-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Service state
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-what-this-does-not-cover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. What this does not cover
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-stress-cases-the-test-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Stress cases (the test list)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-phases-and-checklists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Phases and checklists
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Phases and checklists">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-1-spike-on-the-dev-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1: spike on the dev stack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2-installed-pins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2: installed pins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-3-edges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3: edges
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-4-services-and-cross-connects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4: services and cross-connects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-5-claims" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5: claims
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-6-using-the-claims" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 6: using the claims
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-7-wrap-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 7: wrap-up
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-to-decide-in-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. To decide in review
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="design-spectrum-claims">Design: spectrum claims</h1>
+<p>Status: agreed with the maintainer on 2026-12-01; phases 1 to 7 implemented on 2026-12-01/02.
+The follow-up at the end of phase 7 is left for later. Once agreed it is the source of truth for the work; tick the
+checklists as phases land.</p>
+<blockquote>
+<p>The migration and <code>sql/</code> file numbers in this record are from before the first release, when
+the migrations were squashed into <code>0001_initial</code> and <code>0002_functions_and_triggers</code>. The SQL
+is now in <code>netbox_dwdm/sql/0002_*.sql</code>, each object in its final version.</p>
+</blockquote>
+<h2 id="1-what-we-are-building">1. What we are building</h2>
+<p>It must be <strong>impossible to store a network in which two lights overlap in frequency on the
+same fibre</strong>, however the optical hardware is built: switches (WSS, OXC), passive splitters,
+combiners and NxM couplers (MMI), muxes, in any combination. The database refuses the
+transaction that would do it, whoever writes (people, the orchestrator, scripts, NetBox's own
+forms and API), and concurrent writers cannot get round it.</p>
+<p>Today only cross-connects are checked, per switching block and pin (<code>no_overlap_on_source</code>,
+<code>no_overlap_on_target</code>). Light that meets in a passive block is not checked at all: two inputs
+of a combiner may carry the same frequency, a splitter's light is not known on its other
+branches, two WSS on different cards may meet in a coupler.</p>
+<p>How: every optical point of the installed hardware is a row (<strong>installed pin</strong>); where each
+spectrum service's light is, is a row per installed pin (<strong>claim</strong>); one Postgres exclusion
+constraint on the claims refuses an overlap; triggers in the database move the claims along
+the fibres whenever services, hardware or cabling change.</p>
+<p>Services are created by a routing and spectrum assignment engine (to come, not part of this
+work): it finds the path and the frequencies, and creates the spectrum service with the
+cross-connects it needs. Cross-connects are not entered by hand.</p>
+<h2 id="2-decisions">2. Decisions</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Topic</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Where the rule lives</td>
+<td>In Postgres: an exclusion constraint (GiST, <code>btree_gist</code>) on the claims, propagation in PL/pgSQL triggers, removal by <code>ON DELETE CASCADE</code> constraints written in SQL (§3; Django's own <code>DB_CASCADE</code> cannot be used, phase 1). Nothing a writer can skip.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Installed pins</td>
+<td>Stored: one row per pin of the unit's type on every installed device and module, and one per direction per position of every front and rear port (patch panels have no pins of ours); a single-fibre position (a <code>bidi</code> pin of ours on it) has one row. An interface has rows only when a pin of ours is on it: a plain router port cabled to the line is where light ends.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Claims</td>
+<td>Stored: (installed pin, frequency range, spectrum service). Derived data, kept right by the database and always recomputable from what people enter. "Derive, don't store" becomes "derive; store only what a database constraint must see" (§8).</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Owner</td>
+<td>The spectrum service, alone. A transport signal's carrier is always inside its service's band, on its service's path: it adds no claims. Its carrier is checked on its own row: inside the band (as today) and apart from the other carriers of the same service.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Where light comes from</td>
+<td>The spectrum service's two ends, both ways: its A→Z band enters at A, its Z→A band (the same unless set otherwise, decision 20) at Z. An end is the first port after the transceiver: if a passive mux or combiner sits between the transceiver and the line system, the end is on it. Light before an end is not known.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Where light goes</td>
+<td>Everywhere the hardware sends it: through every passive block to every out pin (narrowed by the pins' passbands), through switches along their cross-connects (narrowed by the slot), along links, bay connectors, cables and port mappings. It ends at the other end's <code>out</code> row, or where nothing goes on.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>What is refused</td>
+<td>Two claims overlapping on one installed pin: two services, or one service arriving twice (multipath, a loop, both directions meeting on a fibre). One constraint.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Segments</td>
+<td><code>SinglePlatformSpectrumSegment</code> is removed: its ends move to the spectrum service, the path and the platforms it crosses are derived. "Single-platform" is no longer a rule; the service's page says which platforms it crosses.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Cross-connects</td>
+<td>Belong to the spectrum services that use them (many to many: a WSS slot has one in practice, an OXC carries many). This is intent, written by whoever creates the service. A cross-connect belongs to at least one service (checked at commit). When a service goes, its cross-connects no other service uses go with it.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Which template a component came from</td>
+<td>NetBox does not record it, but knows it at creation, and the plugin captures it then in a <code>post_save</code> handler (phase 1): a component NetBox creates for a module, and every module bay, carries <code>_source_template</code>; a device's other components are found by name, which is then exactly the template's resolved name (NetBox refuses duplicates); a component a module adopts (<code>adopt_components</code>) arrives with <code>module</code> in <code>update_fields</code> and is found by name the same way. A component made by hand has no template, rightly. A deferred constraint trigger refuses the commit if any pin of a unit's type is left without its installed pin.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Cable profiles</td>
+<td>NetBox maps positions in Python classes (<code>dcim/cable_profiles.py</code>). Their tables are copied to a plugin table on every <code>migrate</code> (<code>post_migrate</code>), so the database can follow a profiled cable.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Removing hardware</td>
+<td>Never refused because of claims: removing a cable, mapping, component or unit removes the claims through it and everything downstream of them; the services become broken. The ends of a service stay protected, as today.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Changing a type with installed units</td>
+<td>A new pin is installed on every unit of the type; a pin that surfaces on a component finds it by its exact resolved name, or the change is refused naming the units. Passband, link, block-type and direction changes re-propagate the claims through that pin on every unit.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Service state</td>
+<td>From the claims (§5). <code>trace.py</code> stays for the diagram, the digital layer, the short hops between a transceiver and a service end, and for saying why light stops.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Errors people read</td>
+<td>Triggers raise with the plugin's own SQLSTATE (<code>DW001</code>) and a sentence naming the pin, the spectrum and the services. A plugin middleware turns it into an error message on the same NetBox page (a redirect: what was typed in the form is lost) and a 409 on the API; it runs before NetBox's own error handling (phase 1).</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Concurrency</td>
+<td>The exclusion constraint closes races between claims. Propagation locks the installed pin it reads from, so a claim arriving at a pin and a new fibre leaving it cannot miss each other (write skew). Deadlocks abort one writer, who retries.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Migrations</td>
+<td>Models by <code>make migrations</code>; functions and triggers by hand-written <code>RunSQL</code> migrations loading <code>netbox_dwdm/sql/*.sql</code> (an exception to the rule in <code>CLAUDE.md</code>, like <code>0003_postgres_extensions</code>). Every function sets its own <code>search_path</code> and no trigger has a <code>WHEN</code> clause using an extension's operator: NetBox lost its own triggers on dump and restore that way (<code>dcim/migrations/0251_fix_ltree_cascade_triggers.py</code>).</td>
+</tr>
+<tr>
+<td>18</td>
+<td>NetBox versions</td>
+<td>The triggers read NetBox tables (<code>dcim_cabletermination</code>, <code>dcim_cable.profile</code>, <code>dcim_portmapping</code>, <code>dcim_frontport.positions</code>, …). The strict version pairing stays, and every NetBox upgrade runs the trigger tests first.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Names</td>
+<td>The two kinds of pin say which they are: the existing <code>OpticalPin</code> is renamed <code>DeviceOrModuleTypeOpticalPin</code> (on a device or module type), the new one is <code>DeviceOrModuleOpticalPin</code> (on an installed device or module). Then <code>SpectrumClaim</code>, <code>CableProfileLaneCopy</code>, <code>CrossConnectServiceRelation</code>. The rename changes the REST endpoint, the GraphQL fields, the YAML import/export and the seed data; nothing outside the plugin uses them yet.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>BiDi optics</td>
+<td>An optical pin may be <code>bidi</code>: one fibre carrying light both ways. A port position holds an <code>in</code> + <code>out</code> pair (duplex) or one <code>bidi</code> pin (single fibre). Installed, a single fibre is one row, so both directions' claims meet on it and the constraint refuses them overlapping: that is why a spectrum service (and a transport signal) may have a Z→A band (carrier) different from its A→Z one. A patch-panel position (no pins of ours) keeps its pair: its chain neither splits nor joins light, so an overlap on it is caught at the <code>bidi</code> ends.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Splitting the two directions</td>
+<td>A transceiver may have one <code>bidi</code> optical pin instead of an <code>in</code> and an <code>out</code>: it sends and receives on it. On a passive block a <code>bidi</code> pin is the common port: its <code>in</code> pins go into it, it goes to its <code>out</code> pins, and <code>in</code> never reaches <code>out</code> directly; one <code>bidi</code> pin per block at most. A mux or demux with a <code>bidi</code> common may have several <code>in</code> and several <code>out</code> pins (a diplexer, a bidirectional AWG; passbands on them). A new passive block type, <code>circulator</code> (one <code>bidi</code>, one <code>in</code>, one <code>out</code>, no passbands), names the common case.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-data-model">3. Data model</h2>
+<p>Cascades: Django 6.1 refuses <code>DB_CASCADE</code> on a FK whose model is referenced with a Python-level
+<code>on_delete</code> anywhere (check <code>fields.E323</code>), and every NetBox model and every model of ours is.
+So every FK of the tables below is declared <code>on_delete=models.DO_NOTHING, db_constraint=False</code>
+(Django leaves it to the database), and the same migration that loads the triggers adds its
+constraint in SQL, <code>FOREIGN KEY … ON DELETE CASCADE</code>. Below, <em>cascade</em> means that. Django's
+own deletions (NetBox deleting a cable) then cascade in the database too (phase 1).</p>
+<h3 id="31-deviceormoduleopticalpin">3.1 DeviceOrModuleOpticalPin</h3>
+<p>A pin of an installed unit, or a fibre of a port position.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>device</code> / <code>module</code></td>
+<td>The unit, exactly one. For a port's rows, the unit the port belongs to.</td>
+</tr>
+<tr>
+<td><code>pin</code></td>
+<td>FK <code>DeviceOrModuleTypeOpticalPin</code>, null on a port position no pin of the unit's type surfaces on.</td>
+</tr>
+<tr>
+<td><code>front_port</code> / <code>rear_port</code> / <code>interface</code> + <code>position</code></td>
+<td>Where it surfaces, at most one; an interface is position 1.</td>
+</tr>
+<tr>
+<td><code>module_bay</code></td>
+<td>The installed bay, for a pin the type puts on a bay connector (<code>pin.module_bay_template</code>).</td>
+</tr>
+<tr>
+<td><code>direction</code></td>
+<td><code>in</code>: light enters the unit (or block) there; <code>out</code>: it leaves; <code>bidi</code>: one fibre, both ways. The pin's direction when there is a pin.</td>
+</tr>
+</tbody>
+</table>
+<p>Rules:</p>
+<ul>
+<li>Single row (check constraints): exactly one unit; at most one surface; <code>position</code> with a
+  surface and only then; <code>module_bay</code> only with a pin.</li>
+<li>Unique: (unit, pin); (front port, position, direction); the same for rear ports and
+  interfaces.</li>
+<li>Deferred to commit (constraint trigger), for every unit touched: each pin of its type has
+  exactly one row on it; each pin surfacing on a component template sits on a component of
+  that unit; each port position has its <code>in</code> and <code>out</code> row, or one <code>bidi</code> row when a <code>bidi</code>
+  pin of the type is on it.</li>
+<li>Type rule (new, in <code>clean()</code>): a block pin has an internal link or a surface, not both.
+  Today the trace takes the link when there is one (<code>trace.py:436-442</code>); a pin fed both ways
+  is a description error.</li>
+</ul>
+<p>What creates and removes the rows:</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Rows</th>
+<th>Done by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device or module inserted</td>
+<td>One per pin of its type that does not surface on a port or interface</td>
+<td>SQL trigger</td>
+</tr>
+<tr>
+<td>Front or rear port inserted, <code>positions</code> changed</td>
+<td><code>in</code> and <code>out</code> for every position, <code>pin</code> empty</td>
+<td>SQL trigger</td>
+</tr>
+<tr>
+<td>Port, interface or module bay created by NetBox from a template</td>
+<td>Puts <code>pin</code> on the port rows of the pins on that template (a <code>bidi</code> pin replaces the position's pair with one <code>bidi</code> row); creates the interface's rows; puts <code>module_bay</code> on the parent's bay pins</td>
+<td>Python <code>post_save</code> (<code>created=True</code>)</td>
+</tr>
+<tr>
+<td>Pin added to a type with installed units</td>
+<td>Rows on every unit (decision 13)</td>
+<td>Python, <code>DeviceOrModuleTypeOpticalPin.save()</code></td>
+</tr>
+<tr>
+<td>Commit</td>
+<td>The deferred check</td>
+<td>SQL constraint trigger</td>
+</tr>
+<tr>
+<td>Pin, component or unit deleted</td>
+<td>Rows go, their claims with them</td>
+<td>cascade</td>
+</tr>
+</tbody>
+</table>
+<p>Digital pins get rows too (the transceiver behind an interface is found through them), but
+claims only go on optical ones.</p>
+<h3 id="32-cableprofilelanecopy">3.2 CableProfileLaneCopy</h3>
+<p><code>(profile, side, connector, position) → (far connector, far position)</code>, unique on the first
+four. Filled on <code>post_migrate</code> from every profile NetBox knows, by calling its
+<code>get_mapped_position</code> for each connector and position it declares. Profiles without a mapping
+(symmetrical) get their rows too, so the database never needs Python to cross a cable.</p>
+<h3 id="33-spectrumclaim">3.3 SpectrumClaim</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pin</code></td>
+<td>FK <code>DeviceOrModuleOpticalPin</code> (an optical one), cascade.</td>
+</tr>
+<tr>
+<td><code>frequency_start</code>, <code>frequency_end</code></td>
+<td>MHz, end excluded, start below end.</td>
+</tr>
+<tr>
+<td><code>spectrum_service</code></td>
+<td>FK, cascade: whose light it is.</td>
+</tr>
+<tr>
+<td><code>parent</code></td>
+<td>FK <code>SpectrumClaim</code>, cascade; empty on a root (a service end).</td>
+</tr>
+<tr>
+<td><code>heading</code></td>
+<td>On a <code>bidi</code> row only: whether the light is going into the unit or out of it, which decides where it goes next. Not part of the constraint: both headings meet on the fibre.</td>
+</tr>
+<tr>
+<td><code>via_cable</code> / <code>via_port_mapping</code> / <code>via_link</code> / <code>via_cross_connect</code> / <code>via_module</code></td>
+<td>What the light crossed from the parent's pin to this one, at most one, cascade. Empty through a passive block.</td>
+</tr>
+</tbody>
+</table>
+<p>One constraint, <code>no_overlap</code>:
+<code>EXCLUDE USING gist (pin WITH =, int4range(frequency_start, frequency_end) WITH &amp;&amp;)</code>.
+The trigger that inserts the claim catches the violation and says which case it is: another
+service, or the same one arriving by another way.</p>
+<p>A claim is never written by people: there are no forms and no write API. It is read through
+the REST API and GraphQL; it has no pages of its own (people do not think in claims): pages of
+installed pins, ports and services show what the claims say, as light, free spectrum and state.</p>
+<h3 id="34-services-and-cross-connects-changed">3.4 Services and cross-connects (changed)</h3>
+<p><strong>OpticalSpectrumService</strong> gains its ends, from the removed segment: <code>a_front_port</code> +
+<code>a_position</code>, <code>z_front_port</code> + <code>z_position</code> (installed <code>dcim.FrontPort</code>, <code>PROTECT</code>). Single
+row: the two ends differ. <code>clean()</code>: positions exist on their ports.
+It also gains <code>z_to_a_frequency_start</code>, <code>z_to_a_frequency_end</code>: the Z→A band, empty when it
+is the A→Z one (<code>frequency_start</code>, <code>frequency_end</code>). Single row: both or neither, start below
+end. On a duplex path both directions may use the same band; on a single fibre they must not.</p>
+<p><strong>SinglePlatformSpectrumSegment</strong>: removed, across every file listed in <code>CLAUDE.md</code>. The
+migration moves each service's ends from its segments: one segment gives its A and Z; several
+in a chain give the first A and the last Z. A service whose segments do not chain is deleted, with its transport signals and the digital services on them; the migration prints what it deleted.</p>
+<p><strong>OpticalTransportSignal</strong> gains <code>z_to_a_central_frequency</code>, empty when it is
+<code>central_frequency</code>. New trigger: each carrier (central frequency ± half the mode's width) lies
+inside its service's band in the same direction and apart from the carriers of the service's
+other transport signals in that direction, checked under a lock on the service's row. A band and its
+carriers can change in one transaction, the check deferred to its end: moving a service's band moves
+them (<code>sql/0003_retune.sql</code>, <a href="../../services/#changing-a-band">Changing a band</a>).</p>
+<p><strong>OpticalCrossConnect</strong> gains <code>spectrum_services</code> (many to many, through
+<code>CrossConnectServiceRelation</code> with both FKs cascading):</p>
+<ul>
+<li>Deferred to commit: every cross-connect has at least one service.</li>
+<li>When a <code>CrossConnectServiceRelation</code> row goes (its service deleted, or the service no longer using
+  it), a trigger deletes the cross-connect if no service is left on it.</li>
+<li>The existing exclusion constraints on cross-connects stay.</li>
+<li>Migration: no existing cross-connect belongs to a service (the relation is new), so all of them are deleted and printed; the services they served become broken until they are created again with their cross-connects.</li>
+</ul>
+<h2 id="4-propagation">4. Propagation</h2>
+<h3 id="41-where-light-goes-from-an-installed-pin">4.1 Where light goes from an installed pin</h3>
+<p>One SQL function, <code>optical_next(pin)</code>, returns the next pins, what was crossed and the range
+that passes:</p>
+<table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+<th>Via</th>
+<th>Passes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An <code>out</code> port row, or a <code>bidi</code> one with light heading out</td>
+<td>The <code>in</code> or <code>bidi</code> row (heading in) at the far end of its cable: without a profile the n-th termination of one end meets the n-th of the other, position to position; with one, through <code>CableProfileLaneCopy</code> and the terminations' <code>positions</code></td>
+<td>cable</td>
+<td>all</td>
+</tr>
+<tr>
+<td>An <code>in</code> port row without a pin</td>
+<td>The <code>out</code> row of the mapped rear (front) port position</td>
+<td>port mapping</td>
+<td>all</td>
+</tr>
+<tr>
+<td>A pin that sends into a link</td>
+<td>The link's target pin on the same unit</td>
+<td>link</td>
+<td>all</td>
+</tr>
+<tr>
+<td>A passive block's <code>in</code> pin, on a block without a <code>bidi</code> pin</td>
+<td>Every <code>out</code> pin of the block</td>
+<td>—</td>
+<td>∩ both pins' passbands</td>
+</tr>
+<tr>
+<td>A WSS or OXC <code>in</code> pin</td>
+<td>The target of every cross-connect from it</td>
+<td>cross-connect</td>
+<td>∩ slot (OXC: all) ∩ passbands</td>
+</tr>
+<tr>
+<td>A transceiver's optical <code>in</code> pin</td>
+<td>Nothing: a receiver</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>A <code>bidi</code> row with light heading in</td>
+<td>The block its pin is on: a passive block's <code>out</code> pins (decision 21); a transceiver: nothing, a receiver</td>
+<td>—</td>
+<td>∩ both pins' passbands</td>
+</tr>
+<tr>
+<td>A passive block's <code>in</code> pin, on a block with a <code>bidi</code> pin</td>
+<td>Its <code>bidi</code> pin, heading out (not its <code>out</code> pins)</td>
+<td>—</td>
+<td>∩ both pins' passbands</td>
+</tr>
+<tr>
+<td>A card's <code>out</code> pin on connector C</td>
+<td>The parent's <code>in</code> pin on the bay the card is in, connector C</td>
+<td>module</td>
+<td>all</td>
+</tr>
+<tr>
+<td>A parent's <code>out</code> pin on a bay, connector C</td>
+<td>The installed card's <code>in</code> pin on connector C</td>
+<td>module</td>
+<td>all</td>
+</tr>
+</tbody>
+</table>
+<p>These are the edges of <code>trace.py</code> (§4 of the site diagram design), in one direction: light
+only flows downstream. Light from A stops at Z's <code>out</code> row, light from Z at A's.</p>
+<h3 id="42-events">4.2 Events</h3>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>What the database does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claim inserted</td>
+<td>Locks its pin, inserts a child on every next pin where the range is not empty. Recursive: each child does the same.</td>
+</tr>
+<tr>
+<td>Spectrum service inserted, band or ends changed</td>
+<td>Its roots (on A's <code>in</code> row with the A→Z band, on Z's with the Z→A band; on a <code>bidi</code> end, the row itself, heading in) are deleted, with everything under them, and inserted again.</td>
+</tr>
+<tr>
+<td>Cable termination inserted, deleted or changed; cable profile changed</td>
+<td>Re-propagates from the <code>out</code> rows at both ends.</td>
+</tr>
+<tr>
+<td>Port mapping inserted, deleted or changed</td>
+<td>Re-propagates from its <code>in</code> rows.</td>
+</tr>
+<tr>
+<td>Cross-connect inserted, deleted or changed</td>
+<td>Re-propagates from its source pin.</td>
+</tr>
+<tr>
+<td>Module installed</td>
+<td>Re-propagates from the parent's bay <code>out</code> pins.</td>
+</tr>
+<tr>
+<td>Type changed (passband, link, block type, direction)</td>
+<td>Re-propagates from that pin on every unit of the type.</td>
+</tr>
+<tr>
+<td><code>CrossConnectServiceRelation</code> row deleted</td>
+<td>Deletes the cross-connect if no service is left on it.</td>
+</tr>
+<tr>
+<td>Transport signal inserted or changed</td>
+<td>Checks its carrier (§3.4).</td>
+</tr>
+<tr>
+<td>Anything deleted</td>
+<td>Cascades: claims on the deleted rows, claims via the deleted thing, and all their descendants.</td>
+</tr>
+</tbody>
+</table>
+<p>Re-propagating from a pin: lock it, delete the claims whose parent is on it, insert the
+children of every claim on it again. A loop (light coming back to a pin it already crossed)
+is refused by the constraint, so propagation always ends.</p>
+<h3 id="43-errors">4.3 Errors</h3>
+<p>Every trigger raises with SQLSTATE <code>DW001</code> and a sentence:
+<em>"193.100–193.175 THz on ROADM-1 / 1/3 WSS in already carries service S-42; S-77 cannot use it."</em>
+The sentence always names the services, also one the writer may not view: the database does not know who writes, and the conflict cannot be understood without it. The plugin middleware (<code>PluginConfig.middleware</code>) catches it: NetBox's forms show it as an
+error message on the same page (a redirect: the form's contents are lost), the REST API answers
+409 with it. The plugin's
+own forms check what they can in <code>clean()</code> first.</p>
+<h2 id="5-service-state">5. Service state</h2>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Complete when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spectrum service</td>
+<td>Its A→Z band reaches Z whole from A, and its Z→A band reaches A whole from Z; and its cross-connects are exactly the ones its light crosses.</td>
+</tr>
+<tr>
+<td>Transport signal</td>
+<td>Its spectrum service is complete, and each transceiver's line meets the service's end on its side (the trace, over the few hops between them).</td>
+</tr>
+<tr>
+<td>Digital service</td>
+<td>Unchanged: from the trace.</td>
+</tr>
+</tbody>
+</table>
+<p>When it is broken, the panel shows how far the claims went; the trace, started from there,
+says why it stops (no matching cross-connect, an empty bay, a passband that cuts the band). A
+cross-connect of the service its light does not cross, or one its light crosses that belongs
+to another service, is named.</p>
+<p>Claims are not filtered by object permissions (the constraint must see everything); pages show
+only the objects the user may view.</p>
+<p>The spectrum still free on a pin is one query: the pin's passband (or the grid's band) minus
+<code>range_agg</code> of its claims, as an <code>int4multirange</code>. It is shown on ports and pins and offered in
+the REST API and GraphQL: it is what the routing and spectrum assignment engine will read. The
+engine itself is not part of this work.</p>
+<h2 id="6-what-this-does-not-cover">6. What this does not cover</h2>
+<ul>
+<li>Light nobody entered: a transceiver lit without a spectrum service.</li>
+<li>Light before a service's ends: an end must be the first port after the transceiver.</li>
+<li>Power, ASE, guard bands, non-linear effects: a service is its band, nothing more.</li>
+<li>The digital layer, which keeps its own checks.</li>
+<li>A NetBox upgrade that changes the tables the triggers read: caught by the tests, not by the
+  design.</li>
+</ul>
+<h2 id="7-stress-cases-the-test-list">7. Stress cases (the test list)</h2>
+<p>Each is a fixture with the expected result: refused (R) or accepted (A).</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two inputs of a combiner, same frequency</td>
+<td>R</td>
+</tr>
+<tr>
+<td>NxM coupler (MMI): one input's light on every output, another input reusing it</td>
+<td>R</td>
+</tr>
+<tr>
+<td>Splitter then combiner (multipath), same service</td>
+<td>R</td>
+</tr>
+<tr>
+<td>Broadcast-and-select ROADM: splitter on ingress, WSS on egress</td>
+<td>A; overlapping cross-connects R</td>
+</tr>
+<tr>
+<td>Multicast switch add (end on the MCS client port → OXC → combiner) and drop (splitter → OXC)</td>
+<td>A with distinct bands; same band on two inputs R; an OXC pin used twice R</td>
+</tr>
+<tr>
+<td>Two WSS on different cards into one passive coupler</td>
+<td>R</td>
+</tr>
+<tr>
+<td>Ring: a service coming back to a pin it crossed</td>
+<td>R</td>
+</tr>
+<tr>
+<td>Both directions of one service meeting on one fibre (a loopback)</td>
+<td>R</td>
+</tr>
+<tr>
+<td>BiDi single fibre: the same band both ways</td>
+<td>R</td>
+</tr>
+<tr>
+<td>Circulator: light from <code>in</code> never reaches <code>out</code> directly</td>
+<td>as written</td>
+</tr>
+<tr>
+<td>Bidirectional AWG: two channels on the common fibre, one each way</td>
+<td>A</td>
+</tr>
+<tr>
+<td>BiDi single fibre: different A→Z and Z→A bands</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Duplex: the same band both ways</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Two transport signals of one service with overlapping carriers</td>
+<td>R</td>
+</tr>
+<tr>
+<td>A service deleted: its WSS cross-connects go, an OXC cross-connect another service uses stays</td>
+<td>A</td>
+</tr>
+<tr>
+<td>A cross-connect created without a service</td>
+<td>R</td>
+</tr>
+<tr>
+<td>A service whose light crosses another service's cross-connect</td>
+<td>not complete</td>
+</tr>
+<tr>
+<td>Plain and profiled trunks, patch-panel chains, card in a bay, nested cards</td>
+<td>claims cross them as the trace does</td>
+</tr>
+<tr>
+<td>A cable re-terminated, a mapping changed, a module removed</td>
+<td>claims follow; services become broken</td>
+</tr>
+<tr>
+<td>A passband narrowed on a type with installed units</td>
+<td>claims re-propagated on every unit</td>
+</tr>
+<tr>
+<td>A component created by raw SQL, or bulk-created without <code>post_save</code></td>
+<td>commit refused</td>
+</tr>
+<tr>
+<td>Two connections: one cables a port, the other creates a service reaching it</td>
+<td>no claim missed; an overlap refused in one of them</td>
+</tr>
+<tr>
+<td><code>pg_dump</code> and restore into an empty database</td>
+<td>every function, trigger and constraint is back</td>
+</tr>
+<tr>
+<td>Parity: on every trace fixture, the pins the claims reach = the pins a downstream trace with the same span reaches</td>
+<td>equal</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-phases-and-checklists">8. Phases and checklists</h2>
+<p>Each phase ends with migrations, <code>make test</code> green, <code>make update-query-counts</code>, docs,
+<code>CHANGELOG.md</code>.</p>
+<h3 id="phase-1-spike-on-the-dev-stack">Phase 1: spike on the dev stack</h3>
+<ul>
+<li>[x] a trigger on <code>dcim_cabletermination</code> in a <code>RunSQL</code> migration, fired by NetBox's cable form and API</li>
+<li>[x] a cascade in the database on a FK to a NetBox model</li>
+<li>[x] <code>post_save</code> on components NetBox bulk-creates: name = the template's resolved name, also for modules in nested bays</li>
+<li>[x] a deferred constraint trigger refusing a commit</li>
+<li>[x] the middleware turning <code>DW001</code> into a form message and a 409, with the transaction rolled back</li>
+<li>[x] write up what held and what did not, here, before phase 2</li>
+</ul>
+<p>Done on 2026-12-01 against NetBox 4.7 / Django 6.1 / PostgreSQL 16, with throwaway tests
+(12, all green) and a throwaway migration, both removed afterwards. What held:</p>
+<ul>
+<li><strong>Triggers on NetBox tables.</strong> A <code>RunSQL</code> migration depending on the latest <code>dcim</code>
+  migration installs a <code>BEFORE INSERT</code> trigger on <code>dcim_cabletermination</code> and a deferred
+  constraint trigger on <code>dcim_cable</code>; reversing it drops them. Both fire from the cable form
+  and from <code>POST /api/dcim/cables/</code>. NetBox itself installs PL/pgSQL triggers this way
+  (<code>dcim/migrations/0242_ltree_paths.py</code>).</li>
+<li><strong>Errors.</strong> Without the middleware the API raises <code>django.db.utils.DatabaseError</code> whose
+  <code>__cause__.sqlstate</code> is <code>DW001</code>. With it: the API answers <code>409 {"detail": "&lt;sentence&gt;"}</code>, the
+  form redirects to the same page with the message, and in both cases nothing was saved, for
+  the immediate trigger and for the deferred one (NetBox's views and viewsets commit inside
+  their own <code>transaction.atomic</code>, so the commit-time error still reaches the middleware).
+  NetBox appends plugin middleware after its own (<code>netbox/settings.py:1029</code>), so ours handles
+  the exception first.</li>
+<li><strong>Deferred checks in tests.</strong> Django's <code>TestCase</code> runs <code>SET CONSTRAINTS ALL IMMEDIATE</code> after
+  every test, so deferred checks are exercised by every ordinary test; a test that expects a
+  refusal runs <code>SET CONSTRAINTS ALL IMMEDIATE</code> itself inside <code>transaction.atomic()</code> and then
+  repairs the row. A deferred check reads the state at commit, not <code>NEW</code> (the row may have
+  changed or gone). <code>TransactionTestCase</code> works too but costs about 15 s per test: keep it for
+  the few tests that need a real commit (the views' error path).</li>
+<li><strong>Provenance.</strong> On a chassis with ports, an interface and two bays, a card with a nested
+  subcard, and a card adopting a port made by hand: every component NetBox created matched
+  exactly one template; module components and all module bays carried <code>_source_template</code>, which
+  agreed with the name match; the adopted port arrived as <code>post_save(created=False,
+  update_fields=[…, "module", …])</code> and matched by name; the port made by hand matched none.</li>
+</ul>
+<p>What did not hold, and what replaces it:</p>
+<ul>
+<li><strong><code>DB_CASCADE</code></strong> (Django 6.1) is refused by the system check <code>fields.E323</code> on any FK to a
+  NetBox model, and would be on any FK to a model of ours. Replaced by <code>DO_NOTHING</code> +
+  <code>db_constraint=False</code> + a SQL <code>FOREIGN KEY … ON DELETE CASCADE</code> (§3): tested, NetBox's ORM
+  delete of a cable and a raw SQL delete both remove the referencing rows.</li>
+</ul>
+<p>Learned on the way: deleting NetBox rows in raw SQL needs NetBox's cached columns cleared first
+(<code>dcim_interface.cable_id</code>), so raw SQL is a poor way to bypass anything; NetBox lost its own
+triggers on dump and restore (decision 17).</p>
+<h3 id="phase-2-installed-pins">Phase 2: installed pins</h3>
+<ul>
+<li>[x] rename <code>OpticalPin</code> → <code>DeviceOrModuleTypeOpticalPin</code> (decision 19) across code, REST, GraphQL, YAML, seed data and docs</li>
+<li>[x] <code>bidi</code> optical pins on types (decisions 20, 21): constraint, one <code>bidi</code> pin or an <code>in</code>/<code>out</code> pair per position, at most one per block, the common-port rule, the many-pin mux/demux with a <code>bidi</code> common, the <code>circulator</code> block type, the Optical tab, <code>trace.py</code></li>
+<li>[x] <code>DeviceOrModuleOpticalPin</code> across every file listed in <code>CLAUDE.md</code> (read-only: no add/edit views, no write API)</li>
+<li>[x] triggers creating rows; the <code>post_save</code> handler; the deferred check; <code>DeviceOrModuleTypeOpticalPin.save()</code> on types with units</li>
+<li>[x] the type rule "a link or a surface"; check the seed data</li>
+<li>[x] backfill migration: existing units through <code>Tracer.installed</code>; anything ambiguous fails the migration with the list</li>
+<li>[x] tests</li>
+</ul>
+<p>Done on 2026-12-01 (869 tests green). How it came out:</p>
+<ul>
+<li><strong>Where things are.</strong> <code>sql/0012_installed_pins.sql</code> (loaded by migration 0012): the cascades,
+  the triggers creating port fibres and unit pins, one moving a component's rows with it when a
+  module adopts it, and the check at commit. <code>installed.py</code>: what only Python knows (which
+  template a component came from; a type's pin put on, or taken off, every unit). <code>signals.py</code>
+  calls it. Migration 0013 backfills existing units.</li>
+<li><strong>Provenance</strong> comes from <code>_source_template</code> when NetBox sets it (module components, every
+  module bay) and otherwise from the name, which at creation is exactly the template's resolved
+  name. A type's pin is moved on its units only when where it is changes (<code>installed.placement</code>):
+  editing its description leaves units whose components were renamed alone.</li>
+<li><strong>The model</strong> is a plain <code>models.Model</code> with a <code>RestrictedQuerySet</code>, like NetBox's own derived
+  rows (<code>CablePath</code>): no tags, custom fields or change log, which rows removed by the database
+  would leave dangling. Digital pins have rows too (direction <em>both ways</em>).</li>
+<li><strong>The middleware</strong> (<code>middleware.py</code>, planned for phase 5) came now: the check at commit can
+  already refuse a write from NetBox's own pages, such as deleting a port that carries a pin of
+  the unit's type.</li>
+<li><strong>Tests and the check at commit.</strong> PostgreSQL saves the constraint mode in a savepoint at the
+  first <code>SET CONSTRAINTS</code> run in it, and a rollback to it restores what it saved. A test that runs
+  <code>SET CONSTRAINTS ALL IMMEDIATE</code> in an inner savepoint must therefore first run <code>SET CONSTRAINTS
+  ALL DEFERRED</code> at its own level, or the next test of the class starts with checks that do not
+  wait (<code>tests/test_installed.py</code>, <code>at_commit</code>).</li>
+</ul>
+<h3 id="phase-3-edges">Phase 3: edges</h3>
+<ul>
+<li>[x] <code>CableProfileLaneCopy</code> + <code>post_migrate</code></li>
+<li>[x] <code>optical_next()</code> in SQL</li>
+<li>[x] parity tests against <code>trace.py</code> on every trace fixture</li>
+</ul>
+<p>Done on 2026-12-02. <code>sql/0015_optical_next.sql</code>: <code>netbox_dwdm_optical_next(row, heading)</code> and
+<code>netbox_dwdm_optical_reach(rows, headings, range)</code> (a recursive query over it). A row's heading is
+where its light is going: <code>in</code> (deeper into the unit or block) or <code>out</code>; only a BiDi row needs it
+given. The parity test (<code>test_trace.py</code>, every fixture class) starts from every block pin,
+downstream, with the trace stopped at the optical layer (light ends at a receiver, as a claim
+does), and compares the pins reached.</p>
+<h3 id="phase-4-services-and-cross-connects">Phase 4: services and cross-connects</h3>
+<ul>
+<li>[x] spectrum service ends; segment removed with its data migration (services whose segments do not chain deleted and printed)</li>
+<li>[x] <code>CrossConnectServiceRelation</code>, the commit check, the orphan trigger; the migration deletes every existing cross-connect and prints them</li>
+<li>[x] Z→A band on the service, Z→A central frequency on the transport signal; the carrier trigger</li>
+<li>[x] site diagram: no more creating cross-connects by dragging (they come with services)</li>
+</ul>
+<p>Done on 2026-12-02. Migrations 0016–0019 (<code>sql/0019_cross_connect_services.sql</code>). Notes:</p>
+<ul>
+<li>A cross-connect created and its service deleted in one transaction must go, not be refused.
+  A column of the SQL's own, <code>netbox_dwdm_owned</code> (not declared in Django's model), turns true when
+  a cross-connect gets its first service; at commit one without services goes if it was owned and
+  is refused if it never was. Replacing a cross-connect's services (<code>set()</code>, which removes before
+  it adds) keeps it. A note kept with <code>set_config(..., true)</code> was tried and failed: PostgreSQL
+  undoes such a setting when a function with a <code>SET</code> clause returns, and the foreign keys'
+  cascades run their actions at a level of their own too.</li>
+<li>A CHECK constraint passes on NULL: "both ends of the Z→A band or neither" spells out both
+  <code>IS NOT NULL</code>.</li>
+<li>The test fixtures' line is duplex (an add/drop port with the mux's in and the demux's out),
+  since a service must arrive both ways; a one-way amplifier chain is rightly broken Z→A.</li>
+</ul>
+<h3 id="phase-5-claims">Phase 5: claims</h3>
+<ul>
+<li>[x] <code>SpectrumClaim</code> + <code>no_overlap</code></li>
+<li>[x] propagation triggers for every event of §4.2, with the pin locks</li>
+<li>[x] <code>DW001</code> errors + middleware</li>
+<li>[x] backfill: claims for every existing service; overlaps fail the migration with the list</li>
+<li>[x] the stress cases of §7, including the two-connection one</li>
+</ul>
+<p>Done on 2026-12-02. Migrations 0020–0021 (<code>sql/0021_spectrum_claims.sql</code>). How it came out:</p>
+<ul>
+<li><strong>No nesting.</strong> Light is followed in a loop over a queue (<code>netbox_dwdm_propagate</code>), never by a
+  claim's own insert trigger: a path of hundreds of pins would exhaust PostgreSQL's stack. For the
+  same reason a claim's <code>parent</code> is <code>ON DELETE SET NULL</code>, and a row trigger deletes an orphan's
+  subtree in one flat statement; only <code>via_*</code>, <code>pin</code> and <code>spectrum_service</code> cascade.</li>
+<li><strong>Events.</strong> A service created or changed re-lays its light from its ends (unchanged columns
+  skip it); cable terminations, a cable's profile, port mappings and cross-connects re-propagate
+  from the installed pins they touch, at once; a module installed, and a type's pins, links or
+  blocks changed, re-propagate at commit (constraint triggers), once the new pins exist, from
+  where light enters the units (<code>netbox_dwdm_entry_rows</code>).</li>
+<li><strong>Locks.</strong> Propagation locks each installed pin before reading where light leaves it, and
+  re-propagation locks the pins it starts from: the two-writer test (one cables the span, the
+  other creates the service reaching it) passes because of it.</li>
+<li><strong>Dump and restore</strong> checked by hand on the dev database: <code>pg_dump | psql</code> into an empty
+  database gives the same functions (28), triggers (25), constraints (160), claims and installed
+  pins, and the functions run with an empty <code>search_path</code>.</li>
+</ul>
+<h3 id="phase-6-using-the-claims">Phase 6: using the claims</h3>
+<ul>
+<li>[x] service state from the claims (§5); the trace only for the short hops and for why light stops</li>
+<li>[x] free spectrum on pins and ports: panel, REST API, GraphQL</li>
+<li>[x] site diagram: what a selected port or pin carries</li>
+</ul>
+<p>Done on 2026-12-02. <code>services.py</code> (a spectrum service's state and its diagram highlight from its
+claims), <code>spectrum.py</code> (free spectrum: the pin's passband minus <code>range_agg</code> of its claims, an
+<code>int4multirange</code>), the installed pin's <strong>Spectrum</strong> panel and <code>free_spectrum</code> (REST, GraphQL), a
+<strong>Spectrum</strong> card on NetBox's front port, rear port and interface pages (<code>template_content.py</code>),
+and the site diagram's side panel, which reads a selected port's or pin's claims from the REST API.
+A transport signal's state needs both its transceivers' lines to meet the service's ends.</p>
+<h3 id="phase-7-wrap-up">Phase 7: wrap-up</h3>
+<ul>
+<li>[x] <code>CLAUDE.md</code>: the design rule becomes <em>"Derive, don't store — except what a database constraint must see. Installed pins and spectrum claims are stored because the exclusion constraint that makes overlapping light impossible needs rows; the database keeps them right (triggers, cascades), and they can always be recomputed from what people enter."</em>; the migrations exception; segments gone; the new modules</li>
+<li>[x] <code>docs/services.md</code>, <code>docs/hardware.md</code>, <code>docs/diagram.md</code>, <code>docs/models/*.md</code>, <code>COMPATIBILITY.md</code> (trigger tests per NetBox release)</li>
+<li>[ ] follow-up, not in these phases: <code>trace.py</code> reads its optical edges from <code>optical_next()</code>, so the physics is written once (until then, the parity tests keep the two in step)</li>
+<li>[ ] follow-up: orchestrator-optical writes spectrum services with their cross-connects to NetBox and reads their state and the free spectrum back</li>
+</ul>
+<h2 id="9-to-decide-in-review">9. To decide in review</h2>
+<p>Nothing left open. Settled with the maintainer on 2026-12-01: the names (decision 19),
+interfaces only with pins of ours (decision 2), errors always naming the services (§4.3),
+deleting existing cross-connects and unchainable segments at migration (§3.4), two bands per
+service (decision 20), the common-port rule and <code>circulator</code> (decision 21).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

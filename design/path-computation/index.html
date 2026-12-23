@@ -1,0 +1,1928 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://consortiumgarr.github.io/netbox-dwdm/design/path-computation/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Design: path computation (routing and spectrum assignment) - NetBox DWDM</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#design-path-computation-routing-and-spectrum-assignment" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="NetBox DWDM" class="md-header__button md-logo" aria-label="NetBox DWDM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            NetBox DWDM
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Design: path computation (routing and spectrum assignment)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7M9 21v-1h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m3-17a5 5 0 0 0-5 5c0 2.05 1.23 3.81 3 4.58V16h4v-2.42c1.77-.77 3-2.53 3-4.58a5 5 0 0 0-5-5"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to Light Mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to Light Mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ConsortiumGARR/netbox-dwdm" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ConsortiumGARR/netbox-dwdm
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="NetBox DWDM" class="md-nav__button md-logo" aria-label="NetBox DWDM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    NetBox DWDM
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ConsortiumGARR/netbox-dwdm" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ConsortiumGARR/netbox-dwdm
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Describing hardware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site diagram
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Path computation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Model
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data Model
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/opticalblock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/deviceormoduletypeopticalpin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Device or module type optical pins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/deviceormoduleopticalpin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Device or module optical pins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/spectrumclaim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spectrum claims
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/internalopticallink/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internal links
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/transceiver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transceivers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/transceivermode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transceiver modes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/odublock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ODU blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/opticalcrossconnect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optical cross-connects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/digitalcrossconnect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital cross-connects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/opticalspectrumservice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spectrum services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/opticaltransportsignal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport signals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/opticaldigitalservice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Change Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-we-are-building" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What we are building
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The graph
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. The graph">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-vertices-and-edges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Vertices and edges
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Decisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-segments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Segments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-the-full-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 The full simulation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-search" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The search
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. The search">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-one-way" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 One way
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-both-ways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Both ways
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-what-is-guaranteed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 What is guaranteed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-spectrum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Spectrum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-writing-a-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Writing a route
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-changes-to-what-exists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Changes to what exists
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Changes to what exists">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-decision-10-in-the-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Decision 10 in the database
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-service-state-decision-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Service state (decision 12)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-claudemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 CLAUDE.md
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-digital-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Digital services
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-ui-and-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. UI and API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Scale
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-stress-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Stress test
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Stress test">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-how" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 How
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-results-2026-12-03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 Results (2026-12-03)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-to-port-into-the-plugins-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3 To port into the plugin's tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-what-this-does-not-cover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. What this does not cover
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-to-decide-in-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. To decide in review
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-phases-and-checklists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Phases and checklists
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Phases and checklists">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-1-the-rules-that-change-decisions-10-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1: the rules that change (decisions 10, 12)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2-the-light-simulator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2: the light simulator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-3-the-search" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3: the search
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-4-spectrum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4: spectrum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-5-writing-api-and-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5: writing, API and UI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-6-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 6: scale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-7-digital-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 7: digital services
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-8-wrap-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 8: wrap-up
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="design-path-computation-routing-and-spectrum-assignment">Design: path computation (routing and spectrum assignment)</h1>
+<p>Status: draft for review, written on 2026-12-04 after a prototype and a stress test (§11).
+Decisions 7 (always symmetric), 10 (no overlaps, guard bands included) and 12 (state from the
+arriving chains) settled with the maintainer on 2026-12-04; the others are proposed, as the
+prototype did them. Once agreed it is the source of truth for the work; tick the checklists as
+phases land.</p>
+<blockquote>
+<p>The migration and <code>sql/</code> file numbers in this record are from before the first release, when
+the migrations were squashed into <code>0001_initial</code> and <code>0002_functions_and_triggers</code>. The SQL
+is now in <code>netbox_dwdm/sql/0002_*.sql</code>, each object in its final version.</p>
+</blockquote>
+<h2 id="1-what-we-are-building">1. What we are building</h2>
+<p>Creating or changing an optical spectrum service today means entering its two ends and then, by
+hand, every cross-connect its light needs on every switch along the way. Nothing finds the way.
+orchestrator-optical has a constrained K-shortest-path engine, but on a different graph: optical
+nodes as vertices, fibre spans as edges, a node's inside described by declared internal routes.</p>
+<p>netbox-dwdm knows much more than that: every installed pin, every fibre, every block and what it
+does to light, and, through the spectrum claims, exactly where each service's light is. The engine
+uses that, and nothing else:</p>
+<ul>
+<li><strong>Ask</strong>: two ends (add/drop front port and position), a band (or only a width), constraints.</li>
+<li><strong>Get</strong>: the K best routes, each a set of cross-connects to create (and existing ones to share),
+  with the sites it crosses, its cost, and the free spectrum on it when no band was given.</li>
+<li><strong>Choose</strong>: the service and its cross-connects are written in one transaction; the database
+  checks them as it checks any write, and is the last word.</li>
+</ul>
+<p>The same engine re-routes an existing service, and is the optical half of routing a digital
+service (§8).</p>
+<h2 id="2-decisions">2. Decisions</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Topic</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The graph</td>
+<td>The installed pins (<code>DeviceOrModuleOpticalPin</code>) are the vertices; the edges are <code>netbox_dwdm_optical_next()</code>: cables (plain and profiled), port mappings, internal links, bay connectors, existing cross-connects, each with the range that passes. Nothing new is stored and no graph is cached between requests.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Where the choices are</td>
+<td>Only at switching blocks (WSS, OXC): a new cross-connect from an <code>in</code> pin to an <code>out</code> pin of the same block on the same unit. Everything else is deterministic: light goes everywhere the hardware sends it (splitters broadcast, passbands narrow).</td>
+</tr>
+<tr>
+<td>3</td>
+<td>What a route is</td>
+<td>A set of new cross-connects (and existing ones to share, decision 9). Its cost in spectrum is everything its light reaches with them: the main way and every spill, both directions, as the claims would be.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Search</td>
+<td>A* and Yen's K shortest paths on the contracted graph whose vertices are the switch <code>in</code> pins the light reaches whole, and whose edges are "set this cross-connect, then follow the light deterministically to the next such pins" (§4). Explored lazily: only what the search reaches is read.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Cost</td>
+<td>Inter-site cables crossed on each way's arriving chain (hops, as in orchestrator-optical); then, as tie-breakers, one thousandth per new cross-connect and a millionth per cable inside a site. Routes are optimal in hops; tie-breakers are best effort on large networks (§4.3).</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Sites</td>
+<td>A site is used only for the heuristic (inter-site cable hops to the goal's site, a lower bound) and for the cost. There is no "visit each node once" rule: a route may cross a site twice (two ROADMs of one site on two rings) or come back to its own node round a ring. Loops are what the database already refuses: one light reaching a pin twice.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Direction</td>
+<td>Always symmetric: the Z→A way crosses exactly the inter-site cables of the A→Z way. Inside a site the two ways use their own pins.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Both ways together</td>
+<td>Each way is searched on its own, then every pair is checked together (a BiDi fibre carries both; one way's light can reach the other's cross-connects, e.g. an OXC drop): a pair is a route only if the full simulation of both is clean.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Sharing a cross-connect</td>
+<td>An existing OXC cross-connect on the way is shared: the new service is added to its services, and the spectrum it uses is only its claims. An existing WSS cross-connect is never shared (decision 10). A new OXC cross-connect needs both its pins free of cross-connects; a new WSS one needs its slot apart from every slot on both its pins (the existing exclusion constraints).</td>
+</tr>
+<tr>
+<td>10</td>
+<td>No overlaps, guard bands included</td>
+<td>A WSS slot belongs to its services, guard band included: no light enters a WSS cross-connect that does not belong to its service, on its way or as spill, not even in the part of the slot outside the band; and a new WSS slot never takes in another service's light. Enforced by the database (§7.1), so no writer can get round it; the engine never proposes it.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Spill</td>
+<td>Light that spills (splitters, an MCS drop that hands every channel of a degree to each client port) is claims and nothing more: it takes spectrum where it is, and the overlap rule applies to it, but it does not make any service broken.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Service state</td>
+<td>From the arriving chains (§7.2): each way arrives whole at the far end; the cross-connects on the arriving chains are the service's own; its own are all on them. Replaces "its cross-connects are exactly the ones its light crosses", which marked spill through an MCS drop as broken (stress case 04d).</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Other services' light</td>
+<td>A new cross-connect may let in other services' light (an OXC drop on a splitter). The engine follows it, as the database would, checks it for overlaps and shows the extra claims; decision 10 refuses it on a WSS.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Spectrum</td>
+<td>Two ways to ask: a band (routes on which that band fits), or a width (routes regardless of frequency, each with the free spectrum on it, then the person chooses the band, as orchestrator-optical's frequencies page). A different Z→A band (BiDi single fibre) can be given.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Flex grid</td>
+<td>On an ITU-T flex-grid WSS the slot is the narrowest grid slot containing the band; it is what the exclusion constraints and decision 10 see. A band off the grid therefore reserves its whole slot.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Constraints</td>
+<td>Exclude sites, devices, cables; waypoints: sites to cross, in order (orchestrator-optical's nodes and pipes). An excluded thing may still receive spill; it is never on an arriving chain.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>K</td>
+<td><code>PLUGINS_CONFIG['netbox_dwdm']['path_k']</code>, default 5 (orchestrator-optical's <code>OPTICAL_PATH_K</code>).</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Modifying a service</td>
+<td>Worked out in a savepoint where the service has its new band and ends and none of its cross-connects (its own deleted, the shared ones left): the database is the scratchpad, and the service's own light no longer counts against it. The savepoint is rolled back; the chosen route is written in a new transaction.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Writing a route</td>
+<td>One transaction: the service, its new cross-connects (each with the service), the service added to the shared ones. The database checks everything at commit; a refusal (another writer was faster) is shown, and the routes are computed again.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Where the code lives</td>
+<td><code>routing.py</code> (the engine, the light simulator, the search) and one SQL function following light from a set of rows with hypothetical cross-connects (<code>netbox_dwdm_light_through</code>, §3.3). The simulator must agree with the claims exactly: parity tests, as <code>optical_next()</code> has with <code>trace.py</code>.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Digital services</td>
+<td>Routed on top of the spectrum engine: the line transceivers each client can reach, an existing transport signal with room or a new spectrum service and transport signal between two of them (§8).</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Who uses it</td>
+<td>The plugin's own pages (a route finder on the spectrum service add and edit pages, and on the digital service ones), the REST API (candidates, then writing one), and so orchestrator-optical later.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-the-graph">3. The graph</h2>
+<h3 id="31-vertices-and-edges">3.1 Vertices and edges</h3>
+<p>Every installed pin row is a vertex. From a row (and, on a BiDi row, a heading),
+<code>netbox_dwdm_optical_next()</code> gives the next rows with the range that passes: it is the same
+function the claims propagate with, so the engine sees exactly what the database will do.</p>
+<h3 id="32-decisions">3.2 Decisions</h3>
+<p>A <strong>decision</strong> is a switch <code>in</code> row (a WSS or OXC pin, direction <code>in</code>) that the light reaches
+with the whole band of its way. Its <strong>options</strong> are the new cross-connects possible there:</p>
+<ul>
+<li>the block's <code>out</code> pins on the same unit;</li>
+<li>WSS: the slot (decision 15) inside both pins' passbands, apart from every existing slot on the
+  source pin and on the target pin;</li>
+<li>OXC: no existing cross-connect on either pin (one on the source pin makes it an existing
+  edge, decision 9).</li>
+</ul>
+<p>Light that arrives narrowed (a passband cut it) is never a decision: a service needs its whole
+band at the far end, and light only narrows.</p>
+<h3 id="33-segments">3.3 Segments</h3>
+<p>Setting an option and following the light deterministically from its <code>out</code> pin gives a
+<strong>segment</strong>: every row the light reaches, with its range and its parent (a tree), until it stops
+(a receiver, a switch without a matching cross-connect, the far end's out fibre). From a segment
+the contracted graph gets one edge to each decision it reaches, and one to the goal if it
+arrives whole at the far end. An edge is kept only if its segment overlaps nothing (other
+services' claims, its own light twice) and its chain crosses no excluded thing and no other
+service's WSS cross-connect.</p>
+<p><code>netbox_dwdm_light_through(rows, headings, range, hypothetical cross-connects)</code> returns a segment
+in one query (a recursive CTE over <code>optical_next()</code> plus the hypothetical edges), with parents.
+The prototype did it row by row; that is the main cost to remove (§10).</p>
+<h3 id="34-the-full-simulation">3.4 The full simulation</h3>
+<p>A candidate's light, from both ends, with all its new cross-connects, plus other services' light
+on the <code>in</code> pins of the new cross-connects (it goes through them too, decision 13): exactly the
+claims the database would write. It decides: no overlap (with any claim, or the light's own,
+whichever service), each way arrives whole, every new cross-connect is on an arriving chain,
+no two new cross-connects overlap on a pin, nothing breaks decision 10.</p>
+<h2 id="4-the-search">4. The search</h2>
+<h3 id="41-one-way">4.1 One way</h3>
+<p>A* from the start (the way's root row, or, when the end itself is a switch <code>in</code> pin, that
+decision) to the goal (arriving whole at the far end's out fibre). The heuristic is the number of
+inter-site cables between the vertex's site and the goal's site, by BFS over the sites joined by
+cables (one query over NetBox's cached termination sites); a site the goal's site cannot be
+reached from is pruned. The heap is ordered by hops first, then the deeper vertex, then the exact
+cost: without it, the tie-breakers (which the heuristic does not bound) make A* sweep every
+plateau of equal paths, which on a grid is the whole rectangle between the ends (§10).</p>
+<p>Yen's algorithm on top gives the next paths, in cost order, lazily; each is checked by the full
+simulation of that way, and dropped when it fails.</p>
+<h3 id="42-both-ways">4.2 Both ways</h3>
+<p>For each valid A→Z path, in order, Z→A is searched constrained to the same inter-site cables
+(decision 7) and the pair is checked together (decision 8). The A→Z enumeration stops when its
+next path, plus the cheapest Z→A found once without constraint, cannot beat the K-th route found:
+ties add nothing.</p>
+<h3 id="43-what-is-guaranteed">4.3 What is guaranteed</h3>
+<ul>
+<li>Every route returned is one the database accepts as written, complete, with exactly the
+  claims shown: checked by the full simulation, and the database checks again at commit.</li>
+<li>The first route has the fewest hops of any route (stress test: equal to the exhaustive
+  oracle's on every case it could finish).</li>
+<li>Among routes of equal hops, the tie-breakers are best effort.</li>
+<li>No route is missed for being long or odd (a site twice, round a ring, through other services'
+  OXC cross-connects); Yen gives up after a bound (40 paths per way in the prototype), and then
+  says so.</li>
+</ul>
+<h2 id="5-spectrum">5. Spectrum</h2>
+<p><strong>A band given.</strong> Decisions need the whole band; the slot on each new WSS cross-connect is the
+band, or its narrowest flex-grid slot (decision 15).</p>
+<p><strong>A width given.</strong> The search runs without a band: a switch <code>in</code> row is a decision when any light
+reaches it, and each candidate route (its switch crossings, without slots) gets its free
+spectrum: light is followed with an <code>int4multirange</code> (everything the line passbands allow) instead
+of a range, every row reached keeps the frequencies that reach it, and a frequency is usable when,
+on every row it reaches, it is free (no claim, not reaching twice) and it arrives at both far ends.
+Another service's light at the <code>in</code> pin of a new WSS cross-connect only takes its own frequencies away
+there: the slot will keep off them (decision 10), so two services share an express path side by side.
+Light is linear in frequency, so this is exact for the light; the slot-specific rules (flex
+rounding, existing slots on the pins, decision 10) are checked when the person picks the band, by
+the full simulation of §3.4. Candidates whose free spectrum has no run as wide as asked are
+dropped. This is the flow orchestrator-optical has (paths regardless of frequency, then the free
+ranges of the chosen one), and it needs its own stress cases (§11.3).</p>
+<p><strong>First fit.</strong> For scripts: the lowest band of the width that has a route.</p>
+<h2 id="6-writing-a-route">6. Writing a route</h2>
+<p><strong>Create.</strong> One transaction (decision 19): the service; each new cross-connect with its slot and
+the service; the service added to each shared OXC cross-connect. The database lays the light,
+checks the overlaps, the cross-connect ownership and decision 10 at commit. A <code>DW001</code> refusal is
+shown with its sentence and the routes are offered again.</p>
+<p><strong>Modify</strong> (band, ends, or the same service rerouted, e.g. avoiding a site): the savepoint of
+decision 18. Inside it the routes are computed exactly as for a new service; the service's own old
+light and cross-connects are gone, so a route may reuse its old way. Writing the chosen one is the
+same transaction as the savepoint did, for real: delete its own cross-connects (the shared ones
+lose it), change the service, create the new ones. A service with transport signals keeps them
+only if their carriers still fit its new band. Today nothing checks that: the carrier trigger
+(<code>netbox_dwdm_transport_signal_carriers</code>) runs when a transport signal is written, not when its
+service's band changes, so a band can be narrowed under its carriers. Phase 1 closes it.</p>
+<p><strong>Delete</strong> is unchanged: its WSS cross-connects go with it, an OXC cross-connect another service
+uses stays.</p>
+<h2 id="7-changes-to-what-exists">7. Changes to what exists</h2>
+<h3 id="71-decision-10-in-the-database">7.1 Decision 10 in the database</h3>
+<p>A deferred constraint trigger (at commit, because a cross-connect is created before its service
+relation): every claim whose <code>via_cross_connect</code> is a WSS cross-connect belongs to a service of
+that cross-connect; otherwise the commit is refused with a sentence naming the cross-connect, the
+light and both services. It runs on inserted claims and on removed <code>CrossConnectServiceRelation</code>
+rows. The engine's check is the same rule, so it never proposes what this refuses.</p>
+<h3 id="72-service-state-decision-12">7.2 Service state (decision 12)</h3>
+<p><code>services.py</code>: a spectrum service is complete when each way arrives whole at its far end (as
+today), the cross-connects on the arriving chains (from the arrival claim up its parents) are its
+own, and its own are all on them. Spill crossing other cross-connects is no longer an issue; with
+§7.1 it can only be through OXC cross-connects.</p>
+<h3 id="73-claudemd">7.3 CLAUDE.md</h3>
+<p>"Path computation (routing and spectrum assignment) comes next, reading the free spectrum the
+claims leave; don't add it speculatively" becomes the description of <code>routing.py</code>.</p>
+<h2 id="8-digital-services">8. Digital services</h2>
+<p>A digital service runs between two client interfaces over one transport signal (or two, reverse
+multiplexing). Routing one:</p>
+<ol>
+<li>From each client interface, the trace through the digital layer (ODU muxes, ODU switches)
+   gives the line transceivers it can reach, and the digital cross-connects each needs.</li>
+<li>Between a pair of them: an existing transport signal with room for the client signal (G.709
+   tributary slots), or a new one, which needs a spectrum service between the first ports after
+   the two line transceivers: the spectrum engine (§4, §5, with the mode's width).</li>
+<li>Candidates are ranked by: reusing capacity first, then the spectrum route's cost.</li>
+<li>Writing: the digital cross-connects, the transport signal and the spectrum service with its
+   cross-connects, the digital service, in one transaction.</li>
+</ol>
+<p>Reverse multiplexing asks for two such routes; whether they must avoid each other (diverse) is
+left for review (§13): the engine offers plans on one transport signal. The digital layer has no
+claims: its slots are checked by the existing lock and re-check on save.</p>
+<p>As built (<code>routing_digital.py</code>, 2026-12-04):</p>
+<ul>
+<li>The walk from a client is the trace's own, kept to the digital layer: at a transceiver it stops
+  and notes it (a line transceiver is one with a mode that has a carrier width).</li>
+<li>Where it stops at an ODU switch, a new digital cross-connect from that pin to each other pin of
+  the switch is tried. Its slots: as many as G.709 says the client's ODU takes in the line's (1 when
+  the line carries it alone); on the client side the lowest free on that pin, on the line side the
+  lowest free on the line-side pins of <strong>both</strong> ends, the same numbers, so the trace finds the ODU at
+  the far end. A line ODU without that many slots left is full.</li>
+<li>An existing transport signal between the two line transceivers is offered first (cost 0); on a
+  line with no ODU switch before it (a transponder), only when no digital service uses it.</li>
+<li>A new transport signal only between line transceivers that have none: a line transceiver sends one
+  carrier. Its mode: one both transceivers have (same signal and width) that can carry the client's
+  ODU. Its spectrum service runs between the front port positions where the lines' light enters the
+  optical system (<code>Tracer.first_port</code>: across cables and patch panels, to any position of an MPO),
+  routed regardless of frequency with the mode's width; the carrier takes the lowest band that fits,
+  centred on the 6.25 GHz grid.</li>
+<li>A coherent pluggable in a router is its own line (2026-12-23): no cross-connect, and only on a mode
+  that carries the client whole.</li>
+<li>Every plan is written in a savepoint and offered only if the digital service and its transport
+  signal are complete there (the trace), then rolled back: odd combinations (a cross-connect between
+  two client ports) are dropped there.</li>
+</ul>
+<h2 id="9-ui-and-api">9. UI and API</h2>
+<ul>
+<li><strong>Spectrum service add</strong>: the ends, a band or a width, the Z→A band (BiDi), constraints, then
+  <strong>Find routes</strong>: a table of the candidates (sites crossed in order, hops, new and shared
+  cross-connects, the free spectrum when no band was given, other services' light it would let in,
+  e.g. on an MCS drop), each also drawable on the site diagram; choosing one (and its band) writes
+  it. A custom view (as the site diagram), not a NetBox model form.</li>
+<li><strong>Spectrum service edit</strong>: <strong>Re-route</strong>, the same table from the savepoint of decision 18.</li>
+<li><strong>Digital service add</strong>: the client interfaces and the signal, then the candidates of §8.</li>
+<li><strong>REST API</strong>: <code>POST …/optical-spectrum-services/routes/</code> (the request, as above) returns the
+  candidates, each with its <code>crossings</code> (the (in row, out row) of each new cross-connect), the
+  cross-connects to create and to share, and more; <code>POST …/optical-spectrum-services/</code> accepts a
+  candidate's <code>crossings</code> as <code>route</code> with the service: the route is worked out again from them at the
+  service's band and written in one transaction (400 when it no longer fits, 409 with the sentence
+  when the database refuses). <code>POST …/optical-spectrum-services/{id}/routes/</code> and <code>PATCH</code> with
+  <code>route</code> re-route. Digital services: <code>POST …/optical-digital-services/routes/</code> returns plans,
+  <code>POST …/optical-digital-services/routes/create/</code> writes one.</li>
+<li>A candidate is drawn on the site diagram from a signed URL (<code>?route=</code>): nothing is stored.</li>
+<li>Permissions: adding a service with its cross-connects needs the add permissions of both.</li>
+</ul>
+<h2 id="10-scale">10. Scale</h2>
+<p>What one request reads depends on the length of the way, not on the size of the network. The
+prototype, on grids of route-and-select ROADMs:</p>
+<table>
+<thead>
+<tr>
+<th>Grid of route-and-select ROADMs</th>
+<th>Installed rows</th>
+<th>3 hops</th>
+<th>10 hops</th>
+<th>corner to corner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 × 10 sites</td>
+<td>7 376</td>
+<td>693 rows read (9.4 %)</td>
+<td>1 640 (22 %)</td>
+<td>18 hops: 1 939 (26 %)</td>
+</tr>
+<tr>
+<td>30 × 30 sites</td>
+<td>72 496</td>
+<td>693 (1.0 %)</td>
+<td>1 648 (2.3 %)</td>
+<td>58 hops: 6 339 (8.7 %)</td>
+</tr>
+</tbody>
+</table>
+<p>The plugin (<code>manage.py dwdm_routing_bench</code>, 2026-12-04, k = 3, every route checked by the database
+afterwards), first as built, then after the work below:</p>
+<table>
+<thead>
+<tr>
+<th>Grid</th>
+<th>Installed rows</th>
+<th>3 hops</th>
+<th>10 hops</th>
+<th>corner to corner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 × 10 sites</td>
+<td>26 122 (with other grids)</td>
+<td>0.83 → 0.44 s</td>
+<td>1.73 → 0.99 s</td>
+<td>18 hops: 2.34 → 1.27 s</td>
+</tr>
+<tr>
+<td>30 × 30 sites</td>
+<td>79 872</td>
+<td>1.28 → 0.73 s (876 rows read)</td>
+<td>2.99 → 1.55 s (2 159 rows)</td>
+<td>58 hops: 11.8 → 5.5 s (8 022 rows)</td>
+</tr>
+</tbody>
+</table>
+<p>About a hundred rows per hop. The site graph is one query over the whole network per request
+(cables between sites).</p>
+<p>How <code>netbox_dwdm_light_through()</code> got there: one call per vertex expanded (every option of a switch
+pin followed at once, each judged on its own), the rows' metadata and claims in the same answer,
+PL/pgSQL with a generic plan (an SQL function is planned on every call), each row fetched by its key
+(<code>LATERAL … OFFSET 0</code>: otherwise the planner hashed the whole table of installed pins on every
+call), and no JIT (the estimates are far above what one segment costs: compiling took 640 ms for
+3 ms of work). Then (the second numbers):</p>
+<ul>
+<li><code>netbox_dwdm_optical_next()</code> faster with the same edges (<code>sql/0027_optical_next_faster.sql</code>): a
+  cable without a profile finds the facing termination in one query, not four; the far end's fibre
+  is found with one query per kind of component, each on its index (a <code>CASE</code> in the condition kept
+  the planner off them once the plan was generic). The claims use it too, so writes gain as well.</li>
+<li>The outputs of the switches a light reaches, with their metadata and claims, in one call
+  (<code>netbox_dwdm_switch_outs()</code>, PL/pgSQL for a kept plan), not three queries; the units' rows by
+  their own indexes (an <code>OR</code> of device and module read the whole table).</li>
+<li>The light of the same starts and cross-connects followed once per request.</li>
+</ul>
+<p>What is left is following light, about 0.2–0.4 ms a row in <code>optical_next()</code> (a PL/pgSQL call per
+row): 10 hops cost about 3 000 rows followed, half of them again to check the candidates. Going
+further would mean the edges written set-wise, not row by row: the physics the claims use rewritten,
+which is not worth its risk now. The target of "well under a second for 10 hops on a million rows"
+is met on the 10 × 10 grid with k = 3, not on the 30 × 30 one (1.5 s).</p>
+<p>Not routing, but seen on the way: creating many units in one transaction gets slow (36 ROADMs: 23
+minutes; one device per transaction: 0.2 s each, flat). The deferred checks pile up (tests are one
+transaction each, so the routing tests take minutes); worth a look for bulk imports, separately.</p>
+<h2 id="11-stress-test">11. Stress test</h2>
+<h3 id="111-how">11.1 How</h3>
+<p>A prototype of the engine (<code>develop/pathstress/</code> on this branch, see its <code>README.md</code>) and two
+references independent of it:</p>
+<ul>
+<li>an <strong>exhaustive oracle</strong>: for each way, every set of cross-connects, branching on every
+  decision the light reaches (each option, or none; a conflict prunes, since more cross-connects
+  only add light), then every pair checked together; minimal sets only (every cross-connect on an
+  arriving chain);</li>
+<li><strong>the database</strong>: every route the engine returns is written in a savepoint (service,
+  cross-connects, shared ones, checks at commit) and rolled back. It must be accepted, complete,
+  with exactly the claims the engine predicted; other services must keep their state, lose no
+  claim, and gain exactly the claims the engine predicted (their light through the new
+  cross-connects).</li>
+</ul>
+<h3 id="112-results-2026-12-03">11.2 Results (2026-12-03)</h3>
+<ul>
+<li>21 scenarios, 48 checks, all green: route-and-select and broadcast-and-select ROADMs, a
+  multicast-switch CDC, colored AWG terminals, ILAs with passbands, BiDi ends and BiDi spans on
+  circulators, whole-fibre OXC switches (sharing, a taken pin), ODFs with a rear-to-rear trunk, a
+  modular chassis with degree cards in bays, many carriers on one colorless port, a site crossed
+  twice, round a ring back home, parallel fibres, first fit, symmetric vs not, excluding a site,
+  modifying a service (its own light ignored, a new band, avoiding the site it used).</li>
+<li>300 random requests on 60 random networks (every kind of node and span mixed, random services
+  already there, random bands including off-grid and guard-band ones, BiDi ends): 0 failures; 104
+  with routes, 196 without, the oracle agreeing every time it could finish (it could not in 22).</li>
+<li>A ring in the dev database (virtual chassis, cards in bays, MPO profiled
+  cables): the same routes as the oracle, all complete in the database.</li>
+<li>Found and fixed in the prototype on the way: a new OXC cross-connect passes the other way's
+  light too (it was passing only the band it was chosen for); the pairing of the two ways missed
+  routes; equal-cost plateaus were swept (§4.1).</li>
+<li>Found in the plugin: decision 12 (stress case 04d: an MCS drop made two services broken).</li>
+</ul>
+<p>In the plugin (2026-12-04): the 20 scenarios and the parity, spectrum, API, page and digital tests
+are in <code>netbox_dwdm/tests/test_routing*.py</code>; the random networks run 5 by default
+(<code>ROUTING_FUZZ_SEEDS</code>), and 40 were run once, green. The oracle stops at 1 500 light simulations per
+way in the random networks (each is a query now), so the largest requests are checked against the
+database only.</p>
+<h3 id="113-to-port-into-the-plugins-tests">11.3 To port into the plugin's tests</h3>
+<p>The 21 scenarios and the fuzz (fixed seeds, as a slow test), the oracle as a test helper, plus:</p>
+<ul>
+<li>decision 10: a guard-band leak refused at commit, by the engine and by a direct write;</li>
+<li>a width instead of a band: the free spectrum of each candidate equals the bands the full
+  simulation accepts, on a sweep of the grid, including flex rounding next to an existing slot;</li>
+<li>waypoints;</li>
+<li>digital services (§8);</li>
+<li>parity: on every claims fixture, the simulator's light = the claims.</li>
+</ul>
+<h2 id="12-what-this-does-not-cover">12. What this does not cover</h2>
+<ul>
+<li>Power, OSNR, reach, non-linear effects: a route is feasible when the light gets there whole and
+  overlaps nothing. Reach limits could come later as a constraint on the cost.</li>
+<li>Protection: a 1+1 service lit two ways at once (the database refuses one light arriving twice).</li>
+<li>Wavelength conversion: no regenerators in the optical layer; a digital service may use two
+  transport signals back to back only through the digital layer (§8).</li>
+<li>Defragmentation, or re-routing other services to make room.</li>
+</ul>
+<h2 id="13-to-decide-in-review">13. To decide in review</h2>
+<ul>
+<li>The cost: hops (as now, decision 5) or cable length where NetBox has it.</li>
+<li>Reverse multiplexing (§8): must the two transport signals' spectrum routes be diverse (no
+  common site, or no common cable)?</li>
+<li>The REST API's shape (§9): built as candidates first, then a write of the chosen one by its
+  crossings; a one-call "compute and write the best" can be added on top.</li>
+</ul>
+<h2 id="14-phases-and-checklists">14. Phases and checklists</h2>
+<p>Each phase ends with migrations, <code>make test</code> green, <code>make update-query-counts</code>, docs,
+<code>CHANGELOG.md</code>.</p>
+<h3 id="phase-1-the-rules-that-change-decisions-10-12">Phase 1: the rules that change (decisions 10, 12)</h3>
+<ul>
+<li>[x] deferred trigger: a claim through a WSS cross-connect belongs to one of its services; on claims and on removed relations; the sentence; <code>DW001</code></li>
+<li>[x] <code>services.py</code>: state from the arriving chains (§7.2)</li>
+<li>[x] a service's band (either way) changed under its transport signals' carriers is refused (§6)</li>
+<li>[x] tests: guard-band leak refused (by the trigger), MCS drop spill complete for both services, a band narrowed under a carrier refused, the existing state tests</li>
+<li>[x] <code>docs/services.md</code> (state, guard bands)</li>
+</ul>
+<p>Done on 2026-12-04 (<code>sql/0025_wss_slots.sql</code>). The rule is checked at once in
+<code>netbox_dwdm_insert_claim()</code> for a WSS cross-connect that already has its services, and at commit
+(the existing per cross-connect check of 0019) for a new one and for a service taken off one: a
+cross-connect is created before its services are given, so its own services' light cannot be told
+from another's until then. A slot given to two services is accepted: sharing has to be said.</p>
+<h3 id="phase-2-the-light-simulator">Phase 2: the light simulator</h3>
+<ul>
+<li>[x] <code>routing.py</code>: rows, <code>optical_next()</code> in batches, hypothetical cross-connects, other services' light through them, overlap and arrival checks (§3.4)</li>
+<li>[x] <code>netbox_dwdm_light_through()</code> (§3.3), loaded by a <code>RunSQL</code> migration from <code>sql/</code></li>
+<li>[x] parity: on every claims fixture and on random networks, simulated light = claims</li>
+</ul>
+<h3 id="phase-3-the-search">Phase 3: the search</h3>
+<ul>
+<li>[x] decisions and options (§3.2), segments as contracted edges (§3.3)</li>
+<li>[x] A* with the site heuristic and the hop-first ordering, Yen, symmetric pairing, the stop bound (§4)</li>
+<li>[x] constraints: excluded sites, devices, cables; waypoints</li>
+<li>[x] <code>path_k</code> setting, <code>docs/configuration.md</code></li>
+<li>[x] tests: the 21 scenarios, the fuzz with fixed seeds, the oracle helper</li>
+</ul>
+<h3 id="phase-4-spectrum">Phase 4: spectrum</h3>
+<ul>
+<li>[x] a band given; flex-grid slots</li>
+<li>[x] a width given: routes regardless of frequency, free spectrum per candidate (§5)</li>
+<li>[x] first fit</li>
+<li>[x] tests of §11.3</li>
+</ul>
+<h3 id="phase-5-writing-api-and-ui">Phase 5: writing, API and UI</h3>
+<ul>
+<li>[x] create a service with its route in one transaction; modify in a savepoint (decision 18)</li>
+<li>[x] REST API: candidates; writing a route; re-routing; 409 on refusal</li>
+<li>[x] route finder views: add, re-route; candidates drawn on the site diagram</li>
+<li>[x] permissions; view tests</li>
+</ul>
+<h3 id="phase-6-scale">Phase 6: scale</h3>
+<ul>
+<li>[x] segments in one query each, row metadata in batches</li>
+<li>[x] a benchmark command (grid networks) and its numbers in <code>docs/</code>; the target of §10</li>
+</ul>
+<h3 id="phase-7-digital-services">Phase 7: digital services</h3>
+<ul>
+<li>[x] prototype and stress cases first (§8), written up here before the code</li>
+<li>[x] engine, API, UI</li>
+</ul>
+<h3 id="phase-8-wrap-up">Phase 8: wrap-up</h3>
+<ul>
+<li>[x] <code>CLAUDE.md</code> (§7.3), <code>docs/routing.md</code> (new, in <code>mkdocs.yml</code>), <code>README.md</code></li>
+<li>[ ] follow-up: orchestrator-optical asks netbox-dwdm for routes and writes them through the API</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1455 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://consortiumgarr.github.io/netbox-dwdm/diagram/">
+      
+      
+        <link rel="prev" href="../map/">
+      
+      
+        <link rel="next" href="../services/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Site diagram - NetBox DWDM</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#site-diagram" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="NetBox DWDM" class="md-header__button md-logo" aria-label="NetBox DWDM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            NetBox DWDM
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Site diagram
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7M9 21v-1h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m3-17a5 5 0 0 0-5 5c0 2.05 1.23 3.81 3 4.58V16h4v-2.42c1.77-.77 3-2.53 3-4.58a5 5 0 0 0-5-5"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to Light Mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to Light Mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ConsortiumGARR/netbox-dwdm" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ConsortiumGARR/netbox-dwdm
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="NetBox DWDM" class="md-nav__button md-logo" aria-label="NetBox DWDM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    NetBox DWDM
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ConsortiumGARR/netbox-dwdm" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ConsortiumGARR/netbox-dwdm
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Describing hardware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site diagram
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site diagram
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#scope-and-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope and filters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-drawn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is drawn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arranging-the-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arranging the view
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#moving-around" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Moving around
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#selecting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selecting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changing-things-from-the-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changing things from the diagram
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-cross-connects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding cross-connects
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#service-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Service viewer
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Path computation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Model
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data Model
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/opticalblock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/deviceormoduletypeopticalpin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Device or module type optical pins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/deviceormoduleopticalpin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Device or module optical pins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/spectrumclaim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spectrum claims
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/internalopticallink/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internal links
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/transceiver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transceivers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/transceivermode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transceiver modes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/odublock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ODU blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/opticalcrossconnect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optical cross-connects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/digitalcrossconnect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital cross-connects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/opticalspectrumservice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spectrum services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/opticaltransportsignal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport signals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/opticaldigitalservice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Change Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#scope-and-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope and filters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-drawn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is drawn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arranging-the-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arranging the view
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#moving-around" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Moving around
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#selecting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selecting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changing-things-from-the-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changing things from the diagram
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-cross-connects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding cross-connects
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#service-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Service viewer
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="site-diagram">Site diagram</h1>
+<p><strong>DWDM → Network → Site diagram</strong> draws every installed unit of a scope as a block diagram:
+devices as boxes, the modules they hold nested inside them (submodules inside modules, to any
+depth), and the cabling between them. It is worked out from NetBox's rows each time the page
+loads; the only thing stored is how people arranged it (see <em>Arranging the view</em>).</p>
+<h2 id="scope-and-filters">Scope and filters</h2>
+<p>Pick a <strong>saved view</strong> (see <em>Arranging the view</em>): it opens its scope and filters, arranged as it
+was saved; the filters can then be changed. Or pick a <strong>site</strong>, <strong>location</strong> (with the locations under it), <strong>rack</strong> or <strong>virtual
+chassis</strong>. When several are given, the narrowest one is used. The scope and filters fold into the
+bar above the diagram, which says what it draws (the saved view, the scope, how many filters):
+click it to open them. With nothing chosen yet, they are open.</p>
+<p>The filters (role, manufacturer, device type, module type, status, tenant, tag) leave out the
+units that do not pass them: they are not drawn, nor their cables. A unit inside one left out
+is left out with it (a device type filter leaves out the device's modules too); the devices
+holding the modules a module type filter keeps stay, since that filter does not apply to them. A filter applies to the units it describes: a device type filter to devices, a module type
+filter to modules. A module has the role and tenant of its device. <strong>Hide empty bays</strong> (Yes) leaves out
+the dashed boxes of the bays with nothing in them.</p>
+<p>The URL holds the whole view (scope, filters, the boxes you opened and what is selected), so a
+link shows someone else exactly what you see.</p>
+<h2 id="what-is-drawn">What is drawn</h2>
+<ul>
+<li><strong>Groups</strong>: site → location → rack or virtual chassis, as dashed frames. A virtual chassis
+  sits where its master is.</li>
+<li><strong>Boxes</strong>: every device, and the modules in its bays as boxes inside it, to any depth. Empty
+  bays are small dashed boxes with their name. Each device type and module type has its own
+  background colour, the same on every diagram (it comes from the type's id).</li>
+<li><strong>Each box is its type's cell</strong>, drawn as its <strong>Optical Internals</strong> tab draws it, at half the
+  size: its front ports, rear ports and interfaces (and bay connectors) as pads on its border, in
+  the same places as on the tab (the saved layout, or the automatic one), each position's Rx and
+  Tx side by side; its blocks, pins and internal links inside, the dotted line from a pin to the
+  port it is on. Console and power ports, and ports added to a unit by hand, are pads after the
+  others: front ones on the left, rear and power on the right. A box's name (a module's is its
+  bay; its type is on the line below) is across the top, at the diagram's own size. Each Rx and
+  Tx glyph is an arrow of the light across the border: Rx points into the unit, Tx out of it.</li>
+<li>Devices are laid out automatically by <a href="https://eclipse.dev/elk/">ELK</a>'s layered algorithm,
+  inside their groups, in columns that follow the cabling with as few crossings as it can. Where
+  the plugin knows which way light crosses a port (its pins only send, or only receive), the
+  device the light comes from sits left of the one it goes to. The modules in a unit are not
+  laid out again: they are where their bays put them in its cell.</li>
+<li>Lines are routed automatically: orthogonal, round the boxes in their way, out of each pad
+  square, and side by side where several would run along the same track.</li>
+<li>The modules in a unit's bays sit inside its cell, each next to the pad of the bay connector
+  it plugs into (or along the bottom when the bay has none); the cell grows to hold them and its
+  lines go round them. A pluggable sits in its <strong>cage</strong> (a bay an ODU block has as a port): the
+  cage's pad is drawn round it on the border, its ◇ on the inner edge where the block's line
+  comes in, and the pluggable is turned so that its ports face out of the unit, so a cable to it
+  ends on its port. An empty bay with a cage sits in it the same way, as a small dashed box.</li>
+<li>A <strong>pluggable</strong> (a module whose type has one interface with a signal and nothing else) is drawn as its pad
+  with its type's name beside it, no bigger than that.</li>
+</ul>
+<p>Lines:</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Drawn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cable</td>
+<td>Between the pads of its components when their units are drawn; otherwise between the nearest boxes that are drawn. Cables between the same two boxes become one line with their count (<code>×12</code>). At its middle, a label with its type and profile.</td>
+</tr>
+<tr>
+<td>Cable leaving the scope</td>
+<td>Ends on a label just out of its device, level with its port and the way the port faces, naming the far device, component, site and rack, linked. Labels keep clear of the devices and of one another.</td>
+</tr>
+<tr>
+<td>Front ⇄ rear port mapping</td>
+<td>Inside a box, between the two pads.</td>
+</tr>
+<tr>
+<td>Internal link</td>
+<td>Between the pins of a box, routed as on the Optical Internals tab.</td>
+</tr>
+<tr>
+<td>Bay connector</td>
+<td>Between a card's pin and the pin its parent has on that bay (the backplane side).</td>
+</tr>
+<tr>
+<td>Cross-connect</td>
+<td>Inside a box, through the WSS, OXC or ODU switch it is set on, from one of its pins to the other (an ODU switch's pins are its ports), dashed: the only line drawn inside a block.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="arranging-the-view">Arranging the view</h2>
+<ul>
+<li><strong>Drag a box</strong> (a device, or a module inside its parent) to move it. Its corner snaps to the
+  grid of dots behind the diagram, every 20 px (bolder every fifth); the automatic places are
+  on it too. Nothing overlaps: what is in the way moves aside.</li>
+<li>A box always holds all its modules and is as small as they and its blocks allow. A module
+  moves only inside its parent: dragged past its border, it stops there, and moving modules apart
+  never makes the parent bigger than with every module docked by its bay. A module moved goes
+  to the free place nearest to where it is dropped (below the parent's name, off its blocks and
+  its other modules), just past them when there is no room in between, so the parent grows only
+  by what that module needs. The modules not moved close up, docked by their bays. While a
+  module is dragged, its device stays where it is on the page.</li>
+<li>A pluggable in its cage stays there, facing out: it moves and turns with the unit it is in,
+  and a saved view does not keep where it is.</li>
+<li><strong>Shift-click</strong> (or Ctrl- / ⌘-click) boxes to pick several, all on the page or all in the same
+  parent. The panel on the right then offers <strong>Align left</strong>, <strong>Center</strong>, <strong>Align right</strong>,
+  <strong>Align top</strong>, <strong>Middle</strong> and <strong>Align bottom</strong> (the boxes' edges or middles lined up) and <strong>Distribute vertically</strong> or <strong>horizontally</strong> (evenly spaced
+  between the first and the last, pads included, at least a box gap apart).
+  Dragging one of them moves them all; <strong>Esc</strong> or a click elsewhere lets them go. Boxes that would
+  end up on top of each other still move aside.</li>
+<li>Select a box and <strong>turn</strong> it (⟲ ⟳, by 90°) or <strong>mirror</strong> it (⇋) from the panel on the right. It
+  turns as one rigid piece, with everything in it: its pads move to the turned sides, and its
+  whole cell turns: every block keeps its place in the cell and turns whole (on a quarter
+  turn its width and height swap, its pins stay on the same points of its border), and so do
+  the lines. The modules inside turn with it, and theirs with them, to any depth: a module's
+  place and turn are kept within its parent, so turning the parent never undoes them.
+  Text is never upside down: on a quarter turn a block's name and its pin names run up the
+  page, as on a turned schematic symbol. <strong>Back to automatic</strong> forgets what you did to that box.</li>
+<li><strong>Drag a cable's label</strong>: the line follows, passing through where you drop the label (on the
+  grid), its label there. A click without dragging still opens its type and profile;
+  double-clicking the label puts the line back on its automatic route.</li>
+<li><strong>Save view</strong> keeps the view for everyone, under a name: the scope, the filters, where every box
+  is and how it is turned, and where the cables moved pass. Saved views are listed by name in <strong>Saved view</strong>
+  above; picking one opens it, and a page that shows exactly its scope and its filters opens it too.
+  With a view open, filters you change apply to it: what they leave out goes, the rest stays where
+  it was. <strong>Save view</strong> then saves the changes to it, the filters too (what they leave out keeps
+  its place in it), and <strong>Save as new</strong> keeps them as another view, so one scope can have a view for
+  each combination of filters. With no view open, <strong>Save view</strong> asks a name and saves a new one, even
+  as laid out automatically. <strong>Discard</strong> goes back to the view as it was saved, its filters too,
+  <strong>Auto layout</strong> lays everything out again, and <strong>Reset view</strong> deletes the saved one. Saving needs
+  the permission to add or change <em>site diagram layouts</em>; they are also in the REST API
+  (<code>/api/plugins/dwdm/site-diagram-layouts/</code>, with <code>display_url</code>, the diagram that opens them)
+  and GraphQL.</li>
+<li><strong>Undo</strong> (or Ctrl+Z / ⌘Z) takes back the last change to the view, one at a time: a move, a
+  turn, an alignment, Auto layout.</li>
+</ul>
+<h2 id="moving-around">Moving around</h2>
+<p>The diagram fills the window, as a whiteboard does; it opens with everything in view.</p>
+<ul>
+<li><strong>Drag the background</strong> to move the view (or drag with the middle button, or hold <strong>Space</strong> and
+  drag anywhere). The <strong>wheel</strong> or a trackpad scrolls it; <strong>Shift + wheel</strong> scrolls sideways.</li>
+<li><strong>Ctrl + wheel</strong> (⌘ + wheel, or a pinch) zooms about the pointer; so do the buttons bottom left,
+  <strong>Ctrl +</strong> and <strong>Ctrl −</strong>. The percentage, or <strong>Ctrl 0</strong>, goes back to 100%.</li>
+<li><strong>Shift + 1</strong> (or the fit button) shows everything; <strong>F</strong> (or <strong>Shift + 2</strong>) zooms to what is
+  selected. <strong>Double-click</strong> a box to zoom to it.</li>
+<li>Zoomed out, the text too small to read is left out, and each box's name is drawn in a size
+  the screen can show; zoom in for the pads and pins.</li>
+<li>While not everything is in view, a map of the whole sits bottom right, the view on it: click
+  or drag on it to move there.</li>
+<li><strong>?</strong> (or the button at the end of the bar) lists the keys.</li>
+</ul>
+<h2 id="selecting">Selecting</h2>
+<p>Click a box, a component, a pin, a block or a line. The panel on the right shows the object and links to
+its NetBox page (<strong>Esc</strong>, its ×, or a click on the background lets it go), and the <strong>trace</strong> lights up: everything reachable from it through cables, port
+mappings, bay connectors, internal links and blocks, both where the light goes and where it comes
+from. Through a switching block (WSS, OXC) the trace follows the cross-connects set on that unit,
+on their frequency slot; where none matches, it stops and says so in the panel. A digital service
+lights up its digital walk: its clients, the ODU blocks and digital cross-connects it crosses, and
+the light of its transport signals.</p>
+<p>For a port, an interface or an optical pin, the panel also says what it <strong>carries</strong>: the spectrum
+services whose light is on it, which way and on what band (its <a href="../models/spectrumclaim/">spectrum claims</a>).</p>
+<h2 id="changing-things-from-the-diagram">Changing things from the diagram</h2>
+<p>What you may change, you can change from the page; everything goes through NetBox's own API
+and forms, so the same rules apply and a refusal shows its reason.</p>
+<ul>
+<li><strong>Cables</strong>: drag from a port's pad to another port's pad. Select a cable to
+  <strong>Edit</strong> it (NetBox's form, then back to the diagram) or <strong>Delete</strong> it. Click the <strong>label</strong> on a
+  cable (its type and profile) to change either from a list, types on the left, profiles on the
+  right: it is set through NetBox's API, and the diagram is drawn again, the light following a
+  new profile (a refusal says why). NetBox's API does not take a blank profile, so <strong>No
+  profile…</strong> opens NetBox's form for the cable, where it can be cleared. The label of a line that
+  stands for several cables only shows theirs.</li>
+<li><strong>Modules</strong>: select an empty bay to <strong>Install a module</strong> (NetBox's form, with the device and
+  bay filled in). Select a module to <strong>Remove</strong> it.</li>
+</ul>
+<h2 id="adding-cross-connects">Adding cross-connects</h2>
+<p>In a box, drag from one port of an ODU switch to another port of the same switch (each with
+one transceiver installed): the page asks for the tributary slots on each side, empty for a
+client's whole signal (<code>→ 1-20</code>), and adds the cross-connect through the REST
+API, so the same rules apply as everywhere else, and a refusal shows its reason. <strong>Optical</strong>
+cross-connects (WSS, OXC) are not added from the diagram: they belong to the spectrum services that
+use them and are created with them.</p>
+<p>To light up a <strong>service</strong>, pick it under <em>Light up a service</em>: a spectrum service lights up where
+its light is (its claims), the others where their trace goes; the panel shows the state and what
+is wrong.</p>
+<p>Only what you may view is drawn or traced.</p>
+<h2 id="service-viewer">Service viewer</h2>
+<p><strong>DWDM → Services → Service viewer</strong> draws one service end to end: pick a spectrum service, a
+transport signal or a digital service, and it draws the devices it goes through <strong>in the order it
+goes through them</strong>, from its A end, one under the other, lined up on the left. Each device is drawn as on the
+site diagram, with the modules the service goes through inside it (its other modules, its empty
+bays and its other cables are left out), and the service lit up, its state in the panel. Each box
+is turned and mirrored the way, of the eight, that makes the lines shortest as they are routed:
+its device's lines inside it and its cables to the devices before and after it. So the signal
+comes in from above and goes on below. A device first, then the modules in it, outer ones
+first, down the chain; a pluggable stays facing out of its cage, and a box you turned or mirrored
+stays as you left it.</p>
+<p>Its way is what the service itself goes through: a spectrum service's light by the chains on which
+it arrives at each end (all its light, the way it does not arrive), not where it spills past them
+(a splitter, a multicast-switch drop); a transport signal's, from each transceiver to the service's
+end on its side; a digital service's, its digital walk and its transport signals. Only the
+cross-connects on it are drawn. The order follows its cables outward from the A end's device; a
+device the cables do not reach (a broken service) comes after, by name.</p>
+<p>It moves, zooms and selects as the site diagram does, a cable's type and profile change from
+its label the same way, and a box can be dragged, turned or mirrored; <strong>Auto layout</strong> puts the
+chain back. There is nothing to save: the order comes from the service each time. The URL names
+the service (<code>?opticalspectrumservice=12</code>), so a link shows it to someone else.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../map/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Network map">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Network map
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../services/" class="md-footer__link md-footer__link--next" aria-label="Next: Services">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Services
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "navigation.footer"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

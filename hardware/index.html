@@ -1,0 +1,2080 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://consortiumgarr.github.io/netbox-dwdm/hardware/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../map/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Describing hardware - NetBox DWDM</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#describing-hardware" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="NetBox DWDM" class="md-header__button md-logo" aria-label="NetBox DWDM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            NetBox DWDM
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Describing hardware
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7M9 21v-1h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m3-17a5 5 0 0 0-5 5c0 2.05 1.23 3.81 3 4.58V16h4v-2.42c1.77-.77 3-2.53 3-4.58a5 5 0 0 0-5-5"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to Light Mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to Light Mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ConsortiumGARR/netbox-dwdm" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ConsortiumGARR/netbox-dwdm
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="NetBox DWDM" class="md-nav__button md-logo" aria-label="NetBox DWDM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    NetBox DWDM
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ConsortiumGARR/netbox-dwdm" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ConsortiumGARR/netbox-dwdm
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Describing hardware
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Describing hardware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#two-parts-the-optics-and-the-digital-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two parts: the optics and the digital layer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Two parts: the optics and the digital layer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#block-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Block types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#internal-links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Internal links
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transceivers-and-odu-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transceivers and ODU blocks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Transceivers and ODU blocks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#transceivers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transceivers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#odu-muxes-and-switches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ODU muxes and switches
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#an-amplifier-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An amplifier card
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-chassis-backplane" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A chassis backplane
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pluggables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pluggables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-router-ipodwdm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A router (IPoDWDM)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-pluggable-with-channels-2x100ge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A pluggable with channels (2x100GE)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-modular-transponder-a-card-with-pluggable-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A modular transponder: a card with pluggable lines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-switchponder-a-card-with-embedded-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A switchponder: a card with embedded lines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-monolithic-transponder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A monolithic transponder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#an-otn-switch-with-a-fabric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An OTN switch with a fabric
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rules-the-plugin-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rules the plugin checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diagram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site diagram
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Path computation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Model
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data Model
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/opticalblock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/deviceormoduletypeopticalpin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Device or module type optical pins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/deviceormoduleopticalpin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Device or module optical pins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/spectrumclaim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spectrum claims
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/internalopticallink/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internal links
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/transceiver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transceivers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/transceivermode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transceiver modes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/odublock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ODU blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/opticalcrossconnect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optical cross-connects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/digitalcrossconnect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital cross-connects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/opticalspectrumservice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spectrum services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/opticaltransportsignal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport signals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/opticaldigitalservice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Change Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#two-parts-the-optics-and-the-digital-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two parts: the optics and the digital layer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Two parts: the optics and the digital layer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#block-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Block types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#internal-links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Internal links
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transceivers-and-odu-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transceivers and ODU blocks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Transceivers and ODU blocks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#transceivers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transceivers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#odu-muxes-and-switches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ODU muxes and switches
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#an-amplifier-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An amplifier card
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-chassis-backplane" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A chassis backplane
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pluggables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pluggables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-router-ipodwdm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A router (IPoDWDM)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-pluggable-with-channels-2x100ge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A pluggable with channels (2x100GE)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-modular-transponder-a-card-with-pluggable-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A modular transponder: a card with pluggable lines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-switchponder-a-card-with-embedded-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A switchponder: a card with embedded lines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-monolithic-transponder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A monolithic transponder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#an-otn-switch-with-a-fabric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An OTN switch with a fabric
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rules-the-plugin-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rules the plugin checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="describing-hardware">Describing hardware</h1>
+<p>The plugin describes what a piece of optical hardware can do, once per hardware <em>model</em>.
+You add the description to a NetBox <strong>device type</strong> (a chassis, an amplifier shelf, a
+pizza-box ROADM) or <strong>module type</strong> (a card, a pluggable). Every installed unit of that
+model then shares it.</p>
+<p>Nothing is described per installed unit. The units are joined by what NetBox already
+records:</p>
+<ul>
+<li>a <strong>cable</strong> between two front ports joins the pins on those ports;</li>
+<li>a <strong>card installed in a module bay</strong> joins its bay-connector pins to the pins the chassis
+  has on that bay.</li>
+</ul>
+<p>So a backplane is described once, on the chassis type, exactly as the vendor built it.</p>
+<p>A pin on a port of the type is on the port NetBox made from that port's template on each
+installed unit. NetBox does not record which template a port came from, so the plugin finds it
+by the template's name (<code>{module}</code> resolved). You may rename the ports of an installed unit (to
+the names the equipment itself uses, for example): a port no template's name finds is matched
+to the template no port's name finds, in the order NetBox created them, among the ports of the
+same type and number of positions. A port added by hand, with no template left for it, is not
+on any pin.</p>
+<h2 id="two-parts-the-optics-and-the-digital-layer">Two parts: the optics and the digital layer</h2>
+<p>Light goes through the hardware fibre by fibre, and the plugin follows it pin by pin (the spectrum
+claims are rows on those pins). The digital layer has no fibres: inside a transponder there is only
+where a signal becomes light and where the client signals go. So the two are described differently.</p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Block</strong></td>
+<td>An optical stage: an amplifier, a mux, a WSS… Its <em>type</em> says what it does to the light.</td>
+</tr>
+<tr>
+<td><strong>Pin</strong></td>
+<td>One fibre end of a block, or of the hardware type itself.</td>
+</tr>
+<tr>
+<td><strong>Internal link</strong></td>
+<td>A fixed fibre between two pins of the same hardware type.</td>
+</tr>
+<tr>
+<td><strong>Transceiver</strong></td>
+<td>An interface where a signal becomes light: a pluggable's <code>{module}</code>, or a built-in port.</td>
+</tr>
+<tr>
+<td><strong>Transceiver mode</strong></td>
+<td>An operating mode a transceiver supports, such as <em>400G 16QAM</em>.</td>
+</tr>
+<tr>
+<td><strong>ODU block</strong></td>
+<td>An ODU mux or an ODU switch, with the type's interfaces and module bays as its ports.</td>
+</tr>
+</tbody>
+</table>
+<p>Transceivers and ODU blocks are described on NetBox's own interface templates and module bay
+templates: no pins, no connectors. A pluggable is a module type with an interface <code>{module}</code> and a
+transceiver on it; a transponder card is a module type with module bays (its cages) and an ODU mux
+or switch. Installing them is all it takes: the plugin works out the rest (see
+<a href="#transceivers-and-odu-blocks">Transceivers and ODU blocks</a>).</p>
+<p>You find all of them on the <strong>Optical Internals</strong> tab of a device type or module type, and under the
+<strong>DWDM</strong> menu.</p>
+<p>The Optical Internals tab opens with a <strong>diagram</strong> of the hardware type, drawn like a cell of an
+integrated circuit. The type is a rectangle; its <strong>front ports, rear ports, interfaces and bay
+connectors</strong> are pads just inside the rectangle's border (all those of a side as deep as the deepest), and its <strong>blocks</strong> sit inside them. The cell grows
+and shrinks around what is inside it. Each block is a box with its pins on its edges. Each pad shows, for each
+position, its <strong>Rx</strong> and its <strong>Tx</strong> side by side, each an arrow of the light across the border:
+Rx points into the type, Tx out of it (on the left border <code>&gt;</code> is Rx and <code>&lt;</code> Tx, on the right the
+reverse; on the top <code>∨</code> is Rx, on the bottom <code>∧</code>). Its <strong>Rx/Tx</strong> (<code>&lt;&gt;</code>) is where a BiDi pin makes
+the position a single fibre. An interface with a transceiver also shows it (a diamond, <em>Transceiver</em>), and a
+module bay an ODU block has as a port is a pad of its own (a diamond, <em>Cage</em>). An ODU block is a box
+with a pin on each of its ports, joined to the port's pad. A pin of the type itself is drawn on its
+Rx or Tx; a block's pin on a port is joined to it by a dotted line. A dashed glyph is free.</p>
+<p>It works like draw.io: <strong>click selects, double-click opens</strong> the object.</p>
+<ul>
+<li>Each kind of block has its own symbol, drawn the way the light goes through it (from the side
+  most of its in pins are on): an <strong>amplifier</strong> is a triangle, a <strong>mux</strong> (and an ODU mux) a
+  trapezoid narrowing towards its out side, a <strong>demux</strong> one widening, a <strong>splitter</strong> and a
+  <strong>combiner</strong> are cut on their single side, a <strong>filter</strong> is an ellipse, a <strong>VOA</strong> a box with an
+  arrow across it and an <strong>OXC</strong> a box with its corners cut. Their name and type are above the
+  symbol, and a short lead joins each pin on the box to the outline. WSS and ODU blocks are plain
+  boxes with their name inside. A block is always wide enough for its name,
+  its type (written short: <em>WSS</em>, <em>VOA</em>) and the names of its pins.</li>
+<li>The canvas moves and zooms as the site diagram's does (<a href="../diagram/#moving-around">Moving around</a>):
+  drag the background, the wheel scrolls, <strong>Ctrl + wheel</strong> (⌘ + wheel, or a pinch) zooms about
+  the pointer, the buttons bottom left zoom and fit, and a map of the whole sits bottom right
+  while not everything is in view. Its keys work while the pointer is over the canvas; <strong>?</strong> (or
+  the button at the end of the bar) lists them.</li>
+<li><strong>Drag a block</strong> to move it inside the cell. What you drag snaps to the grid of dots behind the
+  diagram, every 20 px (bolder every fifth), as on the site diagram: a block's corner, a pad's
+  start along the border, a pin along its block, a line's waypoint.</li>
+<li><strong>Shift-click</strong> (or Ctrl- / ⌘-click) blocks to pick several. The buttons that appear above the
+  diagram align them (left, centre, right, top, middle, bottom) or distribute them evenly,
+  vertically or horizontally, at least a block gap apart. Dragging one moves them all; <strong>Esc</strong> or
+  a click elsewhere lets them go.</li>
+<li><strong>Drag a pad</strong> to slide it along the cell's border, onto any side.</li>
+<li><strong>Drag a block's pin</strong> to slide it along any side of its block; lines leave it perpendicular
+  to that side.</li>
+<li><strong>Hover a pin</strong> to show its arrow, and drag the arrow to another pin to create an internal
+  link, or onto a free glyph to put the pin on that port position. Both are checked by the
+  same rules as the forms, and refused with their message. An ODU block's pins are its ports:
+  edit the block to change them.</li>
+<li><strong>Select a line</strong> to edit its route: drag a square waypoint to move it, double-click it to
+  remove it, and drag the dot in the middle of a run to add one. <strong>Reset route</strong> goes back to
+  the automatic route.</li>
+</ul>
+<p>The starting point is laid out automatically with <a href="https://eclipse.dev/elk/">ELK</a>'s layered
+algorithm. Blocks go in columns in the order the light goes. Each pad goes on the side of the
+cell nearest to where its light passes (an unlinked one on the left for a front port or
+interface, on the right otherwise). Each block's pin faces what it is linked to (the side of
+the cell its pad is on, or the other block), in the same order, so lines run side by side; an
+unlinked pin goes on the left for <code>in</code>, on the right for <code>out</code> and at the bottom for digital.
+A line you have not routed takes an orthogonal route around the blocks, inside the cell, with
+the fewest turns; lines that would run along the same track run side by side instead, a few
+pixels apart, in the order that keeps them from crossing each other where they part. Each side
+of the cell leaves room for the lines from its pads.
+<strong>Undo</strong> (or Ctrl+Z / ⌘Z) takes back the last change, one at a time. <strong>Auto layout</strong> lays everything out again. <strong>Re-layout inside</strong> keeps the pads where you put
+them (their side and their order and spacing along it) and lays out the inside again, as a chip
+is placed between its I/O pads: each block goes where what it is linked to pulls it, the blocks
+are moved apart, each pin faces what it is linked to, and the lines are routed again. <strong>Save layout</strong> keeps the arrangement exactly as shown
+(blocks, pads, pins and waypoints) for everyone, as the type's <em>optical layout</em>; a block added to
+the type later is placed next to what it is linked to. <strong>Discard</strong> forgets your changes and
+<strong>Reset layout</strong> goes back to the automatic one. Saving needs the permission to add or change
+optical layouts. <strong>+</strong> on a block adds a pin to it.</p>
+<p>The <strong>Ports</strong> panel lists the same positions as a table, with a link that adds a pin to a free
+one. Apart from the saved layout, the diagram and the panel are drawn from the rows each time.</p>
+<h3 id="block-types">Block types</h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Types</th>
+<th>What happens to the light</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Passive</td>
+<td>mux, demux, splitter, combiner, filter, amplifier, VOA, circulator</td>
+<td>Light reaches every out pin, limited by each pin's fixed passband. On a block with a common port (a BiDi pin), the in pins go into the common port and the common port goes to the out pins, never in to out directly.</td>
+</tr>
+<tr>
+<td>Switching</td>
+<td>WSS (per frequency slot), OXC (whole fibre)</td>
+<td>Any in pin can be switched to any out pin.</td>
+</tr>
+</tbody>
+</table>
+<p>A multicast switch (MCS) is built from splitter and OXC blocks.</p>
+<p>The type also fixes the <strong>shape</strong> of a block, how many pins each side has:</p>
+<table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>Types</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1×1: one in pin, one out pin</td>
+<td>amplifier, VOA, filter</td>
+</tr>
+<tr>
+<td>1×N: one in pin</td>
+<td>demux</td>
+</tr>
+<tr>
+<td>N×1: one out pin</td>
+<td>mux</td>
+</tr>
+<tr>
+<td>N×M: any number</td>
+<td>WSS, OXC, splitter, combiner</td>
+</tr>
+<tr>
+<td>One in pin, one out pin and a common port</td>
+<td>circulator</td>
+</tr>
+</tbody>
+</table>
+<p>A mux, demux, splitter or combiner may also have one <strong>common port</strong>: a BiDi pin, one fibre
+carrying light both ways. A mux or demux with a common port takes any number of in and out pins:
+a <strong>diplexer</strong> (one in and one out pin, each with its passband) or a <strong>bidirectional AWG</strong>
+(several of each) separates the two directions of a single fibre by frequency. A <strong>circulator</strong>
+separates them without filtering: light from its in pin leaves by the common port, light into
+the common port leaves by its out pin. Adding a circulator creates <code>IN</code>, <code>OUT</code> and <code>COM</code>.</p>
+<p>A monitor tap is therefore a splitter block after the amplifier, and a band split (OSC, C/L)
+is a 1×2 demux. Adding a block creates its pins: the one-pin sides get <code>IN</code> or <code>OUT</code>,
+and the <strong>Inputs</strong> and <strong>Outputs</strong> counts give the others (<code>IN1</code>…<code>INn</code>, <code>OUT1</code>…<code>OUTm</code>). The
+counts are not kept: a block's shape is its pins, which you can add or remove afterwards.</p>
+<p>A WSS has a <strong>grid</strong>: <em>free</em> or <em>ITU-T G.694.1 flex-grid</em>. It is where a passband is set, so the
+grid applies to its cross-connects.</p>
+<h3 id="pins">Pins</h3>
+<ul>
+<li><strong>A pin is one fibre end.</strong> Most are one-way: on a block, light enters through an <code>in</code> pin and
+  leaves through an <code>out</code> pin. On a pin without a block (an end point of the hardware type itself),
+  <code>in</code> means light enters the type from outside.</li>
+<li><strong>A BiDi pin</strong> (direction <em>both ways</em>) is a single fibre carrying light both ways: the common
+  port of a passive block, or a single-fibre port. Its internal link joins it to another BiDi pin,
+  and carries light both ways.</li>
+<li>A pin can have a <strong>passband</strong> (a filter or mux port, an amplifier's band) and an <strong>insertion
+  loss</strong>: the loss between the core of the block and this pin. Light through a block loses the in
+  pin's loss plus the out pin's loss.</li>
+</ul>
+<p>A pin <strong>surfaces</strong> in one place at most, where it meets other hardware:</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Fields</th>
+<th>Met by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The faceplate</td>
+<td>front port + position</td>
+<td>a cable</td>
+</tr>
+<tr>
+<td>A rear port</td>
+<td>rear port + position</td>
+<td>a cable, or the front ports NetBox maps it to</td>
+</tr>
+<tr>
+<td>A bay connector, on a card</td>
+<td>connector name (for example <code>BP1</code>)</td>
+<td>the chassis, when the card is installed</td>
+</tr>
+<tr>
+<td>A bay connector, on a chassis</td>
+<td>module bay + connector name</td>
+<td>the card installed in that bay</td>
+</tr>
+<tr>
+<td>An interface</td>
+<td>interface</td>
+<td>the transceiver on it, when the type has optics between the transceiver and its faceplate; or what NetBox cables to the interface</td>
+</tr>
+<tr>
+<td>Nowhere</td>
+<td>—</td>
+<td>only internal links</td>
+</tr>
+</tbody>
+</table>
+<p>A front port position (or a connector, or an interface) is one lane: it holds an <code>in</code> and an <code>out</code>
+pin (a duplex connector's Tx/Rx pair), or one BiDi pin (a single fibre).</p>
+<h3 id="internal-links">Internal links</h3>
+<p>Light flows from the <strong>source</strong> pin to the <strong>target</strong> pin:</p>
+<ul>
+<li>the source is where light leaves a block (its <code>out</code> pin) or enters the hardware type
+  (an <code>in</code> pin without a block);</li>
+<li>the target is where light enters a block or leaves the hardware type.</li>
+</ul>
+<p>A pin is one fibre end, so it has at most one link.</p>
+<h2 id="transceivers-and-odu-blocks">Transceivers and ODU blocks</h2>
+<h3 id="transceivers">Transceivers</h3>
+<p>A <strong>grey port needs nothing here</strong>: the type NetBox has for the interface names its signal. A
+100GBASE-LR4, or a 100GE QSFP28, is a 100GE client; a 400GBASE-SR4 a 400GE one. The type read is the
+installed interface's (NetBox does not carry a change of a module type to what is already installed).</p>
+<p>Describe a <strong>transceiver</strong> where NetBox has no word for what the interface does: a coherent line, or
+an exception. What is described wins over the type. A transceiver is an interface template; give it:</p>
+<ul>
+<li><strong>the interface</strong>: <code>{module}</code> on a pluggable (the router port or the transponder cage it is
+  plugged into names it), or a built-in port of the type;</li>
+<li><strong>the laser</strong>: its grid (empty on a grey one) and its tuning range;</li>
+<li><strong>its modes</strong> (the modem): each with the vendor's name, the <strong>signal</strong> it sends (100GE, OTU4,
+  OTUC2…) and, for a coherent line mode, its <strong>carrier width</strong> in MHz.</li>
+</ul>
+<p>A transceiver with a carrier width in a mode is a line: a transport signal can end on it. Its light
+is the interface's: what NetBox cables to the interface (an add/drop port, a patch panel, a router
+port), or the type's pins on the interface, when the type has optics between the transceiver and
+its faceplate (an internal mux, an amplifier). A transceiver's line has no front port.</p>
+<p>The exceptions, grey ports whose type does not say their signal:</p>
+<ul>
+<li>an OTU2, OTU2e or OTU4 client: NetBox has no such types;</li>
+<li>a port that runs at several signals: a mode for each;</li>
+<li>a port of type <em>Other</em>, or with a speed no signal has (2.5GE, 5GE, 50GE): better give it its type, when it has one;</li>
+<li>a port with NetBox <strong>channels</strong>, and its channels: how it is split, the type does not say. The
+  channels that are a mux's interfaces need nothing: the mux says what they carry.</li>
+</ul>
+<p>A management-only interface is never a client.</p>
+<p>The plugin works out the OTN facts from the signal using ITU-T G.709. A <strong>tributary slot is 1.25G
+on every line</strong>: OTU4 has 80, OTUC2 carries an ODUC2 with 160 (in fours: G.709's 5G slots),
+100GE is carried in an ODU4, which takes 80 of them, a 10GE 8, a 400GE ODUflex 320 of an ODUC4,
+an 800GE one 616 of an ODUC8 (154 of G.709's 5G slots), and so on. G.709 has no mapping for 1.6TE yet:
+it only goes whole, on a 1.6TE line. Nothing about capacity is stored.</p>
+<h3 id="odu-muxes-and-switches">ODU muxes and switches</h3>
+<p>An <strong>ODU block</strong> is where client signals go inside a transponder. Its <strong>ports</strong> are the type's
+interfaces (built-in ports) and its <strong>module bays</strong> (cages): a bay port is the
+transceiver of the pluggable installed there, or, for a slot, the transceivers of the card in it
+and of its pluggables.</p>
+<ul>
+<li>An <strong>ODU mux</strong> has one <strong>line</strong> port, its <strong>client</strong> ports and the <strong>client signal</strong> (100GE…).
+  Its slots are fixed by the hardware and worked out, not stored: client <em>k</em> (in the natural order
+  of the clients' names) takes the <em>k</em>-th group of as many tributary slots of the line as G.709
+  says the client signal takes in the line's mode, the mode its transport signal runs in. A client
+  in the line's own ODU (a 100GE in an OTU4) takes the whole line. A client the mode has no room for
+  (the second 100GE on a line at 100G) is not carried. The block's page shows the slots of each
+  client at each line signal. A mux has no cross-connects: there is nothing to configure. The client
+  signal left empty is filled in with the one its client interfaces have; with cages only, give it.</li>
+<li>An <strong>ODU switch</strong> has ports. Which ODU goes where is a <strong>digital cross-connect</strong> between two of
+  its installed interfaces: the line's tributary slots on a line side, the whole signal (no
+  slots) on a client side, or a part of the client (its own slots) when it is split over two lines.
+  G.709 checks them: as many slots as the client takes in the line's ODU, within the line's
+  capacity, in fours on an OTUC<em>n</em>, never used twice. This is the only part of the digital layer that is
+  configured rather than worked out.</li>
+</ul>
+<p>The <strong>nearest block wins</strong>: a transceiver goes into the block of its own type that has its
+interface as a port; otherwise the block of the card it is plugged into that has its bay; and so on
+up to the chassis. So an OTN chassis with a fabric is a switch on the chassis with its slots as
+ports, and a sled with its own mux keeps its cages.</p>
+<p>Not covered: a grey breakout pluggable in a <strong>mux</strong>'s client cage (a mux port reaches one
+transceiver; a switch port reaches all of them), several carriers on one interface, multi-stage multiplexing (ODU0 in ODU2 in ODU4), FlexO groups.</p>
+<h2 id="examples">Examples</h2>
+<h3 id="an-amplifier-card">An amplifier card</h3>
+<p>A card with a <code>LINE-IN</code> and a <code>LINE-OUT</code> front port and one amplifier inside:</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AMP</code></td>
+<td>amplifier</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Pin</th>
+<th>Block</th>
+<th>Direction</th>
+<th>Surfaces on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IN</code></td>
+<td><code>AMP</code></td>
+<td>in</td>
+<td>front port <code>LINE-IN</code>, position 1</td>
+</tr>
+<tr>
+<td><code>OUT</code></td>
+<td><code>AMP</code></td>
+<td>out</td>
+<td>front port <code>LINE-OUT</code>, position 1</td>
+</tr>
+</tbody>
+</table>
+<p>No internal links are needed: the amplifier's pins sit on the faceplate.</p>
+<h3 id="a-chassis-backplane">A chassis backplane</h3>
+<p>A chassis whose backplane joins slot 1 to slot 2. Each card has a backplane connector
+<code>BP1</code> with one pin each way.</p>
+<p>On each <strong>card</strong> (module type):</p>
+<table>
+<thead>
+<tr>
+<th>Pin</th>
+<th>Block</th>
+<th>Direction</th>
+<th>Surfaces on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BP-OUT</code></td>
+<td><code>WSS</code></td>
+<td>out</td>
+<td>connector <code>BP1</code></td>
+</tr>
+<tr>
+<td><code>BP-IN</code></td>
+<td><code>WSS</code></td>
+<td>in</td>
+<td>connector <code>BP1</code></td>
+</tr>
+</tbody>
+</table>
+<p>On the <strong>chassis</strong> (device type), with no blocks:</p>
+<table>
+<thead>
+<tr>
+<th>Pin</th>
+<th>Direction</th>
+<th>Surfaces on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>S1-IN</code></td>
+<td>in</td>
+<td>module bay <code>Slot 1</code>, connector <code>BP1</code></td>
+</tr>
+<tr>
+<td><code>S1-OUT</code></td>
+<td>out</td>
+<td>module bay <code>Slot 1</code>, connector <code>BP1</code></td>
+</tr>
+<tr>
+<td><code>S2-IN</code></td>
+<td>in</td>
+<td>module bay <code>Slot 2</code>, connector <code>BP1</code></td>
+</tr>
+<tr>
+<td><code>S2-OUT</code></td>
+<td>out</td>
+<td>module bay <code>Slot 2</code>, connector <code>BP1</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Internal link (chassis)</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>S1-IN</code> → <code>S2-OUT</code></td>
+<td>slot 1 to slot 2</td>
+</tr>
+<tr>
+<td><code>S2-IN</code> → <code>S1-OUT</code></td>
+<td>slot 2 to slot 1</td>
+</tr>
+</tbody>
+</table>
+<p>When cards sit in both slots, the light from slot 1's <code>BP-OUT</code> enters the chassis at
+<code>S1-IN</code>, crosses the backplane to <code>S2-OUT</code>, and reaches slot 2's <code>BP-IN</code>.</p>
+<h3 id="pluggables">Pluggables</h3>
+<p>A <strong>coherent pluggable</strong> (400ZR+, CFP2-DCO) is a module type with an interface <code>{module}</code> and a
+transceiver on it: flex-grid, its tuning range, its modes (<code>OpenZR+ 400G-16QAM</code>: 400GE, 75 GHz;
+<code>200G</code>: OTUC2, 75 GHz…). One form, and its modes. A <strong>grey pluggable</strong> (QSFP28 LR4) is a
+module type with an interface <code>{module}</code> of its type, 100GBASE-LR4, and nothing else.</p>
+<h3 id="a-router-ipodwdm">A router (IPoDWDM)</h3>
+<p>The router is NetBox only: a device type with a module bay per cage (position <code>et-0/0/0</code>). Install
+a 400ZR+ in a cage: its interface is the router port <code>et-0/0/0</code>. Cable that interface to the
+add/drop port of the ROADM. A transport signal runs between two such router ports.</p>
+<p>Such a port is <strong>client and line at once</strong>: no ODU mux or switch stands between them, so there is
+nothing to describe. A digital service runs between the same two ports (or from one to a transponder's
+client), on that transport signal, and carries one client whole: a 400GE needs the pluggable's 400GE
+mode. In an OTUC4 mode it would take tributary slots, and nothing in a router puts it there.</p>
+<h3 id="a-pluggable-with-channels-2x100ge">A pluggable with channels (2x100GE)</h3>
+<p>A coherent pluggable that puts two 100GE on one carrier, <code>et-0/0/0:0</code> and <code>et-0/0/0:1</code> in the router.
+The channels are NetBox's: on the module type, the interface <code>{module}</code> has two <strong>channels</strong>, and two
+interfaces of type <em>Channel</em> have it as their parent.</p>
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Type</th>
+<th>Parent</th>
+<th>Channel ID</th>
+<th>Transceiver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{module}</code></td>
+<td>the physical one</td>
+<td></td>
+<td>(2 channels)</td>
+<td>the line: flex-grid, tuning range, a mode <code>200G</code> (OTUC2)</td>
+</tr>
+<tr>
+<td><code>{module}:0</code></td>
+<td>channel</td>
+<td><code>{module}</code></td>
+<td>1</td>
+<td>none: a client of the mux</td>
+</tr>
+<tr>
+<td><code>{module}:1</code></td>
+<td>channel</td>
+<td><code>{module}</code></td>
+<td>2</td>
+<td>none: a client of the mux</td>
+</tr>
+</tbody>
+</table>
+<p>An ODU mux joins them: line <code>{module}</code>, clients <code>{module}:0</code> and <code>{module}:1</code>, client signal 100GE.
+Cable <code>{module}</code> to the add/drop port. The transport signal runs between the lines, a digital service
+between two channels. (OTUC2 stands for the 200G frame of the pluggable, to count its slots.) A
+pluggable used both ways, whole and with channels, is two module types.</p>
+<h3 id="a-modular-transponder-a-card-with-pluggable-lines">A modular transponder: a card with pluggable lines</h3>
+<p>A chassis with card slots, and a card with two CFP2 line cages and four QSFP28 client cages (100GE).
+The chassis is NetBox only: a device type with its slots, position <code>{vc_position:1}/1</code>… so that a
+card's <code>{module}</code> is its chassis and slot. The card is a module type with six module bays, <code>LINE 1</code>,
+<code>LINE 2</code> (position <code>LINE {module}/1</code>…) and <code>TRIB 1</code>…<code>TRIB 4</code> (position <code>TRIB {module}/1</code>…), and two ODU
+muxes:</p>
+<table>
+<thead>
+<tr>
+<th>ODU block</th>
+<th>Kind</th>
+<th>Line</th>
+<th>Clients</th>
+<th>Client signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MUX1</code></td>
+<td>mux</td>
+<td>bay <code>LINE 1</code></td>
+<td>bays <code>TRIB 1</code>, <code>TRIB 2</code></td>
+<td>100GE</td>
+</tr>
+<tr>
+<td><code>MUX2</code></td>
+<td>mux</td>
+<td>bay <code>LINE 2</code></td>
+<td>bays <code>TRIB 3</code>, <code>TRIB 4</code></td>
+<td>100GE</td>
+</tr>
+</tbody>
+</table>
+<p>The line pluggable is a CFP2-DCO, described like any <a href="#pluggables">pluggable</a>, with the modes
+<code>200G-16QAM</code> (OTUC2) and <code>100G-QPSK</code> (OTUC1).</p>
+<p>Install the card in slot 1, CFP2-DCOs in its line cages and QSFP28s in its client cages: their
+interfaces are <code>LINE 1/1/1</code>, <code>TRIB 1/1/1</code>… With the line at 200G (OTUC2), client 1 takes slots 1-80 and
+client 2 slots 81-160; at 100G (OTUC1) only client 1 is carried. Cable the CFP2-DCO's interface to the
+add/drop port and the QSFP28's to the router.</p>
+<h3 id="a-switchponder-a-card-with-embedded-lines">A switchponder: a card with embedded lines</h3>
+<p>Two built-in coherent lines (interfaces <code>LINE {module}/1</code> and <code>LINE {module}/2</code> with their
+transceivers), 16 client cages (<code>TRIB 1</code>…<code>TRIB 16</code>), and an ODU switch <code>SW</code> with all 18 as ports. In slot
+1 its interfaces are <code>LINE 1/1/1</code>, <code>LINE 1/1/2</code> and, for the pluggables in its cages, <code>TRIB 1/1/1</code>…
+Digital cross-connects put each client on a line, on the slots G.709 gives (the digital route finder
+picks the lowest free ones).</p>
+<p>Both cards, with a line system to run them on, are in the repository's example hardware
+(<code>develop/seed/acme</code>), ready to import.</p>
+<h3 id="a-monolithic-transponder">A monolithic transponder</h3>
+<p>A device type with its line and client interfaces, a transceiver on each line, and an ODU mux (or
+switch) with the interfaces as its ports. The clients' types name their signals.</p>
+<h3 id="an-otn-switch-with-a-fabric">An OTN switch with a fabric</h3>
+<p>An ODU switch on the chassis with its slots as ports: every transceiver of the cards in the slots,
+and of their pluggables, is a port of the fabric. A card with its own mux keeps its cages.</p>
+<h2 id="rules-the-plugin-checks">Rules the plugin checks</h2>
+<ul>
+<li>Blocks, pins and ODU blocks belong to exactly one device type or module type, and their block,
+  ports, module bays and interfaces to the same one. A transceiver's type is its interface's.</li>
+<li>A lane (port position, interface, bay connector) holds an <code>in</code> and an <code>out</code> pin, or one BiDi
+  pin. Only the passive blocks with a common port (circulator, mux, demux, splitter, combiner) have
+  a BiDi pin, one at most. A circulator's pins have no passband.</li>
+<li>A front port position exists on the port, and holds one pin per direction; the same for
+  a bay connector and an interface.</li>
+<li>A pin belongs to a block, or surfaces somewhere; it surfaces in one place at most.</li>
+<li>A block has the shape of its type: one pin on a 1×1 block's sides, one in pin on a demux,
+  one out pin on a mux (unless it has a common port), one in and one out pin on a circulator.
+  Changing the type keeps to it too, and to the BiDi pin it can have.</li>
+<li>An internal link joins two pins of the same hardware type, in the direction light flows (two
+  BiDi pins: both ways); each pin has at most one link.</li>
+<li>A block's pin is reached by an internal link or surfaces, not both.</li>
+<li>One transceiver per interface; a laser that tunes has a grid, and its range starts below its end.</li>
+<li>An ODU mux has one line (an interface or a module bay) and a client signal G.709 multiplexes into
+  a line; an ODU switch has neither, and at least two ports. A mux's line interface has
+  a transceiver; a switch's interfaces have one, or a type that names a signal; a port is in one ODU block of its type at most.</li>
+<li>A digital cross-connect joins two interfaces of one ODU switch on one unit (never a mux's), with
+  the slots G.709 asks for (see above).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href=".." class="md-footer__link md-footer__link--prev" aria-label="Previous: Introduction">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Introduction
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../map/" class="md-footer__link md-footer__link--next" aria-label="Next: Network map">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Network map
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "navigation.footer"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
