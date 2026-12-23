@@ -49,5 +49,8 @@ draws sites and services as diagrams.
   **service viewer** draws a service end to end.
 - Pages with CSV and YAML import, **Export → All data** in the import's shape, bulk edit and delete;
   REST API and GraphQL for every object; global search. Frequencies are shown and typed in THz to
+- **Network map** ([Network map](https://consortiumgarr.github.io/netbox-dwdm/map/)): the sites with
+  optical hardware on a map, by their coordinates, the fibres between them and the services on each;
+  a service lit up from site to site.
   the MHz; the REST API and GraphQL use whole MHz.
-- Settings `path_k` and `spectrum_window` ([Configuration](https://consortiumgarr.github.io/netbox-dwdm/configuration/)).
+- Settings `path_k`, `spectrum_window`, `map_tile_url` and `map_tile_attribution` ([Configuration](https://consortiumgarr.github.io/netbox-dwdm/configuration/)).

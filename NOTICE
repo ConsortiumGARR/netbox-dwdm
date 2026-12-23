@@ -9,3 +9,10 @@ in netbox_dwdm/static/netbox_dwdm/vendor/elkjs/.
 Copyright (c) 2017 Kiel University and others.
 elkjs is licensed under the Eclipse Public License 2.0: see LICENSE.md in
 that directory. Its source code is available at the address above.
+
+This product bundles Leaflet (https://github.com/Leaflet/Leaflet), unmodified,
+in netbox_dwdm/static/netbox_dwdm/vendor/leaflet/.
+Copyright (c) 2010-2023, Volodymyr Agafonkin
+Copyright (c) 2010-2011, CloudMade
+Leaflet is licensed under the BSD 2-Clause License: see LICENSE in that
+directory.

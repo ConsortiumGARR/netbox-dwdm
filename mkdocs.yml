@@ -44,6 +44,7 @@ markdown_extensions:
 nav:
     - Introduction: 'index.md'
     - Describing hardware: 'hardware.md'
+    - Network map: 'map.md'
     - Site diagram: 'diagram.md'
     - Services: 'services.md'
     - Path computation: 'routing.md'

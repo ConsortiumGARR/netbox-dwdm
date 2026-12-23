@@ -1,0 +1,17 @@
+/* The network map. Colours come from NetBox's theme variables, so it follows light and dark mode. */
+.dwdm-canvas > .dwdm-network-map { position: absolute; inset: 0; z-index: 0; background: var(--tblr-bg-surface-secondary, #f6f8fb); font: inherit; }
+[data-bs-theme=dark] .dwdm-network-map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9); }
+.dwdm-map-site { border: 3px solid var(--tblr-primary, #00857d); border-radius: 50%; background: var(--tblr-bg-surface, #fff); box-shadow: 0 1px 3px rgb(0 0 0 / 40%); }
+.dwdm-map-site:hover, .dwdm-map-site:focus-visible { outline: 3px solid var(--tblr-primary-lt, #e6f3f2); }
+.leaflet-tooltip.dwdm-map-label { padding: 0 0.3rem; border: 0; box-shadow: none; background: var(--tblr-bg-surface, #fff); color: var(--tblr-body-color, #222); font-weight: 600; opacity: 0.9; }
+.leaflet-tooltip.dwdm-map-label::before { display: none; }
+.dwdm-map-line { stroke: var(--tblr-secondary, #667); stroke-width: 4; }
+.dwdm-map-hit { stroke: transparent; stroke-width: 18; pointer-events: stroke; }
+/* A service lit up: its way stands out, the rest fades. What is selected is orange, as on the site diagram. */
+.dwdm-map-lit .dwdm-map-line:not(.dwdm-on-path) { stroke-opacity: 0.35; }
+.dwdm-map-line.dwdm-on-path { stroke: var(--tblr-primary, #00857d); stroke-width: 7; }
+.dwdm-map-site.dwdm-on-path { background: var(--tblr-primary, #00857d); }
+.dwdm-map-line.dwdm-selected { stroke: var(--tblr-orange, #f76707); stroke-opacity: 1; }
+.dwdm-map-site.dwdm-selected { border-color: var(--tblr-orange, #f76707); }
+.dwdm-network-map .leaflet-bar a, .dwdm-network-map .leaflet-control-attribution { background: var(--tblr-bg-surface, #fff); color: var(--tblr-body-color, #222); }
+.dwdm-network-map .leaflet-bar a { border-color: var(--tblr-border-color, #ccd); }

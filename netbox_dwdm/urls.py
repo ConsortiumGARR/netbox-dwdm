@@ -4,6 +4,7 @@ from utilities.urls import get_model_urls
 from . import views  # registers the model views too
 
 urlpatterns = [
+    path("map/", views.NetworkMapView.as_view(), name="network_map"),
     path("diagram/", views.SiteDiagramView.as_view(), name="site_diagram"),
     path("diagram/data/", views.SiteDiagramDataView.as_view(), name="site_diagram_data"),
     path("diagram/trace/", views.SiteDiagramTraceView.as_view(), name="site_diagram_trace"),

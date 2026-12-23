@@ -30,6 +30,7 @@ menu = PluginMenu(
         (
             "Network",
             (
+                PluginMenuItem(link="plugins:netbox_dwdm:network_map", link_text="Network map"),
                 PluginMenuItem(link="plugins:netbox_dwdm:site_diagram", link_text="Site diagram"),
                 _item("opticalcrossconnect", "Optical cross-connects"),
                 _item("digitalcrossconnect", "Digital cross-connects"),

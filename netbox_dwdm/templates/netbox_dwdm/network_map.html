@@ -1,0 +1,46 @@
+{% extends 'base/layout.html' %}
+{% load dwdm %}
+{% load form_helpers %}
+
+{% block title %}Network map{% endblock %}
+
+{% block content %}
+  {% with summary=form.summary %}
+  <div class="card dwdm-site-workspace">
+    <div class="card-header d-flex flex-wrap align-items-center gap-2 py-2">
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-dwdm-map-service aria-controls="dwdm-map-form" aria-expanded="false" title="The service to light up">
+        <i class="mdi mdi-lightbulb-on-outline"></i>
+        {{ summary|join:" · "|default:"Light up a service" }}
+        <i class="mdi mdi-chevron-down"></i>
+      </button>
+      <span id="dwdm-map-status" class="text-secondary small"></span>
+      <button type="button" id="dwdm-map-unplaced" class="btn btn-sm btn-outline-warning d-none"></button>
+    </div>
+    <form method="get" id="dwdm-map-form" class="card-body border-bottom d-none">
+      <div class="row g-3">
+        {% for fieldset in form.fieldsets %}
+          <div class="col-lg-6">{% render_fieldset form fieldset %}</div>
+        {% endfor %}
+      </div>
+      <div class="text-end">
+        <a href="{{ request.path }}" class="btn btn-outline-secondary">Reset</a>
+        <button type="submit" class="btn btn-primary"><i class="mdi mdi-check"></i> Show</button>
+      </div>
+    </form>
+    <div class="dwdm-canvas dwdm-site-canvas">
+      <div class="dwdm-network-map" data-dwdm-network-map="dwdm-map-data"></div>
+      <div class="dwdm-site-inspector card shadow">
+        <button type="button" class="btn-close" data-dwdm-close aria-label="Close" title="Close (Esc)"></button>
+        <div id="dwdm-map-panel" class="dwdm-site-panel"></div>
+      </div>
+    </div>
+  </div>
+  {% endwith %}
+  {{ map|json_script:"dwdm-map-data" }}
+  <link rel="stylesheet" href="{% dwdm_static 'netbox_dwdm/vendor/leaflet/leaflet.css' %}">
+  <link rel="stylesheet" href="{% dwdm_static 'netbox_dwdm/optical-diagram.css' %}">
+  <link rel="stylesheet" href="{% dwdm_static 'netbox_dwdm/site-diagram.css' %}">
+  <link rel="stylesheet" href="{% dwdm_static 'netbox_dwdm/network-map.css' %}">
+  <script src="{% dwdm_static 'netbox_dwdm/vendor/leaflet/leaflet.js' %}" defer></script>
+  <script src="{% dwdm_static 'netbox_dwdm/network-map.js' %}" defer></script>
+{% endblock %}

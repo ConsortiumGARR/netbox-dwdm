@@ -26,6 +26,7 @@ from netbox.views import generic
 from utilities.views import ConditionalLoginRequiredMixin, ViewTab, register_model_view
 
 from . import diagram, filtersets, forms, models, panels, services, tables
+from .network_map import network_map
 from .trace import Tracer
 from .trace import label as trace_label
 
@@ -1069,6 +1070,17 @@ class ServiceViewerDataView(ConditionalLoginRequiredMixin, View):
 
     def get(self, request):
         return JsonResponse(diagram.ServiceChainData(request.user, request.GET).build())
+
+
+class NetworkMapView(ConditionalLoginRequiredMixin, View):
+    """The sites with optical hardware on a map, the fibres between them, and the way of a service."""
+
+    def get(self, request):
+        form = forms.ServiceViewerForm(request.GET)
+        form.is_valid()
+        return render(request, "netbox_dwdm/network_map.html", {
+            "form": form, "map": network_map(request.user, diagram.find_service(request.user, request.GET)),
+        })
 
 
 class SiteDiagramDataView(ConditionalLoginRequiredMixin, View):

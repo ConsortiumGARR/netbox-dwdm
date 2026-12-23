@@ -15,6 +15,7 @@ one:
   the hardware is built ([Services](services.md), [Spectrum claims](models/spectrumclaim.md));
 - path computation: routes and free spectrum for new and changed services, each checked against
   every light already there ([Path computation](routing.md));
+- a map of the sites and the fibres between them ([Network map](map.md));
 - a block diagram of a site, location, rack or virtual chassis, and of a service end to end, the
   devices in the order it goes through them ([Site diagram](diagram.md)).
 

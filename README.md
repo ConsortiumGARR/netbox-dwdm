@@ -18,8 +18,8 @@ not what the optical hardware does with light. This plugin adds the optical and 
   frequency on the same fibre**, enforced by PostgreSQL itself.
 - **Path computation**: routes and free spectrum for new and changed services, checked against every
   light already in the network, from the plugin's pages or the REST API.
-- **Diagrams**: a block diagram of a site, location, rack or virtual chassis, and a service viewer that
-  draws a service end to end.
+- **Diagrams**: a map of the network's sites and fibres, a block diagram of a site, location, rack or
+  virtual chassis, and a service viewer that draws a service end to end.
 
 Everything is available in the UI, the REST API and GraphQL.
 
@@ -56,7 +56,9 @@ load it with any other. See [COMPATIBILITY.md](https://github.com/ConsortiumGARR
 
 No other Python package, NetBox plugin or external service is needed. The diagrams lay out with
 [elkjs](https://github.com/kieler/elkjs) (EPL-2.0), shipped with the plugin's static files: no CDN, so
-offline installations work.
+offline installations work. The network map draws with [Leaflet](https://leafletjs.com) (BSD 2-Clause),
+shipped the same way; its background comes from OpenStreetMap unless
+[configured otherwise](https://consortiumgarr.github.io/netbox-dwdm/configuration/).
 
 ## Installation
 
@@ -110,6 +112,7 @@ The documentation is at **https://consortiumgarr.github.io/netbox-dwdm/**:
 |---|---|
 | [Introduction](https://consortiumgarr.github.io/netbox-dwdm/) | Purpose and full installation guide |
 | [Describing hardware](https://consortiumgarr.github.io/netbox-dwdm/hardware/) | How to describe a device type or module type, with examples |
+| [Network map](https://consortiumgarr.github.io/netbox-dwdm/map/) | The sites and fibres on a map; a service lit up from site to site |
 | [Site diagram](https://consortiumgarr.github.io/netbox-dwdm/diagram/) | The block diagram of a site, location, rack or virtual chassis; the service viewer |
 | [Services](https://consortiumgarr.github.io/netbox-dwdm/services/) | Spectrum services, transport signals and digital services, and their state |
 | [Spectrum claims](https://consortiumgarr.github.io/netbox-dwdm/models/spectrumclaim/) | Where each service's light is, and why two lights never overlap on a fibre |
@@ -126,5 +129,6 @@ development environment and the tests.
 ## License
 
 [Apache License 2.0](https://github.com/ConsortiumGARR/netbox-dwdm/blob/main/LICENSE). The vendored
-elkjs is under the [Eclipse Public License 2.0](https://github.com/ConsortiumGARR/netbox-dwdm/blob/main/netbox_dwdm/static/netbox_dwdm/vendor/elkjs/LICENSE.md).
+elkjs is under the [Eclipse Public License 2.0](https://github.com/ConsortiumGARR/netbox-dwdm/blob/main/netbox_dwdm/static/netbox_dwdm/vendor/elkjs/LICENSE.md),
+the vendored Leaflet under the [BSD 2-Clause License](https://github.com/ConsortiumGARR/netbox-dwdm/blob/main/netbox_dwdm/static/netbox_dwdm/vendor/leaflet/LICENSE).
 The icon (`docs/images/icon.svg`) is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

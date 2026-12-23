@@ -20,7 +20,7 @@ Import the files in this order, each with the page's **Import** button (YAML):
 `optical_layouts.py` then loads the diagrams people arranged (`optical-layouts.yaml`), so that the
 **Optical Internals** tabs look the same everywhere. It also writes there the ones you save.
 
-Then `example_network.py` builds a ring of three sites with it, and three services, and
+Then `example_network.py` builds a ring of three sites with it, placed on the network map at Milan, Rome and Venice, and three services, and
 `site_views.py` loads the arranged site diagrams (`site-views.yaml`), to pick in **Saved view**.
 How to run each script is at its top.
 

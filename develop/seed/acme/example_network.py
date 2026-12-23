@@ -26,6 +26,8 @@ What is there already is kept, so it can be run again.
 """
 
 from dcim.models import (
+from decimal import Decimal
+
     Cable, Device, DeviceRole, DeviceType, FrontPort, Interface, Module, ModuleBay, ModuleType, RearPort, Site,
     VirtualChassis,
 )
@@ -76,9 +78,15 @@ FIBRE, MPO = {"type": "smf-os2"}, {"type": "smf-os2", "profile": "single-1c4p"}
 # -- The line system ---------------------------------------------------------------------------------
 
 for x in "abc":
+# Where the network map draws the sites: Milan, Rome and Venice.
+PLACES = {"a": ("45.464200", "9.190000"), "b": ("41.902800", "12.496400"), "c": ("45.440800", "12.315500")}
+
     with transaction.atomic():
         site = Site.objects.get_or_create(name=f"Site {x.upper()}", defaults={"slug": f"site-{x}"})[0]
         # The ports take the chassis number when they are made: a device joins its virtual chassis first.
+        if site.latitude is None and site.longitude is None:
+            site.latitude, site.longitude = map(Decimal, PLACES[x])
+            site.save()
         vc = VirtualChassis.objects.get_or_create(name=f"ols-{x}")[0]
         ols = device(f"ols-{x}", "Modular Line System Chassis", site, LINE_SYSTEM, virtual_chassis=vc, vc_position=1)
         shelf = device(f"ols-{x}-passive", "Modular Line System Passive Shelf", site, LINE_SYSTEM,
